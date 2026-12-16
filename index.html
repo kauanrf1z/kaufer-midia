@@ -49,7 +49,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
 <div class="wrap">
   <div class="brand">Kaufer Construtora · Onde tudo começa</div>
   <h1>Simule agora a sua casa pelo <span>Minha Casa Minha Vida</span></h1>
-  <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Quixadá e Sertão Central.</p>
+  <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Entrada parcelada em até 50x. Quixadá e Sertão Central.</p>
 
   <form class="card" id="f" novalidate>
     <label class="q" for="renda">Renda bruta da família por mês</label>
@@ -105,9 +105,10 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
       <div><span>Juros estimados</span><b id="rJuros"></b></div>
       <div><span>Parte da renda na parcela</span><b id="rComp"></b></div>
       <div><span>Entrada (terreno + FGTS)</span><b id="rProprio"></b></div>
-      <div><span>Falta de entrada em dinheiro</span><b id="rFalta"></b></div>
+      <div><span>Entrada a completar</span><b id="rFalta"></b></div>
     </div>
     <div class="alert" id="rAlerta"></div>
+    <div class="alert" id="rEntrada" style="display:none;background:#111;color:#fff"></div>
     <div class="alert ok" id="rSub"></div>
     <button class="dark" id="btnWpp">Enviar minha simulação para o engenheiro</button>
     <p class="small">Simulação estimada pela Kaufer com regras gerais do programa em 2026. A aprovação, a taxa, o prazo e o subsídio são definidos pela Caixa na análise de crédito. Sem compromisso.</p>
@@ -115,6 +116,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
 
   <div class="trust">
     <div><b>Engenheiro civil</b> acompanhando do projeto à entrega da chave.</div>
+    <div><b>Entrada parcelada em até 50x</b> direto com a Kaufer.</div>
     <div><b>Seu terreno pode servir de entrada</b> no financiamento da Caixa.</div>
     <div><b>Faixas 1 e 2</b> podem ter subsídio do governo. A gente confere o seu caso.</div>
   </div>
@@ -185,7 +187,10 @@ document.getElementById('f').addEventListener('submit', e=>{
   document.getElementById('rJuros').textContent='~'+F.j.toString().replace('.',',')+'% ao ano';
   document.getElementById('rComp').textContent=Math.round(parcela/renda*100)+'%';
   document.getElementById('rProprio').textContent=brl(proprio);
-  document.getElementById('rFalta').textContent=falta>0? brl(falta)+' (pode cair com subsídio)' : 'R$ 0';
+  document.getElementById('rFalta').textContent=falta>0? brl(falta) : 'R$ 0';
+  const en=document.getElementById('rEntrada');
+  if(falta>0){ en.style.display='block'; en.innerHTML='<b style="color:#FFC400">A Kaufer parcela a sua entrada em até 50x.</b><br>Os '+brl(falta)+' ficam em até 50 parcelas a partir de <b>'+brl(falta/50)+'/mês</b>. Com o subsídio, esse valor pode ser ainda menor. Condições finais na proposta.'; }
+  else { en.style.display='none'; }
   document.getElementById('rAlerta').textContent=alerta;
   const s=document.getElementById('rSub'); s.style.display='block'; s.textContent=F.sub;
   resumo='Cidade: '+document.getElementById('cidade').value
@@ -195,7 +200,7 @@ document.getElementById('f').addEventListener('submit', e=>{
     +'\nCasa: '+num('area')+' m², '+document.getElementById('padrao').selectedOptions[0].text.split(':')[0]+' (~'+brl(obra)+')'
     +'\nFGTS: '+brl(fgts)
     +'\nParcela estimada: '+brl(parcela)+' em '+prazo+' meses'
-    +'\nFalta de entrada: '+brl(falta);
+    +'\nEntrada a completar: '+brl(falta)+(falta>0?' (até 50x de ~'+brl(falta/50)+')':'');
   res.scrollIntoView({behavior:'smooth'});
 });
 document.getElementById('btnWpp').addEventListener('click', ()=>{
