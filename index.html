@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulação grátis | Kaufer Construtora</title>
+<meta name="description" content="Descubra em 1 minuto se você pode construir sua casa pelo Minha Casa Minha Vida em Quixadá e no Sertão Central.">
+<meta property="og:title" content="Simulação grátis | Kaufer Construtora">
+<meta property="og:description" content="Construa sua casa pelo Minha Casa Minha Vida. Do terreno à chave, com engenheiro do seu lado.">
+<meta property="og:image" content="https://raw.githubusercontent.com/kauanrf1z/kaufer-midia/main/2026-12-16/s1.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d0d0d;color:#fff;line-height:1.45}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+.brand{font-weight:800;letter-spacing:3px;color:#FFC400;font-size:13px;text-transform:uppercase}
+h1{font-size:32px;line-height:1.1;margin:14px 0 10px;font-weight:800}
+h1 span{color:#FFC400}
+.sub{color:#cfcfcf;font-size:16px}
+.steps{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
+.steps div{background:#1b1b1b;border:1px solid #2a2a2a;border-radius:999px;padding:6px 12px;font-size:13px;color:#ddd}
+form{background:#fff;color:#111;border-radius:16px;padding:22px 18px;margin-top:22px}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 8px}
+label:first-child{margin-top:0}
+input[type=text],select{width:100%;padding:13px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;background:#fafafa}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{margin:0;font-weight:500;border:1.5px solid #ddd;border-radius:10px;padding:11px 10px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.opts input{accent-color:#111}
+.opts label:has(input:checked){border-color:#111;background:#FFF4CC}
+button{margin-top:22px;width:100%;background:#FFC400;color:#111;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:800;cursor:pointer}
+.note{font-size:12px;color:#666;margin-top:12px;text-align:center}
+.trust{margin-top:26px;display:grid;gap:10px}
+.trust div{background:#161616;border-left:4px solid #FFC400;padding:12px 14px;border-radius:8px;font-size:14px;color:#ddd}
+.trust b{color:#fff}
+footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
+.err{color:#b00020;font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Kaufer Construtora · Onde tudo começa</div>
+  <h1>Descubra se você pode construir sua casa pelo <span>Minha Casa Minha Vida</span></h1>
+  <p class="sub">Simulação grátis em 1 minuto, para Quixadá e Sertão Central. Um engenheiro responde você no WhatsApp.</p>
+  <div class="steps"><div>1. Responda 5 perguntas</div><div>2. Fale no WhatsApp</div><div>3. Receba sua simulação</div></div>
+
+  <form id="f" novalidate>
+    <label for="nome">Seu nome</label>
+    <input type="text" id="nome" autocomplete="given-name" placeholder="Ex.: Maria">
+
+    <label for="cidade">Cidade onde quer construir</label>
+    <select id="cidade">
+      <option>Quixadá</option><option>Quixeramobim</option><option>Canindé</option><option>Banabuiú</option><option>Choró</option><option>Ibaretama</option><option>Outra cidade</option>
+    </select>
+
+    <label>Renda da família por mês</label>
+    <div class="opts">
+      <label><input type="radio" name="renda" value="até R$ 3.200">Até R$ 3.200</label>
+      <label><input type="radio" name="renda" value="R$ 3.200 a R$ 5.000">R$ 3.200 a 5.000</label>
+      <label><input type="radio" name="renda" value="R$ 5.000 a R$ 9.600">R$ 5.000 a 9.600</label>
+      <label><input type="radio" name="renda" value="acima de R$ 9.600">Acima de R$ 9.600</label>
+    </div>
+
+    <label>Você já tem terreno?</label>
+    <div class="opts">
+      <label><input type="radio" name="terreno" value="tenho terreno no meu nome">Sim, no meu nome</label>
+      <label><input type="radio" name="terreno" value="terreno da família">Da família</label>
+      <label><input type="radio" name="terreno" value="ainda não tenho terreno">Ainda não</label>
+      <label><input type="radio" name="terreno" value="estou pagando o lote">Pagando o lote</label>
+    </div>
+
+    <label>Como você trabalha?</label>
+    <div class="opts">
+      <label><input type="radio" name="trabalho" value="carteira assinada">Carteira assinada</label>
+      <label><input type="radio" name="trabalho" value="servidor público">Servidor público</label>
+      <label><input type="radio" name="trabalho" value="autônomo">Autônomo</label>
+      <label><input type="radio" name="trabalho" value="outro">Outro</label>
+    </div>
+
+    <div class="err" id="err">Responda renda, terreno e trabalho para continuar.</div>
+    <button type="submit">Quero minha simulação grátis</button>
+    <p class="note">Sem compromisso. Seus dados vão só para a Kaufer, pelo WhatsApp.</p>
+  </form>
+
+  <div class="trust">
+    <div><b>Engenheiro civil</b> acompanhando do projeto à entrega da chave.</div>
+    <div><b>Seu terreno pode servir de entrada</b> no financiamento da Caixa.</div>
+    <div><b>Faixa 1</b> pode ter subsídio do governo. A gente confere o seu caso.</div>
+  </div>
+  <footer>Kaufer Construtora · Quixadá e Sertão Central · @kauferconstrutora</footer>
+</div>
+<script>
+const WHATSAPP = "5585985800765";
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  const v = n => (document.querySelector('input[name="'+n+'"]:checked')||{}).value;
+  const renda=v('renda'), terreno=v('terreno'), trabalho=v('trabalho');
+  if(!renda||!terreno||!trabalho){document.getElementById('err').style.display='block';return;}
+  const nome=document.getElementById('nome').value.trim();
+  const cidade=document.getElementById('cidade').value;
+  const msg = "Olá, Kaufer! Quero minha simulação grátis do Minha Casa Minha Vida."
+    + (nome? "\nNome: "+nome : "")
+    + "\nCidade: "+cidade
+    + "\nRenda da família: "+renda
+    + "\nTerreno: "+terreno
+    + "\nTrabalho: "+trabalho
+    + "\n(veio pelo site)";
+  window.location.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
