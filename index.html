@@ -72,8 +72,17 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
       <div class="money"><span>R$</span><input type="number" id="vLote" inputmode="numeric" value="35000"></div>
     </div>
 
-    <label class="q" for="vObra">Valor da construção <span class="hint">(casa de 2 quartos ~R$ 170 mil)</span></label>
-    <div class="money"><span>R$</span><input type="number" id="vObra" inputmode="numeric" value="170000"></div>
+    <label class="q" for="area">Tamanho da casa que você quer <span class="hint">(m² de área construída)</span></label>
+    <input type="number" id="area" inputmode="numeric" value="60" min="30" max="300">
+    <p class="hint" style="margin-top:6px">Referência: 2 quartos, sala, cozinha e banheiro ficam entre 45 e 60 m². 3 quartos, entre 65 e 80 m².</p>
+
+    <label class="q" for="padrao">Padrão de acabamento</label>
+    <select id="padrao">
+      <option value="1793.69">Econômico: piso cerâmico simples, sem forro (CUB PIS)</option>
+      <option value="2279.99" selected>Popular: cerâmica em toda a casa, forro, pintura completa (CUB R1-B)</option>
+      <option value="2764.46">Normal: porcelanato, mais acabamento (CUB R1-N)</option>
+    </select>
+    <div class="alert" style="margin-top:10px">Valor estimado da construção: <b id="vObraTxt">—</b><br><span class="hint">Área × CUB do Ceará (SindusCon-CE, nov/2026). O valor final sai do orçamento do engenheiro.</span></div>
 
     <label class="q" for="fgts">Saldo de FGTS <span class="hint">(0 se não tiver)</span></label>
     <div class="money"><span>R$</span><input type="number" id="fgts" inputmode="numeric" value="0"></div>
@@ -130,6 +139,10 @@ function faixa(r){
 function pmt(pv, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return pv*i/(1-Math.pow(1+i,-n)); }
 function pvFrom(p, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return p*(1-Math.pow(1+i,-n))/i; }
 let resumo='';
+function obraValor(){ return Math.round(num('area')*parseFloat(document.getElementById('padrao').value)); }
+function atualizaObra(){ document.getElementById('vObraTxt').textContent=brl(obraValor()); }
+['area','padrao'].forEach(id=>document.getElementById(id).addEventListener('input',atualizaObra));
+document.getElementById('padrao').addEventListener('change',atualizaObra); atualizaObra();
 document.getElementById('f').addEventListener('submit', e=>{
   e.preventDefault();
   const renda=num('renda'), idade=num('idade'), t=(document.querySelector('input[name=terreno]:checked')||{}).value;
@@ -147,7 +160,7 @@ document.getElementById('f').addEventListener('submit', e=>{
     res.scrollIntoView({behavior:'smooth'}); return;
   }
   const vTer = t==='sim'? num('vTerreno') : num('vLote');
-  const obra=num('vObra'), fgts=num('fgts');
+  const obra=obraValor(), fgts=num('fgts');
   const imovel=vTer+obra;
   const prazo=Math.max(60, Math.min(420, Math.floor((80.5-idade)*12)));
   const proprio=(t==='sim'?vTer:0)+fgts;
@@ -179,6 +192,7 @@ document.getElementById('f').addEventListener('submit', e=>{
     +'\nRenda: '+brl(renda)+' ('+F.n+')'
     +'\nIdade: '+idade
     +'\nTerreno: '+(t==='sim'?'tenho, vale ~'+brl(vTer):'ainda não (lote ~'+brl(vTer)+')')
+    +'\nCasa: '+num('area')+' m², '+document.getElementById('padrao').selectedOptions[0].text.split(':')[0]+' (~'+brl(obra)+')'
     +'\nFGTS: '+brl(fgts)
     +'\nParcela estimada: '+brl(parcela)+' em '+prazo+' meses'
     +'\nFalta de entrada: '+brl(falta);
