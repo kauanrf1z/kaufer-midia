@@ -82,7 +82,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
       <option value="2279.99" selected>Popular: cerâmica em toda a casa, forro, pintura completa (CUB R1-B)</option>
       <option value="2764.46">Normal: porcelanato, mais acabamento (CUB R1-N)</option>
     </select>
-    <div class="alert" style="margin-top:10px">Valor estimado da construção: <b id="vObraTxt">—</b><br><span class="hint">Área × CUB do Ceará (SindusCon-CE, nov/2026). O valor final sai do orçamento do engenheiro.</span></div>
+    <div class="alert" style="margin-top:10px">Valor estimado da construção: <b id="vObraTxt">—</b><br><span class="hint">Área × CUB do Ceará (SindusCon-CE, nov/2026), com fundação, projetos e administração da obra. O valor final sai do orçamento do engenheiro.</span></div>
 
     <label class="q" for="fgts">Saldo de FGTS <span class="hint">(0 se não tiver)</span></label>
     <div class="money"><span>R$</span><input type="number" id="fgts" inputmode="numeric" value="0"></div>
@@ -90,7 +90,12 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     <label class="q" for="cidade">Cidade</label>
     <select id="cidade"><option>Quixadá</option><option>Quixeramobim</option><option>Canindé</option><option>Banabuiú</option><option>Choró</option><option>Ibaretama</option><option>Outra cidade</option></select>
 
-    <div class="err" id="err">Preencha renda, idade e se tem terreno.</div>
+    <label class="q" for="nome">Seu nome</label>
+    <input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria Souza">
+    <label class="q" for="fone">WhatsApp com DDD</label>
+    <input type="tel" id="fone" inputmode="tel" autocomplete="tel" placeholder="(88) 9 0000-0000">
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#444;margin-top:12px"><input type="checkbox" id="lgpd" checked style="margin-top:3px"> Autorizo a Kaufer Construtora a guardar meus dados e falar comigo sobre esta simulação.</label>
+    <div class="err" id="err">Preencha renda, idade, terreno e seu WhatsApp.</div>
     <button type="submit">Ver minha simulação</button>
   </form>
 
@@ -124,6 +129,8 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
 </div>
 <script>
 const WHATSAPP = "5585985800765";
+const MARGEM = 0.15; // margem da Kaufer sobre o CUB (BDI, fundação, muro, projetos). Ajustar aqui.
+const SHEETS_URL = ""; // URL do Apps Script que grava os leads na planilha
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const num = id => parseFloat(document.getElementById(id).value)||0;
 document.querySelectorAll('input[name=terreno]').forEach(r=>r.addEventListener('change',()=>{
@@ -141,14 +148,15 @@ function faixa(r){
 function pmt(pv, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return pv*i/(1-Math.pow(1+i,-n)); }
 function pvFrom(p, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return p*(1-Math.pow(1+i,-n))/i; }
 let resumo='';
-function obraValor(){ return Math.round(num('area')*parseFloat(document.getElementById('padrao').value)); }
+function obraValor(){ return Math.round(num('area')*parseFloat(document.getElementById('padrao').value)*(1+MARGEM)); }
 function atualizaObra(){ document.getElementById('vObraTxt').textContent=brl(obraValor()); }
 ['area','padrao'].forEach(id=>document.getElementById(id).addEventListener('input',atualizaObra));
 document.getElementById('padrao').addEventListener('change',atualizaObra); atualizaObra();
 document.getElementById('f').addEventListener('submit', e=>{
   e.preventDefault();
   const renda=num('renda'), idade=num('idade'), t=(document.querySelector('input[name=terreno]:checked')||{}).value;
-  if(!renda||!idade||!t){document.getElementById('err').style.display='block';return;}
+  const fone=document.getElementById('fone').value.replace(/\D/g,'');
+  if(!renda||!idade||!t||fone.length<10){document.getElementById('err').style.display='block';return;}
   document.getElementById('err').style.display='none';
   const F=faixa(renda);
   const res=document.getElementById('res'); res.style.display='block';
@@ -193,7 +201,7 @@ document.getElementById('f').addEventListener('submit', e=>{
   else { en.style.display='none'; }
   document.getElementById('rAlerta').textContent=alerta;
   const s=document.getElementById('rSub'); s.style.display='block'; s.textContent=F.sub;
-  resumo='Cidade: '+document.getElementById('cidade').value
+  resumo=(document.getElementById('nome').value.trim()?'Nome: '+document.getElementById('nome').value.trim()+'\n':'')+'WhatsApp: '+fone+'\nCidade: '+document.getElementById('cidade').value
     +'\nRenda: '+brl(renda)+' ('+F.n+')'
     +'\nIdade: '+idade
     +'\nTerreno: '+(t==='sim'?'tenho, vale ~'+brl(vTer):'ainda não (lote ~'+brl(vTer)+')')
@@ -201,8 +209,10 @@ document.getElementById('f').addEventListener('submit', e=>{
     +'\nFGTS: '+brl(fgts)
     +'\nParcela estimada: '+brl(parcela)+' em '+prazo+' meses'
     +'\nEntrada a completar: '+brl(falta)+(falta>0?' (até 50x de ~'+brl(falta/50)+')':'');
+  salvaLead({nome:document.getElementById('nome').value.trim(), fone:fone, cidade:document.getElementById('cidade').value, renda:renda, faixa:F.n, idade:idade, terreno:t, valorTerreno:vTer, area:num('area'), padrao:document.getElementById('padrao').selectedOptions[0].text.split(':')[0], obra:obra, fgts:fgts, parcela:Math.round(parcela), entrada:Math.round(falta), consentimento:document.getElementById('lgpd').checked});
   res.scrollIntoView({behavior:'smooth'});
 });
+function salvaLead(d){ if(!SHEETS_URL||!d.consentimento) return; try{ fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}); }catch(e){} }
 document.getElementById('btnWpp').addEventListener('click', ()=>{
   const msg='Olá, Kaufer! Fiz a simulação no site e quero falar com o engenheiro.\n'+resumo+'\n(veio pelo site)';
   window.location.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
