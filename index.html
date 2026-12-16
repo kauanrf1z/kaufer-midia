@@ -3,107 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulação grátis | Kaufer Construtora</title>
-<meta name="description" content="Descubra em 1 minuto se você pode construir sua casa pelo Minha Casa Minha Vida em Quixadá e no Sertão Central.">
-<meta property="og:title" content="Simulação grátis | Kaufer Construtora">
-<meta property="og:description" content="Construa sua casa pelo Minha Casa Minha Vida. Do terreno à chave, com engenheiro do seu lado.">
+<title>Simulador Minha Casa Minha Vida | Kaufer Construtora</title>
+<meta name="description" content="Simule agora a parcela para construir sua casa pelo Minha Casa Minha Vida em Quixadá e no Sertão Central.">
+<meta property="og:title" content="Simulador MCMV | Kaufer Construtora">
+<meta property="og:description" content="Descubra sua faixa e a parcela estimada para construir sua casa. Do terreno à chave, com engenheiro do seu lado.">
 <meta property="og:image" content="https://raw.githubusercontent.com/kauanrf1z/kaufer-midia/main/2026-12-16/s1.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d0d0d;color:#fff;line-height:1.45}
 .wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
 .brand{font-weight:800;letter-spacing:3px;color:#FFC400;font-size:13px;text-transform:uppercase}
-h1{font-size:32px;line-height:1.1;margin:14px 0 10px;font-weight:800}
+h1{font-size:30px;line-height:1.12;margin:14px 0 10px;font-weight:800}
 h1 span{color:#FFC400}
 .sub{color:#cfcfcf;font-size:16px}
-.steps{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
-.steps div{background:#1b1b1b;border:1px solid #2a2a2a;border-radius:999px;padding:6px 12px;font-size:13px;color:#ddd}
-form{background:#fff;color:#111;border-radius:16px;padding:22px 18px;margin-top:22px}
-label{display:block;font-weight:700;font-size:15px;margin:16px 0 8px}
-label:first-child{margin-top:0}
-input[type=text],select{width:100%;padding:13px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;background:#fafafa}
+.card{background:#fff;color:#111;border-radius:16px;padding:22px 18px;margin-top:22px}
+label.q{display:block;font-weight:700;font-size:15px;margin:18px 0 8px}
+label.q:first-child{margin-top:0}
+.hint{font-weight:400;color:#666;font-size:13px}
+input[type=text],input[type=number],select{width:100%;padding:13px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;background:#fafafa}
+.money{position:relative}.money span{position:absolute;left:12px;top:13px;color:#777;font-size:16px}.money input{padding-left:40px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opts label{margin:0;font-weight:500;border:1.5px solid #ddd;border-radius:10px;padding:11px 10px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.opts label{border:1.5px solid #ddd;border-radius:10px;padding:11px 10px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
 .opts input{accent-color:#111}
 .opts label:has(input:checked){border-color:#111;background:#FFF4CC}
+.hide{display:none}
 button{margin-top:22px;width:100%;background:#FFC400;color:#111;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:800;cursor:pointer}
-.note{font-size:12px;color:#666;margin-top:12px;text-align:center}
+button.dark{background:#111;color:#FFC400}
+.err{color:#b00020;font-size:13px;margin-top:10px;display:none}
+#res{display:none}
+.big{font-size:40px;font-weight:800;line-height:1;margin:6px 0 2px}
+.tag{display:inline-block;background:#111;color:#FFC400;font-weight:800;border-radius:999px;padding:6px 12px;font-size:14px}
+.rows{margin-top:16px;border-top:1px solid #eee}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee;font-size:15px}
+.rows b{text-align:right}
+.alert{margin-top:14px;background:#FFF4CC;border-radius:10px;padding:12px;font-size:14px}
+.ok{background:#E8F7EE}
+.small{font-size:12px;color:#666;margin-top:14px}
 .trust{margin-top:26px;display:grid;gap:10px}
 .trust div{background:#161616;border-left:4px solid #FFC400;padding:12px 14px;border-radius:8px;font-size:14px;color:#ddd}
 .trust b{color:#fff}
 footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
-.err{color:#b00020;font-size:13px;margin-top:10px;display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="brand">Kaufer Construtora · Onde tudo começa</div>
-  <h1>Descubra se você pode construir sua casa pelo <span>Minha Casa Minha Vida</span></h1>
-  <p class="sub">Simulação grátis em 1 minuto, para Quixadá e Sertão Central. Um engenheiro responde você no WhatsApp.</p>
-  <div class="steps"><div>1. Responda 5 perguntas</div><div>2. Fale no WhatsApp</div><div>3. Receba sua simulação</div></div>
+  <h1>Simule agora a sua casa pelo <span>Minha Casa Minha Vida</span></h1>
+  <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Quixadá e Sertão Central.</p>
 
-  <form id="f" novalidate>
-    <label for="nome">Seu nome</label>
-    <input type="text" id="nome" autocomplete="given-name" placeholder="Ex.: Maria">
+  <form class="card" id="f" novalidate>
+    <label class="q" for="renda">Renda bruta da família por mês</label>
+    <div class="money"><span>R$</span><input type="number" id="renda" inputmode="numeric" placeholder="Ex.: 2800" min="0"></div>
 
-    <label for="cidade">Cidade onde quer construir</label>
-    <select id="cidade">
-      <option>Quixadá</option><option>Quixeramobim</option><option>Canindé</option><option>Banabuiú</option><option>Choró</option><option>Ibaretama</option><option>Outra cidade</option>
-    </select>
+    <label class="q" for="idade">Idade de quem vai financiar (o mais velho)</label>
+    <input type="number" id="idade" inputmode="numeric" placeholder="Ex.: 32" min="18" max="80">
 
-    <label>Renda da família por mês</label>
+    <label class="q">Você já tem terreno?</label>
     <div class="opts">
-      <label><input type="radio" name="renda" value="até R$ 3.200">Até R$ 3.200</label>
-      <label><input type="radio" name="renda" value="R$ 3.200 a R$ 5.000">R$ 3.200 a 5.000</label>
-      <label><input type="radio" name="renda" value="R$ 5.000 a R$ 9.600">R$ 5.000 a 9.600</label>
-      <label><input type="radio" name="renda" value="acima de R$ 9.600">Acima de R$ 9.600</label>
+      <label><input type="radio" name="terreno" value="sim">Sim, quitado</label>
+      <label><input type="radio" name="terreno" value="nao">Ainda não</label>
+    </div>
+    <div id="boxTerreno" class="hide">
+      <label class="q" for="vTerreno">Quanto vale o terreno? <span class="hint">(aproximado)</span></label>
+      <div class="money"><span>R$</span><input type="number" id="vTerreno" inputmode="numeric" value="40000"></div>
+    </div>
+    <div id="boxSemTerreno" class="hide">
+      <label class="q" for="vLote">Valor do lote que pretende comprar <span class="hint">(aproximado)</span></label>
+      <div class="money"><span>R$</span><input type="number" id="vLote" inputmode="numeric" value="35000"></div>
     </div>
 
-    <label>Você já tem terreno?</label>
-    <div class="opts">
-      <label><input type="radio" name="terreno" value="tenho terreno no meu nome">Sim, no meu nome</label>
-      <label><input type="radio" name="terreno" value="terreno da família">Da família</label>
-      <label><input type="radio" name="terreno" value="ainda não tenho terreno">Ainda não</label>
-      <label><input type="radio" name="terreno" value="estou pagando o lote">Pagando o lote</label>
-    </div>
+    <label class="q" for="vObra">Valor da construção <span class="hint">(casa de 2 quartos ~R$ 170 mil)</span></label>
+    <div class="money"><span>R$</span><input type="number" id="vObra" inputmode="numeric" value="170000"></div>
 
-    <label>Como você trabalha?</label>
-    <div class="opts">
-      <label><input type="radio" name="trabalho" value="carteira assinada">Carteira assinada</label>
-      <label><input type="radio" name="trabalho" value="servidor público">Servidor público</label>
-      <label><input type="radio" name="trabalho" value="autônomo">Autônomo</label>
-      <label><input type="radio" name="trabalho" value="outro">Outro</label>
-    </div>
+    <label class="q" for="fgts">Saldo de FGTS <span class="hint">(0 se não tiver)</span></label>
+    <div class="money"><span>R$</span><input type="number" id="fgts" inputmode="numeric" value="0"></div>
 
-    <div class="err" id="err">Responda renda, terreno e trabalho para continuar.</div>
-    <button type="submit">Quero minha simulação grátis</button>
-    <p class="note">Sem compromisso. Seus dados vão só para a Kaufer, pelo WhatsApp.</p>
+    <label class="q" for="cidade">Cidade</label>
+    <select id="cidade"><option>Quixadá</option><option>Quixeramobim</option><option>Canindé</option><option>Banabuiú</option><option>Choró</option><option>Ibaretama</option><option>Outra cidade</option></select>
+
+    <div class="err" id="err">Preencha renda, idade e se tem terreno.</div>
+    <button type="submit">Ver minha simulação</button>
   </form>
+
+  <div class="card" id="res">
+    <div class="tag" id="rFaixa">Faixa</div>
+    <p style="margin-top:14px;color:#444">Parcela estimada</p>
+    <div class="big" id="rParcela">R$ 0</div>
+    <p style="color:#666;font-size:14px" id="rPrazo"></p>
+    <div class="rows">
+      <div><span>Valor do imóvel (terreno + obra)</span><b id="rImovel"></b></div>
+      <div><span>Valor financiado</span><b id="rFin"></b></div>
+      <div><span>Juros estimados</span><b id="rJuros"></b></div>
+      <div><span>Parte da renda na parcela</span><b id="rComp"></b></div>
+      <div><span>Entrada (terreno + FGTS)</span><b id="rProprio"></b></div>
+      <div><span>Falta de entrada em dinheiro</span><b id="rFalta"></b></div>
+    </div>
+    <div class="alert" id="rAlerta"></div>
+    <div class="alert ok" id="rSub"></div>
+    <button class="dark" id="btnWpp">Enviar minha simulação para o engenheiro</button>
+    <p class="small">Simulação estimada pela Kaufer com regras gerais do programa em 2026. A aprovação, a taxa, o prazo e o subsídio são definidos pela Caixa na análise de crédito. Sem compromisso.</p>
+  </div>
 
   <div class="trust">
     <div><b>Engenheiro civil</b> acompanhando do projeto à entrega da chave.</div>
     <div><b>Seu terreno pode servir de entrada</b> no financiamento da Caixa.</div>
-    <div><b>Faixa 1</b> pode ter subsídio do governo. A gente confere o seu caso.</div>
+    <div><b>Faixas 1 e 2</b> podem ter subsídio do governo. A gente confere o seu caso.</div>
   </div>
   <footer>Kaufer Construtora · Quixadá e Sertão Central · @kauferconstrutora</footer>
 </div>
 <script>
 const WHATSAPP = "5585985800765";
-document.getElementById('f').addEventListener('submit', function(e){
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const num = id => parseFloat(document.getElementById(id).value)||0;
+document.querySelectorAll('input[name=terreno]').forEach(r=>r.addEventListener('change',()=>{
+  const sim = r.value==='sim' && r.checked;
+  document.getElementById('boxTerreno').classList.toggle('hide', !sim);
+  document.getElementById('boxSemTerreno').classList.toggle('hide', sim);
+}));
+function faixa(r){
+  if(r<=3200) return {n:'Faixa 1', j: r<=2160?4.25:4.75, teto:275000, sub:'Na Faixa 1, o governo pode dar subsídio de até R$ 55 mil, conforme a renda e a cidade. Isso reduz a entrada ou a parcela.'};
+  if(r<=5000) return {n:'Faixa 2', j: r<=4000?5.5:7.0, teto:275000, sub:'Na Faixa 2 pode haver subsídio, menor que na Faixa 1, conforme a renda e a cidade.'};
+  if(r<=9600) return {n:'Faixa 3', j:8.16, teto:400000, sub:'Na Faixa 3 não há subsídio, mas os juros são menores que os do mercado.'};
+  if(r<=13000) return {n:'Faixa 4', j:10.5, teto:600000, sub:'Na Faixa 4 não há subsídio. Os juros são um pouco menores que os do mercado.'};
+  return null;
+}
+function pmt(pv, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return pv*i/(1-Math.pow(1+i,-n)); }
+function pvFrom(p, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return p*(1-Math.pow(1+i,-n))/i; }
+let resumo='';
+document.getElementById('f').addEventListener('submit', e=>{
   e.preventDefault();
-  const v = n => (document.querySelector('input[name="'+n+'"]:checked')||{}).value;
-  const renda=v('renda'), terreno=v('terreno'), trabalho=v('trabalho');
-  if(!renda||!terreno||!trabalho){document.getElementById('err').style.display='block';return;}
-  const nome=document.getElementById('nome').value.trim();
-  const cidade=document.getElementById('cidade').value;
-  const msg = "Olá, Kaufer! Quero minha simulação grátis do Minha Casa Minha Vida."
-    + (nome? "\nNome: "+nome : "")
-    + "\nCidade: "+cidade
-    + "\nRenda da família: "+renda
-    + "\nTerreno: "+terreno
-    + "\nTrabalho: "+trabalho
-    + "\n(veio pelo site)";
-  window.location.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+  const renda=num('renda'), idade=num('idade'), t=(document.querySelector('input[name=terreno]:checked')||{}).value;
+  if(!renda||!idade||!t){document.getElementById('err').style.display='block';return;}
+  document.getElementById('err').style.display='none';
+  const F=faixa(renda);
+  const res=document.getElementById('res'); res.style.display='block';
+  if(!F){
+    document.getElementById('rFaixa').textContent='Fora do MCMV';
+    document.getElementById('rParcela').textContent='—';
+    document.getElementById('rPrazo').textContent='Renda acima de R$ 13.000: dá para construir por financiamento comum da Caixa.';
+    document.getElementById('rAlerta').textContent='Fale com o engenheiro para simular pelo financiamento comum (SBPE).';
+    document.getElementById('rSub').style.display='none';
+    resumo='Renda: '+brl(renda)+' (acima do MCMV)';
+    res.scrollIntoView({behavior:'smooth'}); return;
+  }
+  const vTer = t==='sim'? num('vTerreno') : num('vLote');
+  const obra=num('vObra'), fgts=num('fgts');
+  const imovel=vTer+obra;
+  const prazo=Math.max(60, Math.min(420, Math.floor((80.5-idade)*12)));
+  const proprio=(t==='sim'?vTer:0)+fgts;
+  let fin=Math.min(imovel*0.8, Math.max(0, imovel-proprio));
+  let parcela=pmt(fin,F.j,prazo);
+  const cap=renda*0.30;
+  let alerta='';
+  if(parcela>cap){
+    const finMax=pvFrom(cap,F.j,prazo);
+    alerta='Pela renda, a Caixa costuma liberar parcela de até 30% ('+brl(cap)+'). Isso financia cerca de '+brl(finMax)+'. A diferença pode vir de subsídio, FGTS ou entrada. O engenheiro te ajuda a ajustar o projeto.';
+    fin=finMax; parcela=cap;
+  } else {
+    alerta='A parcela cabe na sua renda. Próximo passo: análise de crédito na Caixa, que a Kaufer acompanha com você.';
+  }
+  if(imovel>F.teto) alerta+=' Atenção: o valor do imóvel passa do teto da '+F.n+' ('+brl(F.teto)+').';
+  const falta=Math.max(0, imovel-proprio-fin);
+  document.getElementById('rFaixa').textContent=F.n;
+  document.getElementById('rParcela').textContent=brl(parcela)+'/mês';
+  document.getElementById('rPrazo').textContent='em '+prazo+' meses ('+Math.round(prazo/12)+' anos), antes do subsídio';
+  document.getElementById('rImovel').textContent=brl(imovel);
+  document.getElementById('rFin').textContent=brl(fin);
+  document.getElementById('rJuros').textContent='~'+F.j.toString().replace('.',',')+'% ao ano';
+  document.getElementById('rComp').textContent=Math.round(parcela/renda*100)+'%';
+  document.getElementById('rProprio').textContent=brl(proprio);
+  document.getElementById('rFalta').textContent=falta>0? brl(falta)+' (pode cair com subsídio)' : 'R$ 0';
+  document.getElementById('rAlerta').textContent=alerta;
+  const s=document.getElementById('rSub'); s.style.display='block'; s.textContent=F.sub;
+  resumo='Cidade: '+document.getElementById('cidade').value
+    +'\nRenda: '+brl(renda)+' ('+F.n+')'
+    +'\nIdade: '+idade
+    +'\nTerreno: '+(t==='sim'?'tenho, vale ~'+brl(vTer):'ainda não (lote ~'+brl(vTer)+')')
+    +'\nFGTS: '+brl(fgts)
+    +'\nParcela estimada: '+brl(parcela)+' em '+prazo+' meses'
+    +'\nFalta de entrada: '+brl(falta);
+  res.scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('btnWpp').addEventListener('click', ()=>{
+  const msg='Olá, Kaufer! Fiz a simulação no site e quero falar com o engenheiro.\n'+resumo+'\n(veio pelo site)';
+  window.location.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
 });
 </script>
 </body>
