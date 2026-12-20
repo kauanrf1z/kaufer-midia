@@ -41,6 +41,10 @@ button.dark{background:#111;color:#FFC400}
 .alert{margin-top:14px;background:#FFF4CC;border-radius:10px;padding:12px;font-size:14px}
 .ok{background:#E8F7EE}
 .small{font-size:12px;color:#666;margin-top:14px}
+.modelos{margin-top:22px;display:grid;gap:12px}
+.mod{background:#161616;border:1px solid #2a2a2a;border-top:4px solid #FFC400;border-radius:12px;padding:16px}
+.mod h3{margin:0 0 4px;color:#FFC400;font-size:18px}.mod p{margin:2px 0;color:#ddd;font-size:14px}
+.mod .preco{color:#fff;font-size:20px;font-weight:800;margin-top:8px}.mod button{margin-top:10px;width:100%;background:#FFC400;color:#0d0d0d;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:15px;cursor:pointer}
 .trust{margin-top:26px;display:grid;gap:10px}
 .trust div{background:#161616;border-left:4px solid #FFC400;padding:12px 14px;border-radius:8px;font-size:14px;color:#ddd}
 .trust b{color:#fff}
@@ -52,6 +56,14 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
   <div class="brand"><img src="logo.svg" alt="Logo Kaufer Construtora"><span>Kaufer Construtora · Onde tudo começa</span></div>
   <h1>Simule agora a sua casa pelo <span>Minha Casa Minha Vida</span></h1>
   <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Entrada parcelada em até 50x. Quixadá, Canindé, Maracanaú e Maranguape.</p>
+
+  <h2 style="margin-top:26px;font-size:22px">Escolha o modelo da sua casa</h2>
+  <div class="modelos">
+    <div class="mod"><h3>Kaufer Início · 42 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · área de serviço</p><p class="preco">Parcelas a partir de R$ 460/mês*</p><p>Construção a partir de R$ 87 mil*</p><button type="button" onclick="escolher(42)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Família · 54 m²</h3><p>2 quartos (1 suíte) · varanda · sala e cozinha integradas · 2 banheiros</p><p class="preco">Parcelas a partir de R$ 563/mês*</p><p>Construção a partir de R$ 111 mil*</p><button type="button" onclick="escolher(54)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Plus · 72 m²</h3><p>3 quartos (1 suíte) · varanda · sala e cozinha amplas · 2 banheiros</p><p class="preco">Parcelas a partir de R$ 716/mês*</p><p>Construção a partir de R$ 149 mil*</p><button type="button" onclick="escolher(72)">Simular este modelo</button></div>
+    <p class="small" style="color:#999;font-size:12px">*Estimativa com acabamento econômico, terreno próprio de R$ 25 mil como entrada, Faixa 1 do MCMV, 360 meses, antes do subsídio. Valores finais na proposta e na análise da Caixa. Projeto pode ser adaptado ao seu terreno.</p>
+  </div>
 
   <form class="card" id="f" novalidate>
     <label class="q" for="renda">Renda bruta da família por mês</label>
@@ -150,6 +162,7 @@ function faixa(r){
 }
 function pmt(pv, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return pv*i/(1-Math.pow(1+i,-n)); }
 function pvFrom(p, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return p*(1-Math.pow(1+i,-n))/i; }
+function escolher(a){document.getElementById('area').value=a;document.getElementById('padrao').value='1793.69';atualizaObra();document.getElementById('f').scrollIntoView({behavior:'smooth'});}
 let resumo='';
 function obraValor(){ return Math.round(num('area')*parseFloat(document.getElementById('padrao').value)*(1+MARGEM)); }
 function atualizaObra(){ document.getElementById('vObraTxt').textContent=brl(obraValor()); }
