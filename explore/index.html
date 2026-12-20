@@ -89,7 +89,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <button id="tTelhado" aria-pressed="false">Telhado</button>
   <button id="tPasseio" aria-pressed="false">▶ Passeio</button>
   <button id="tNomes" aria-pressed="true">Nomes e cotas</button>
-  <button id="tCena">Cena: Dia</button>
+  <button id="tCena">Cena: Fim de tarde</button>
   <button id="tGuia" aria-pressed="true">Guia</button>
 </div>
 
@@ -522,7 +522,7 @@ const go=(k,inst)=>{if(tour)stopTour();
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))};
 document.getElementById('bar').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
 let showLabels=true;tN.onclick=()=>{showLabels=!showLabels;tN.setAttribute('aria-pressed',showLabels)};
-const trocar=(k,inst)=>{cur=k;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));build(k);
+const trocar=(k,inst)=>{cur=k;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));build(k);interiorLights.forEach(l=>l.intensity=ci===1?2.4:0);
  gList.innerHTML=G.map((g,i)=>`<button data-i="${i}" title="${g.t}">${i+1}</button>`).join('');show(0,false);go('geral',inst);
  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)};
 document.getElementById('mods').onclick=e=>{const b=e.target.closest('[data-m]');if(b)trocar(b.dataset.m)};
@@ -547,6 +547,7 @@ if(altaQ){try{comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));ao=
 const tC=document.getElementById('tCena');
 tC.onclick=()=>{ci=(ci+1)%2;const n=ci===1;tC.textContent='Cena: '+(n?'Fim de tarde':'Dia');hemi.intensity=n?0.35:0.6;sun.intensity=n?1.6:2.2;sun.color.set(n?0xffa060:0xffe9c9);sun.position.set(n?-14:-6,n?2.6:12,n?6:-4);S.environment=n?null:envTex;setSky();su.turbidity.value=n?10:6;su.rayleigh.value=n?3:1.6;S.fog.color.set(n?0xc99a7a:0xdfe6ea);interiorLights.forEach(l=>l.intensity=n?2.4:0);
  R.toneMappingExposure=n?1.25:1.0};
+tC.onclick(); // padrão: fim de tarde (pedido do Kauan)
 
 // passeio na altura dos olhos: calçada → porta → sala → cozinha → corredor → quarto do fundo
 const tourCurves=()=>{const {rooms,hy0,D}=info,Z=FRONT,zh=Z+hy0;const sala=rooms.find(r=>r.k==='sala'),corr=rooms.find(r=>r.k==='corr'),f=rooms.find(r=>r.k==='casal');
