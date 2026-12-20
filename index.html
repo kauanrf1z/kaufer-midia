@@ -49,11 +49,20 @@ button.dark{background:#111;color:#FFC400}
 .trust div{background:#161616;border-left:4px solid #FFC400;padding:12px 14px;border-radius:8px;font-size:14px;color:#ddd}
 .trust b{color:#fff}
 footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#0d0d0d;padding:12px 0 10px;margin-top:10px;border-bottom:1px solid #222}
+.tabs a{display:block;text-align:center;padding:11px 6px;border-radius:10px;font-weight:800;font-size:15px;color:#ddd;text-decoration:none;background:#161616;border:1px solid #2a2a2a}
+.tabs a[aria-selected=true]{background:#FFC400;color:#0d0d0d;border-color:#FFC400}
+.pl{background:#161616;border:1px solid #2a2a2a;border-top:4px solid #FFC400;border-radius:12px;padding:16px;margin-top:16px}
+.pl h3{color:#FFC400;font-size:19px}.pl p{color:#ddd;font-size:14px;margin-top:2px}.pl img{width:100%;border-radius:10px;margin-top:12px;background:#fff;display:block}
+.pl .preco{color:#fff;font-size:20px;font-weight:800;margin-top:10px}
+.f3d{width:100vw;margin-left:calc(50% - 50vw);height:calc(100vh - 150px);min-height:520px;border:0;display:block;margin-top:12px;background:#e9e4da}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="brand"><img src="logo.svg" alt="Logo Kaufer Construtora"><span>Kaufer Construtora · Onde tudo começa</span></div>
+  <nav class="tabs" role="tablist"><a href="#simular" role="tab" data-t="simular" aria-selected="true">Simular</a><a href="#plantas" role="tab" data-t="plantas" aria-selected="false">Plantas</a><a href="#casa-3d" role="tab" data-t="casa-3d" aria-selected="false">Casa em 3D</a></nav>
+  <section id="tab-simular">
   <h1>Simule agora a sua casa pelo <span>Minha Casa Minha Vida</span></h1>
   <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Entrada parcelada em até 50x. Quixadá, Canindé, Maracanaú e Maranguape.</p>
 
@@ -125,7 +134,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     <p class="small">Simulação estimada pela Kaufer com regras gerais do programa em 2026. A aprovação, a taxa, o prazo e o subsídio são definidos pela Caixa na análise de crédito. Sem compromisso.</p>
   </div>
 
-  <h2 style="margin-top:26px;font-size:22px">Ou escolha um dos 3 modelos Kaufer</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="modelos/">Ver as plantas dos 3 modelos</a> · <a style="color:#FFC400" href="explore/">Ver em 3D</a></p>
+  <h2 style="margin-top:26px;font-size:22px">Ou escolha um dos 3 modelos Kaufer</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="#plantas">Ver as plantas dos 3 modelos</a> · <a style="color:#FFC400" href="#casa-3d">Ver em 3D</a></p>
   <div class="modelos">
     <div class="mod"><h3>Kaufer Início · 51,8 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · área de serviço</p><p class="preco">Parcelas a partir de <span>R$ 544/mês*</span></p><p>Construção a partir de R$ 107 mil*</p><button type="button" onclick="escolher(51.8)">Simular este modelo</button></div>
     <div class="mod"><h3>Kaufer Família · 66,1 m²</h3><p>2 quartos (1 suíte) · varanda · sala e cozinha integradas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 666/mês*</span></p><p>Construção a partir de R$ 136 mil*</p><button type="button" onclick="escolher(66.1)">Simular este modelo</button></div>
@@ -140,6 +149,23 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     <div><b>Faixas 1 e 2</b> podem ter subsídio do governo. A gente confere o seu caso.</div>
     <div><b>Indique e ganhe R$ 500.</b> Conhece alguém que quer construir? <a href="https://wa.me/5585985800765?text=Oi%2C%20quero%20indicar%20uma%20pessoa%20para%20a%20Kaufer" style="color:inherit">Indique pelo WhatsApp</a> e ganhe R$ 500 quando a casa for assinada na Caixa.</div>
   </div>
+  </section>
+  <section id="tab-plantas" hidden>
+    <h1>As plantas das casas <span>Kaufer</span></h1>
+    <p class="sub">Três modelos que cabem no terreno de 6 x 25. É a mesma casa crescendo para o fundo: quem começa no Início pode ampliar depois sem quebrar nada.</p>
+    <div class="pl"><h3>Kaufer Início · 51,8 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · serviço coberto · casa 4,5 x 11,5 m</p><a href="modelos/img/inicio.jpg" target="_blank"><img src="modelos/img/inicio.jpg" alt="Planta ilustrativa Kaufer Início, 51,8 m², lote 6 x 25" loading="lazy"></a><p class="preco">Parcelas a partir de R$ 544/mês*</p><button type="button" onclick="aba('simular');escolher(51.8)">Simular este modelo</button></div>
+    <div class="pl"><h3>Kaufer Família · 66,1 m²</h3><p>Início + varanda + suíte · 2 banheiros · casa 4,5 x 14,7 m</p><a href="modelos/img/familia.jpg" target="_blank"><img src="modelos/img/familia.jpg" alt="Planta ilustrativa Kaufer Família, 66,1 m², lote 6 x 25" loading="lazy"></a><p class="preco">Parcelas a partir de R$ 666/mês*</p><button type="button" onclick="aba('simular');escolher(66.1)">Simular este modelo</button></div>
+    <div class="pl"><h3>Kaufer Plus · 78,7 m²</h3><p>Família + 3º quarto · 2 banheiros · casa 4,5 x 17,5 m</p><a href="modelos/img/plus.jpg" target="_blank"><img src="modelos/img/plus.jpg" alt="Planta ilustrativa Kaufer Plus, 78,7 m², lote 6 x 25" loading="lazy"></a><p class="preco">Parcelas a partir de R$ 773/mês*</p><button type="button" onclick="aba('simular');escolher(78.7)">Simular este modelo</button></div>
+    <div class="pl"><h3>Os 3 lado a lado</h3><img src="modelos/img/comparativo.jpg" alt="Os 3 modelos Kaufer lado a lado no lote 6 x 25" loading="lazy"></div>
+    <p class="small" style="color:#999">*Estudo preliminar ilustrativo. Estimativa com acabamento econômico, terreno de R$ 25 mil como entrada, Faixa 1, 360 meses, antes do subsídio. O projeto final é feito para o seu terreno.</p>
+    <button type="button" onclick="aba('casa-3d')">Ver a casa em 3D</button>
+  </section>
+  <section id="tab-casa-3d" hidden>
+    <h1>Entre na sua <span>casa nova</span> antes de construir</h1>
+    <p class="sub">Gire a maquete, troque o modelo e aperte ▶ Passeio. <a style="color:#FFC400" href="explore/" target="_blank">Abrir em tela cheia</a></p>
+    <iframe class="f3d" id="f3d" title="Maquete 3D das casas Kaufer" loading="lazy" allow="fullscreen"></iframe>
+    <button type="button" onclick="aba('simular')">Simular minha parcela</button>
+  </section>
   <footer>Kaufer Construtora · Quixadá · Canindé · Maracanaú · Maranguape · @kauferconstrutora</footer>
 </div>
 <script>
@@ -236,5 +262,17 @@ document.getElementById('btnWpp').addEventListener('click', ()=>{
 </script>
 <script>(function(){var c=new URLSearchParams(location.search).get('cidade');if(!c)return;var m={quixada:'Quixadá',caninde:'Canindé',maracanau:'Maracanaú',maranguape:'Maranguape'};var v=m[c.toLowerCase()];if(v){var el=document.getElementById('cidade');if(el)el.value=v;}})();</script>
 <script>(function(){var a=parseFloat(new URLSearchParams(location.search).get('area'));if(a>=30&&a<=300&&typeof escolher==='function'){escolher(a);}})();</script>
+<script>
+function aba(t){if(!document.getElementById('tab-'+t))t='simular';
+['simular','plantas','casa-3d'].forEach(function(x){document.getElementById('tab-'+x).hidden=(x!==t);});
+document.querySelectorAll('.tabs a').forEach(function(a){a.setAttribute('aria-selected',a.dataset.t===t?'true':'false');});
+if(t==='casa-3d'){var f=document.getElementById('f3d');if(!f.src)f.src='explore/';}
+if(location.hash!=='#'+t)history.replaceState(null,'',location.pathname+location.search+(t==='simular'?'':'#'+t));
+window.scrollTo(0,0);}
+document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();aba(a.dataset.t);});});
+document.querySelectorAll('a[href="#plantas"],a[href="#casa-3d"]').forEach(function(a){if(!a.dataset.t)a.addEventListener('click',function(e){e.preventDefault();aba(a.getAttribute('href').slice(1));});});
+window.addEventListener('hashchange',function(){aba(location.hash.slice(1)||'simular');});
+if(location.hash)aba(location.hash.slice(1));
+</script>
 </body>
 </html>
