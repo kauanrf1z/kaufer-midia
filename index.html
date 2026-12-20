@@ -22,7 +22,7 @@ h1 span{color:#FFC400}
 label.q{display:block;font-weight:700;font-size:15px;margin:18px 0 8px}
 label.q:first-child{margin-top:0}
 .hint{font-weight:400;color:#666;font-size:13px}
-input[type=text],input[type=number],select{width:100%;padding:13px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;background:#fafafa}
+input[type=text],input[type=number],input[type=tel],select{width:100%;padding:13px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;background:#fafafa}
 .money{position:relative}.money span{position:absolute;left:12px;top:13px;color:#777;font-size:16px}.money input{padding-left:40px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opts label{border:1.5px solid #ddd;border-radius:10px;padding:11px 10px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
@@ -44,7 +44,7 @@ button.dark{background:#111;color:#FFC400}
 .modelos{margin-top:22px;display:grid;gap:12px}
 .mod{background:#161616;border:1px solid #2a2a2a;border-top:4px solid #FFC400;border-radius:12px;padding:16px}
 .mod h3{margin:0 0 4px;color:#FFC400;font-size:18px}.mod p{margin:2px 0;color:#ddd;font-size:14px}
-.mod .preco{color:#fff;font-size:20px;font-weight:800;margin-top:8px}.mod button{margin-top:10px;width:100%;background:#FFC400;color:#0d0d0d;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:15px;cursor:pointer}
+.mod .preco span{white-space:nowrap}.mod .preco{color:#fff;font-size:20px;font-weight:800;margin-top:8px}.mod button{margin-top:10px;width:100%;background:#FFC400;color:#0d0d0d;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:15px;cursor:pointer}
 .trust{margin-top:26px;display:grid;gap:10px}
 .trust div{background:#161616;border-left:4px solid #FFC400;padding:12px 14px;border-radius:8px;font-size:14px;color:#ddd}
 .trust b{color:#fff}
@@ -59,9 +59,9 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
 
   <h2 style="margin-top:26px;font-size:22px">Escolha o modelo da sua casa</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="modelos/">Ver as plantas dos 3 modelos</a></p>
   <div class="modelos">
-    <div class="mod"><h3>Kaufer Início · 42 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · área de serviço</p><p class="preco">Parcelas a partir de R$ 460/mês*</p><p>Construção a partir de R$ 87 mil*</p><button type="button" onclick="escolher(42)">Simular este modelo</button></div>
-    <div class="mod"><h3>Kaufer Família · 54 m²</h3><p>2 quartos (1 suíte) · varanda · sala e cozinha integradas · 2 banheiros</p><p class="preco">Parcelas a partir de R$ 563/mês*</p><p>Construção a partir de R$ 111 mil*</p><button type="button" onclick="escolher(54)">Simular este modelo</button></div>
-    <div class="mod"><h3>Kaufer Plus · 72 m²</h3><p>3 quartos (1 suíte) · varanda · sala e cozinha amplas · 2 banheiros</p><p class="preco">Parcelas a partir de R$ 716/mês*</p><p>Construção a partir de R$ 149 mil*</p><button type="button" onclick="escolher(72)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Início · 42 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · área de serviço</p><p class="preco">Parcelas a partir de <span>R$ 460/mês*</span></p><p>Construção a partir de R$ 87 mil*</p><button type="button" onclick="escolher(42)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Família · 54 m²</h3><p>2 quartos (1 suíte) · varanda · sala e cozinha integradas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 563/mês*</span></p><p>Construção a partir de R$ 111 mil*</p><button type="button" onclick="escolher(54)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Plus · 72 m²</h3><p>3 quartos (1 suíte) · varanda · sala e cozinha amplas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 716/mês*</span></p><p>Construção a partir de R$ 149 mil*</p><button type="button" onclick="escolher(72)">Simular este modelo</button></div>
     <p class="small" style="color:#999;font-size:12px">*Estimativa com acabamento econômico, terreno próprio de R$ 25 mil como entrada, Faixa 1 do MCMV, 360 meses, antes do subsídio. Valores finais na proposta e na análise da Caixa. Projeto pode ser adaptado ao seu terreno.</p>
   </div>
 
@@ -87,13 +87,13 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     </div>
 
     <label class="q" for="area">Tamanho da casa que você quer <span class="hint">(m² de área construída)</span></label>
-    <input type="number" id="area" inputmode="numeric" value="60" min="30" max="300">
+    <input type="number" id="area" inputmode="numeric" value="54" min="30" max="300">
     <p class="hint" style="margin-top:6px">Referência: 2 quartos, sala, cozinha e banheiro ficam entre 45 e 60 m². 3 quartos, entre 65 e 80 m².</p>
 
     <label class="q" for="padrao">Padrão de acabamento</label>
     <select id="padrao">
-      <option value="1793.69">Econômico: piso cerâmico simples, sem forro (CUB PIS)</option>
-      <option value="2279.99" selected>Popular: cerâmica em toda a casa, forro, pintura completa (CUB R1-B)</option>
+      <option value="1793.69" selected>Econômico: piso cerâmico simples, sem forro (CUB PIS)</option>
+      <option value="2279.99">Popular: cerâmica em toda a casa, forro, pintura completa (CUB R1-B)</option>
       <option value="2764.46">Normal: porcelanato, mais acabamento (CUB R1-N)</option>
     </select>
     <div class="alert" style="margin-top:10px">Valor estimado da construção: <b id="vObraTxt">—</b><br><span class="hint">Área × CUB do Ceará (SindusCon-CE, nov/2026), com fundação, projetos e administração da obra. O valor final sai do orçamento do engenheiro.</span></div>
@@ -236,5 +236,6 @@ document.getElementById('btnWpp').addEventListener('click', ()=>{
 </script>
 <script>(function(){var c=new URLSearchParams(location.search).get('cidade');if(!c)return;var m={quixada:'Quixadá',caninde:'Canindé',maracanau:'Maracanaú',maranguape:'Maranguape'};var v=m[c.toLowerCase()];if(v){var el=document.getElementById('cidade');if(el)el.value=v;}})();</script>
 <script>(function(){var a=parseInt(new URLSearchParams(location.search).get('area'));if(a>=30&&a<=300&&typeof escolher==='function'){escolher(a);}})();</script>
+<a id="wafloat" href="https://wa.me/5585985800765?text=Ol%C3%A1!%20Quero%20construir%20minha%20casa%20pelo%20Minha%20Casa%20Minha%20Vida" aria-label="Falar no WhatsApp" style="position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;font-weight:800;padding:13px 18px;border-radius:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:15px;z-index:50">WhatsApp</a>
 </body>
 </html>
