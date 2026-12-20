@@ -57,14 +57,6 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
   <h1>Simule agora a sua casa pelo <span>Minha Casa Minha Vida</span></h1>
   <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Entrada parcelada em até 50x. Quixadá, Canindé, Maracanaú e Maranguape.</p>
 
-  <h2 style="margin-top:26px;font-size:22px">Escolha o modelo da sua casa</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="modelos/">Ver as plantas dos 3 modelos</a></p>
-  <div class="modelos">
-    <div class="mod"><h3>Kaufer Início · 42 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · área de serviço</p><p class="preco">Parcelas a partir de <span>R$ 460/mês*</span></p><p>Construção a partir de R$ 87 mil*</p><button type="button" onclick="escolher(42)">Simular este modelo</button></div>
-    <div class="mod"><h3>Kaufer Família · 54 m²</h3><p>2 quartos (1 suíte) · varanda · sala e cozinha integradas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 563/mês*</span></p><p>Construção a partir de R$ 111 mil*</p><button type="button" onclick="escolher(54)">Simular este modelo</button></div>
-    <div class="mod"><h3>Kaufer Plus · 72 m²</h3><p>3 quartos (1 suíte) · varanda · sala e cozinha amplas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 716/mês*</span></p><p>Construção a partir de R$ 149 mil*</p><button type="button" onclick="escolher(72)">Simular este modelo</button></div>
-    <p class="small" style="color:#999;font-size:12px">*Estimativa com acabamento econômico, terreno próprio de R$ 25 mil como entrada, Faixa 1 do MCMV, 360 meses, antes do subsídio. Valores finais na proposta e na análise da Caixa. Projeto pode ser adaptado ao seu terreno.</p>
-  </div>
-
   <form class="card" id="f" novalidate>
     <label class="q" for="renda">Renda bruta da família por mês</label>
     <div class="money"><span>R$</span><input type="number" id="renda" inputmode="numeric" placeholder="Ex.: 2800" min="0"></div>
@@ -131,6 +123,14 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     <div class="alert ok" id="rSub"></div>
     <button class="dark" id="btnWpp">Enviar minha simulação para o engenheiro</button>
     <p class="small">Simulação estimada pela Kaufer com regras gerais do programa em 2026. A aprovação, a taxa, o prazo e o subsídio são definidos pela Caixa na análise de crédito. Sem compromisso.</p>
+  </div>
+
+  <h2 style="margin-top:26px;font-size:22px">Ou escolha um dos 3 modelos Kaufer</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="modelos/">Ver as plantas dos 3 modelos</a></p>
+  <div class="modelos">
+    <div class="mod"><h3>Kaufer Início · 42 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · área de serviço</p><p class="preco">Parcelas a partir de <span>R$ 460/mês*</span></p><p>Construção a partir de R$ 87 mil*</p><button type="button" onclick="escolher(42)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Família · 54 m²</h3><p>2 quartos (1 suíte) · varanda · sala e cozinha integradas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 563/mês*</span></p><p>Construção a partir de R$ 111 mil*</p><button type="button" onclick="escolher(54)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Plus · 72 m²</h3><p>3 quartos (1 suíte) · varanda · sala e cozinha amplas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 716/mês*</span></p><p>Construção a partir de R$ 149 mil*</p><button type="button" onclick="escolher(72)">Simular este modelo</button></div>
+    <p class="small" style="color:#999;font-size:12px">*Estimativa com acabamento econômico, terreno próprio de R$ 25 mil como entrada, Faixa 1 do MCMV, 360 meses, antes do subsídio. Valores finais na proposta e na análise da Caixa. Projeto pode ser adaptado ao seu terreno.</p>
   </div>
 
   <div class="trust">
@@ -236,6 +236,5 @@ document.getElementById('btnWpp').addEventListener('click', ()=>{
 </script>
 <script>(function(){var c=new URLSearchParams(location.search).get('cidade');if(!c)return;var m={quixada:'Quixadá',caninde:'Canindé',maracanau:'Maracanaú',maranguape:'Maranguape'};var v=m[c.toLowerCase()];if(v){var el=document.getElementById('cidade');if(el)el.value=v;}})();</script>
 <script>(function(){var a=parseInt(new URLSearchParams(location.search).get('area'));if(a>=30&&a<=300&&typeof escolher==='function'){escolher(a);}})();</script>
-<a id="wafloat" href="https://wa.me/5585985800765?text=Ol%C3%A1!%20Quero%20construir%20minha%20casa%20pelo%20Minha%20Casa%20Minha%20Vida" aria-label="Falar no WhatsApp" style="position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;font-weight:800;padding:13px 18px;border-radius:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:15px;z-index:50">WhatsApp</a>
 </body>
 </html>
