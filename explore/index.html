@@ -1,72 +1,103 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Explore sua casa Kaufer por dentro | Minha Casa Minha Vida</title>
-<meta name="description" content="Toque em cada cômodo e veja como fica sua casa Kaufer pelo Minha Casa Minha Vida: 42, 54 ou 72 m², com parcela a partir de R$ 460/mês. Quixadá, Canindé, Maracanaú e Maranguape.">
+<title>Explore sua casa Kaufer em 3D | Minha Casa Minha Vida</title>
+<meta name="description" content="Gire a casa em 3D e toque em cada cômodo: modelos Kaufer de 42, 54 e 72 m² pelo Minha Casa Minha Vida, com parcela a partir de R$ 460/mês. Quixadá, Canindé, Maracanaú e Maranguape.">
 <link rel="canonical" href="https://kauanrf1z.github.io/kaufer-midia/explore/">
-<meta property="og:title" content="Explore sua casa Kaufer por dentro">
-<meta property="og:image" content="https://raw.githubusercontent.com/kauanrf1z/kaufer-midia/main/2027-01-11/s3.png">
+<meta property="og:title" content="Entre na sua casa Kaufer em 3D">
 <link rel="icon" href="../logo.svg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at top,#1d1a10 0%,#0d0d0d 60%);color:#fff;min-height:100vh}
-main{max-width:720px;margin:0 auto;padding:26px 18px 150px}
-.brand{display:flex;align-items:center;gap:10px;color:#FFC400;font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}.brand img{width:38px}
-h1{font-size:32px;line-height:1.1;margin:18px 0 8px;letter-spacing:-.5px}h1 span{color:#FFC400}
-.sub{color:#bbb;font-size:16px}
-.tabs{display:flex;gap:8px;margin:20px 0 14px}
-.tabs button{flex:1;background:#1a1a1a;border:1.5px solid #333;color:#ddd;border-radius:12px;padding:10px 6px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
-.tabs button b{display:block;font-size:12px;color:#888;font-weight:600}
-.tabs button.on{border-color:#FFC400;color:#FFC400;background:#221d08}
-.stage{position:relative;background:#111;border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;aspect-ratio:1/1.05;touch-action:manipulation}
-svg{width:100%;height:100%;display:block}
-#vb{transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-origin:0 0}
-.room rect{fill:#1c1c1c;stroke:#FFC400;stroke-width:.06;transition:fill .25s,filter .25s;cursor:pointer}
-.room.var rect{fill:#2a2410}
-.room text{fill:#fff;font-weight:700;pointer-events:none}.room text.a{fill:#999;font-weight:500}
-.room:hover rect,.room.hl rect{fill:rgba(255,196,0,.28);filter:url(#glow)}
-.hint{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.7);color:#FFC400;font-size:13px;font-weight:700;padding:7px 11px;border-radius:20px;pointer-events:none;transition:opacity .3s}
-.panel{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(13,13,13,.94);border:1px solid #FFC400;border-radius:14px;padding:14px 16px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.panel.on{transform:none}
-.panel h3{color:#FFC400;font-size:20px}.panel small{color:#999}.panel p{color:#ddd;font-size:15px;margin-top:6px}
-.panel button{margin-top:10px;background:transparent;border:1.5px solid #555;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
-.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(13,13,13,.96);border-top:1px solid #333;padding:12px 18px;backdrop-filter:blur(6px)}
-.bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bar .t{flex:1}.bar .t b{display:block;font-size:17px}.bar .t span{color:#FFC400;font-weight:800;font-size:19px;white-space:nowrap}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:#0d0d0d;color:#fff;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:22px 16px 150px}
+.brand{display:flex;align-items:center;gap:10px;color:#FFC400;font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}.brand img{width:36px}
+h1{font-size:30px;line-height:1.1;margin:16px 0 6px;letter-spacing:-.5px}h1 span{color:#FFC400}
+.sub{color:#bbb;font-size:15px}
+.tabs{display:flex;gap:8px;margin:16px 0 12px}
+.tabs button{flex:1;background:#1a1a1a;border:1.5px solid #333;color:#ddd;border-radius:12px;padding:9px 6px;font-weight:700;font-size:14px;cursor:pointer}
+.tabs button b{display:block;font-size:12px;color:#888;font-weight:600}.tabs button.on{border-color:#FFC400;color:#FFC400;background:#221d08}
+.stage{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1.1;background:linear-gradient(#cfe3f0,#eef3e6);touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;right:10px;top:10px;background:rgba(13,13,13,.75);color:#FFC400;font-size:12px;font-weight:700;padding:7px 11px;border-radius:20px;pointer-events:none;transition:opacity .3s}
+.panel{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(13,13,13,.94);border:1px solid #FFC400;border-radius:14px;padding:13px 15px;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.panel.on{transform:none}.panel h3{color:#FFC400;font-size:19px}.panel small{color:#999}.panel p{color:#ddd;font-size:14px;margin-top:5px}
+.panel button{margin-top:9px;background:transparent;border:1.5px solid #555;color:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#333;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(13,13,13,.96);border-top:1px solid #333;padding:12px 16px}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}.bar .t{flex:1}.bar .t b{display:block;font-size:16px}.bar .t span{color:#FFC400;font-weight:800;font-size:19px;white-space:nowrap}
 .bar a{background:#FFC400;color:#0d0d0d;font-weight:800;padding:14px 16px;border-radius:12px;text-decoration:none;white-space:nowrap}
-.note{color:#888;font-size:12px;margin-top:14px}
-.links{margin-top:16px;font-size:15px}.links a{color:#FFC400}
-</style></head><body><main>
+.note{color:#888;font-size:12px;margin-top:12px}.links{margin-top:14px;font-size:15px}.links a{color:#FFC400}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body><main>
 <div class="brand"><img src="../logo.svg" alt="Kaufer Construtora">Kaufer Construtora · Onde tudo começa</div>
 <h1>Entre na sua <span>casa nova</span> antes de construir</h1>
-<p class="sub">Escolha o modelo e toque em cada cômodo para ver por dentro.</p>
+<p class="sub">Gire a casa com o dedo e toque num cômodo para entrar nele.</p>
 <div class="tabs" id="tabs"></div>
-<div class="stage" id="stage">
-<svg id="svg" xmlns="http://www.w3.org/2000/svg"><defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="vb"></g></svg>
-<div class="hint" id="hint">👆 Toque num cômodo</div>
-<div class="panel" id="panel"><h3 id="pn"></h3><small id="pa"></small><p id="pd"></p><button id="back">← Ver a casa inteira</button></div>
-</div>
-<p class="note">*Parcela estimada com acabamento econômico, terreno de R$ 25 mil como entrada, Faixa 1, 360 meses, antes do subsídio. Plantas ilustrativas: o projeto final é feito para o seu terreno e aprovado pela Caixa.</p>
-<p class="links"><a href="../">Simular minha parcela com a minha renda</a> · <a href="../modelos/">Comparar os 3 modelos</a></p>
+<div class="stage" id="stage"><div class="load" id="load">Carregando a casa 3D…</div>
+<div class="hint" id="hint">👆 Toque num cômodo · arraste para girar</div>
+<div class="panel" id="panel"><h3 id="pn"></h3><small id="pa"></small><p id="pd"></p><button id="back">← Ver a casa inteira</button></div></div>
+<p class="note">*Parcela estimada com acabamento econômico, terreno de R$ 25 mil como entrada, Faixa 1, 360 meses, antes do subsídio. Imagem ilustrativa: o projeto final é feito para o seu terreno e aprovado pela Caixa.</p>
+<p class="links"><a href="../">Simular minha parcela com a minha renda</a> · <a href="../modelos/">Ver as plantas</a></p>
 </main>
 <div class="bar"><div class="in"><div class="t"><b id="bn"></b>a partir de <span id="bp"></span><span style="color:#888;font-size:12px;font-weight:500">/mês*</span></div><a id="wa" href="#">Quero essa casa</a></div></div>
-<script>
-const D={"inicio": {"nome": "Kaufer Início", "area": 42, "W": 6.0, "D": 7.0, "rooms": [{"x": 0, "y": 0, "w": 6.0, "h": 3.0, "n": "Sala + cozinha", "a": "18 m²", "d": "Ambiente integrado: sala de estar, mesa e cozinha no mesmo espaço, com piso cerâmico e pontos de tomada para geladeira, fogão e micro-ondas."}, {"x": 0, "y": 3.0, "w": 2.7, "h": 4.0, "n": "Quarto 1", "a": "10,8 m²", "d": "Cabe cama de casal, guarda-roupa e janela para ventilação cruzada."}, {"x": 2.7, "y": 3.0, "w": 1.3, "h": 1.8, "n": "Circ.", "a": "", "d": "Corredor que liga os quartos ao banheiro."}, {"x": 2.7, "y": 4.8, "w": 1.3, "h": 2.2, "n": "Banho", "a": "2,9 m²", "d": "Banheiro social com box, vaso, pia e revestimento cerâmico na área molhada."}, {"x": 4.0, "y": 3.0, "w": 2.0, "h": 4.0, "n": "Quarto 2", "a": "8 m²", "d": "Ideal para crianças ou escritório. Cabe cama de solteiro ou beliche e guarda-roupa."}], "p": "R$ 460", "o": "R$ 87 mil", "q": "2 quartos · 1 banheiro"}, "familia": {"nome": "Kaufer Família", "area": 54, "W": 6.0, "D": 9.0, "rooms": [{"x": 0, "y": 0, "w": 6.0, "h": 1.5, "n": "Varanda", "a": "9 m²", "d": "Varanda na frente da casa, para sentar no fim da tarde e receber visita."}, {"x": 0, "y": 1.5, "w": 6.0, "h": 3.3, "n": "Sala + cozinha", "a": "19,8 m²", "d": "Ambiente integrado: sala de estar, mesa e cozinha no mesmo espaço, com piso cerâmico e pontos de tomada para geladeira, fogão e micro-ondas."}, {"x": 0, "y": 4.8, "w": 2.9, "h": 3.0, "n": "Suíte", "a": "8,7 m²", "d": "Quarto do casal com banheiro próprio."}, {"x": 0, "y": 7.8, "w": 2.9, "h": 1.2, "n": "Banho suíte", "a": "3,5 m²", "d": "Banheiro exclusivo da suíte, com box e revestimento cerâmico."}, {"x": 2.9, "y": 4.8, "w": 1.1, "h": 2.6, "n": "Circ.", "a": "", "d": "Corredor que liga os quartos ao banheiro."}, {"x": 2.9, "y": 7.4, "w": 1.1, "h": 1.6, "n": "Banho", "a": "", "d": "Banheiro social com box, vaso, pia e revestimento cerâmico na área molhada."}, {"x": 4.0, "y": 4.8, "w": 2.0, "h": 4.2, "n": "Quarto 2", "a": "8,4 m²", "d": "Ideal para crianças ou escritório. Cabe cama de solteiro ou beliche e guarda-roupa."}], "p": "R$ 563", "o": "R$ 111 mil", "q": "Suíte · varanda · 2 banheiros"}, "plus": {"nome": "Kaufer Plus", "area": 72, "W": 8.0, "D": 9.0, "rooms": [{"x": 0, "y": 0, "w": 8.0, "h": 1.5, "n": "Varanda", "a": "12 m²", "d": "Varanda na frente da casa, para sentar no fim da tarde e receber visita."}, {"x": 0, "y": 1.5, "w": 8.0, "h": 3.5, "n": "Sala + cozinha", "a": "28 m²", "d": "Ambiente integrado: sala de estar, mesa e cozinha no mesmo espaço, com piso cerâmico e pontos de tomada para geladeira, fogão e micro-ondas."}, {"x": 0, "y": 5.0, "w": 3.0, "h": 2.8, "n": "Suíte", "a": "8,4 m²", "d": "Quarto do casal com banheiro próprio."}, {"x": 0, "y": 7.8, "w": 3.0, "h": 1.2, "n": "Banho suíte", "a": "3,6 m²", "d": "Banheiro exclusivo da suíte, com box e revestimento cerâmico."}, {"x": 3.0, "y": 5.0, "w": 1.1, "h": 2.4, "n": "Circ.", "a": "", "d": "Corredor que liga os quartos ao banheiro."}, {"x": 3.0, "y": 7.4, "w": 1.1, "h": 1.6, "n": "Banho", "a": "", "d": "Banheiro social com box, vaso, pia e revestimento cerâmico na área molhada."}, {"x": 4.1, "y": 5.0, "w": 3.9, "h": 2.0, "n": "Quarto 2", "a": "7,8 m²", "d": "Ideal para crianças ou escritório. Cabe cama de solteiro ou beliche e guarda-roupa."}, {"x": 4.1, "y": 7.0, "w": 3.9, "h": 2.0, "n": "Quarto 3", "a": "7,8 m²", "d": "Terceiro quarto para família maior, visita ou escritório."}], "p": "R$ 716", "o": "R$ 149 mil", "q": "3 quartos (suíte) · varanda · 2 banheiros"}};const P=.35;let cur='familia',zoomed=false;
-const vb=document.getElementById('vb'),svg=document.getElementById('svg'),panel=document.getElementById('panel'),hint=document.getElementById('hint');
-const tabs=document.getElementById('tabs');
-Object.entries(D).forEach(([k,m])=>{const b=document.createElement('button');b.innerHTML=m.nome.replace('Kaufer ','')+'<b>'+m.area+' m²</b>';b.onclick=()=>draw(k);b.id='t_'+k;tabs.appendChild(b);});
-function draw(k){cur=k;const m=D[k];reset();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.id==='t_'+k));
- const W=m.W+2*P,H=m.D+2*P,S=Math.max(W,H);svg.setAttribute('viewBox',`${-(S-W)/2} ${-(S-H)/2} ${S} ${S}`);
- vb.innerHTML=m.rooms.map((r,i)=>{const fs=r.w>=1.6?.3:.2;return `<g class="room${r.n=='Varanda'?' var':''}" data-i="${i}"><rect x="${P+r.x}" y="${P+r.y}" width="${r.w}" height="${r.h}"/><text x="${P+r.x+r.w/2}" y="${P+r.y+r.h/2}" font-size="${fs}" text-anchor="middle">${r.n}</text>${r.a?`<text class="a" x="${P+r.x+r.w/2}" y="${P+r.y+r.h/2+fs*1.25}" font-size="${fs*.8}" text-anchor="middle">${r.a}</text>`:''}</g>`}).join('');
- vb.querySelectorAll('.room').forEach(g=>g.onclick=e=>{e.stopPropagation();zoom(+g.dataset.i)});
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './lib/OrbitControls.js';
+const D={"inicio": {"nome": "Kaufer Início", "area": 42, "W": 6.0, "D": 7.0, "rooms": [{"x": 0, "y": 0, "w": 6.0, "h": 3.0, "n": "Sala + cozinha", "a": "18 m²", "d": "Ambiente integrado: sala de estar, mesa e cozinha no mesmo espaço, com piso cerâmico e pontos de tomada para geladeira, fogão e micro-ondas."}, {"x": 0, "y": 3.0, "w": 2.7, "h": 4.0, "n": "Quarto 1", "a": "10,8 m²", "d": "Cabe cama de casal, guarda-roupa e janela para ventilação cruzada."}, {"x": 2.7, "y": 3.0, "w": 1.3, "h": 1.8, "n": "Circ.", "a": "", "d": "Corredor que liga os quartos ao banheiro."}, {"x": 2.7, "y": 4.8, "w": 1.3, "h": 2.2, "n": "Banho", "a": "2,9 m²", "d": "Banheiro social com box, vaso, pia e revestimento cerâmico na área molhada."}, {"x": 4.0, "y": 3.0, "w": 2.0, "h": 4.0, "n": "Quarto 2", "a": "8 m²", "d": "Ideal para crianças ou escritório. Cabe cama de solteiro ou beliche e guarda-roupa."}], "p": "R$ 460", "o": "R$ 87 mil", "q": "2 quartos · 1 banheiro"}, "familia": {"nome": "Kaufer Família", "area": 54, "W": 6.0, "D": 9.0, "rooms": [{"x": 0, "y": 0, "w": 6.0, "h": 1.5, "n": "Varanda", "a": "9 m²", "d": "Varanda na frente da casa, para sentar no fim da tarde e receber visita."}, {"x": 0, "y": 1.5, "w": 6.0, "h": 3.3, "n": "Sala + cozinha", "a": "19,8 m²", "d": "Ambiente integrado: sala de estar, mesa e cozinha no mesmo espaço, com piso cerâmico e pontos de tomada para geladeira, fogão e micro-ondas."}, {"x": 0, "y": 4.8, "w": 2.9, "h": 3.0, "n": "Suíte", "a": "8,7 m²", "d": "Quarto do casal com banheiro próprio."}, {"x": 0, "y": 7.8, "w": 2.9, "h": 1.2, "n": "Banho suíte", "a": "3,5 m²", "d": "Banheiro exclusivo da suíte, com box e revestimento cerâmico."}, {"x": 2.9, "y": 4.8, "w": 1.1, "h": 2.6, "n": "Circ.", "a": "", "d": "Corredor que liga os quartos ao banheiro."}, {"x": 2.9, "y": 7.4, "w": 1.1, "h": 1.6, "n": "Banho", "a": "", "d": "Banheiro social com box, vaso, pia e revestimento cerâmico na área molhada."}, {"x": 4.0, "y": 4.8, "w": 2.0, "h": 4.2, "n": "Quarto 2", "a": "8,4 m²", "d": "Ideal para crianças ou escritório. Cabe cama de solteiro ou beliche e guarda-roupa."}], "p": "R$ 563", "o": "R$ 111 mil", "q": "Suíte · varanda · 2 banheiros"}, "plus": {"nome": "Kaufer Plus", "area": 72, "W": 8.0, "D": 9.0, "rooms": [{"x": 0, "y": 0, "w": 8.0, "h": 1.5, "n": "Varanda", "a": "12 m²", "d": "Varanda na frente da casa, para sentar no fim da tarde e receber visita."}, {"x": 0, "y": 1.5, "w": 8.0, "h": 3.5, "n": "Sala + cozinha", "a": "28 m²", "d": "Ambiente integrado: sala de estar, mesa e cozinha no mesmo espaço, com piso cerâmico e pontos de tomada para geladeira, fogão e micro-ondas."}, {"x": 0, "y": 5.0, "w": 3.0, "h": 2.8, "n": "Suíte", "a": "8,4 m²", "d": "Quarto do casal com banheiro próprio."}, {"x": 0, "y": 7.8, "w": 3.0, "h": 1.2, "n": "Banho suíte", "a": "3,6 m²", "d": "Banheiro exclusivo da suíte, com box e revestimento cerâmico."}, {"x": 3.0, "y": 5.0, "w": 1.1, "h": 2.4, "n": "Circ.", "a": "", "d": "Corredor que liga os quartos ao banheiro."}, {"x": 3.0, "y": 7.4, "w": 1.1, "h": 1.6, "n": "Banho", "a": "", "d": "Banheiro social com box, vaso, pia e revestimento cerâmico na área molhada."}, {"x": 4.1, "y": 5.0, "w": 3.9, "h": 2.0, "n": "Quarto 2", "a": "7,8 m²", "d": "Ideal para crianças ou escritório. Cabe cama de solteiro ou beliche e guarda-roupa."}, {"x": 4.1, "y": 7.0, "w": 3.9, "h": 2.0, "n": "Quarto 3", "a": "7,8 m²", "d": "Terceiro quarto para família maior, visita ou escritório."}], "p": "R$ 716", "o": "R$ 149 mil", "q": "3 quartos (suíte) · varanda · 2 banheiros"}};
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(R.domElement);document.getElementById('load').remove();
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe9efe4,30,60);
+const cam=new THREE.PerspectiveCamera(38,1,.1,200);
+const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=1.25;ctl.minDistance=4;ctl.maxDistance=28;ctl.enablePan=false;ctl.autoRotate=true;ctl.autoRotateSpeed=.6;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a70,1.1));
+const sun=new THREE.DirectionalLight(0xfff1d6,2.2);sun.position.set(8,14,-6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12});scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(40,48),new THREE.MeshStandardMaterial({color:0x7fa35a,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.02;ground.receiveShadow=true;scene.add(ground);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,...o});
+const mat={wall:M(0xf4f1ea),cap:M(0xFFC400),tile:M(0xe3dccf),wood:M(0xb07a4a),bath:M(0xd6e4ea),bed:M(0xffffff),blanket:M(0x2f6f9f),sofa:M(0x5b5f66),table:M(0x8a5a33),counter:M(0xdedede),dark:M(0x333333),door:M(0x6b4a2b),green:M(0x3f7a3a)};
+let house=null,floors=[],cur='familia',sel=-1,goal=null;
+function box(w,h,d,m,x,y,z,parent){const g=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);g.position.set(x,y,z);g.castShadow=true;g.receiveShadow=true;(parent||house).add(g);return g;}
+function label(t,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.font='bold 54px Inter,Arial';g.textAlign='center';g.fillStyle='rgba(13,13,13,.78)';const w=g.measureText(t).width+60;g.beginPath();g.roundRect((512-w)/2,14,w,100,50);g.fill();g.fillStyle='#FFC400';g.fillText(t,256,84);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(3.4,.85,1);s.position.set(x,3.0,z);s.renderOrder=10;house.add(s);return s;}
+function furnish(r,cx,cz){const n=r.n;
+ if(n.startsWith('Quarto')||n==='Suíte'){const casal=n==='Suíte'||n==='Quarto 1';const bw=casal?1.45:.95;const bz=r.y+.15+1.95/2+.05;box(bw,.45,1.95,mat.bed,cx,.25,bz);box(bw,.06,1.25,mat.blanket,cx,.5,bz+.3);box(bw*.8,.12,.35,mat.bed,cx,.55,bz-.7);if(r.h>=2.9)box(Math.min(1.4,r.w-.5),1.9,.5,mat.wood,cx,.95,r.y+r.h-.32);else box(.5,1.9,Math.min(1.2,r.h-.4),mat.wood,r.x+r.w-.32,.95,cz);}
+ else if(n==='Sala + cozinha'){box(2,.75,.85,mat.sofa,cx-r.w*.2,.38,cz+r.h*.25);box(1.1,.04,.7,mat.table,cx+r.w*.15,.75,cz);for(const dx of[-.35,.35])box(.38,.45,.38,mat.wood,cx+r.w*.15+dx,.23,cz-.55);box(Math.min(2.6,r.w*.5),.9,.6,mat.counter,r.x+.4+Math.min(2.6,r.w*.5)/2,.45,r.y+.42);box(.6,1.8,.6,mat.counter,r.x+r.w-.45,.9,r.y+.42);}
+ else if(n.startsWith('Banho')){box(.4,.42,.6,mat.bed,cx-r.w*.2,.21,cz+r.h*.15);box(.5,.85,.4,mat.counter,cx+r.w*.15,.43,r.y+.3);}
+ else if(n==='Varanda'){for(const dx of[-.8,.8])box(.55,.8,.55,mat.wood,cx+dx,.4,cz);box(.5,.5,.5,mat.green,r.x+.4,.25,cz);}}
+function build(k){if(house)scene.remove(house);house=new THREE.Group();floors=[];sel=-1;const m=D[k];const ox=-m.W/2,oz=-m.D/2;
+ const walls=new Map();const T=.14,H=2.3;
+ const addWall=(x1,z1,x2,z2,open)=>{const key=[x1,z1,x2,z2].map(v=>v.toFixed(2)).join();if(walls.has(key)||open)return;walls.set(key,1);const len=Math.hypot(x2-x1,z2-z1)+T;const g=box(x1===x2?T:len,H,x1===x2?len:T,mat.wall,(x1+x2)/2,H/2,(z1+z2)/2);const c=box(x1===x2?T+.01:len+.01,.05,x1===x2?len+.01:T+.01,mat.cap,(x1+x2)/2,H+.02,(z1+z2)/2);};
+ m.rooms.forEach((r0,i)=>{const r={...r0,x:r0.x+ox,y:r0.y+oz};const cx=r.x+r.w/2,cz=r.y+r.h/2;
+  const fm=(r.n==='Varanda'?mat.wood:r.n.startsWith('Banho')?mat.bath:mat.tile).clone();
+  const f=box(r.w-.02,.06,r.h-.02,fm,cx,.03,cz);f.userData={i,r,cx,cz};floors.push(f);
+  const v=r.n==='Varanda';addWall(r.x,r.y,r.x+r.w,r.y,v);addWall(r.x,r.y+r.h,r.x+r.w,r.y+r.h,false);addWall(r.x,r.y,r.x,r.y+r.h,v);addWall(r.x+r.w,r.y,r.x+r.w,r.y+r.h,v);
+  if(r.n!=='Circ.')furnish(r,cx,cz); r0.sprite=label(r.n==='Circ.'?'':r.n,cx,cz); if(r.n==='Circ.')r0.sprite.visible=false;});
+ const front=m.rooms.find(r=>r.n==='Sala + cozinha');const fz=oz+front.y;box(.9,2.1,.06,mat.door,0,1.05,fz-.05);
+ box(m.W+.6,.12,m.D+.6,M(0xbdb6a8),0,-.04,0);
+ scene.add(house);
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.id==='t_'+k));
  document.getElementById('bn').textContent=m.nome.replace('Kaufer ','')+' · '+m.area+'\u00a0m²';document.getElementById('bp').textContent=m.p;
- document.getElementById('wa').href='https://wa.me/5585985800765?text='+encodeURIComponent('Olá! Vi o '+m.nome+' ('+m.area+' m²) no site e quero saber como construir o meu.');
- vb.querySelectorAll('.room').forEach((g,i)=>setTimeout(()=>{g.classList.add('hl');setTimeout(()=>g.classList.remove('hl'),260)},120*i));}
-function zoom(i){const m=D[cur],r=m.rooms[i];const bb=svg.viewBox.baseVal;const s=Math.min(2.4,Math.min(bb.width/(r.w+1),bb.height/(r.h+1)));
- const cx=P+r.x+r.w/2,cy=P+r.y+r.h/2;const tx=(bb.x+bb.width/2)-cx*s,ty=(bb.y+bb.height*0.38)-cy*s;
- vb.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;vb.style.transformBox='view-box';
- vb.querySelectorAll('.room').forEach((g,j)=>{g.classList.toggle('hl',j===i);g.style.opacity=j===i?1:.35});
- document.getElementById('pn').textContent=r.n=='Circ.'?'Circulação':r.n;document.getElementById('pa').textContent=r.a||'';document.getElementById('pd').textContent=r.d;
- panel.classList.add('on');hint.style.opacity=0;zoomed=true;}
-function reset(){vb.style.transform='';vb.querySelectorAll('.room').forEach(g=>{g.classList.remove('hl');g.style.opacity=1});panel.classList.remove('on');hint.style.opacity=1;zoomed=false;}
-document.getElementById('back').onclick=e=>{e.stopPropagation();reset()};document.getElementById('stage').onclick=()=>{if(zoomed)reset()};
-const q=new URLSearchParams(location.search).get('modelo');draw(D[q]?q:'familia');
+ document.getElementById('wa').href='https://wa.me/5585985800765?text='+encodeURIComponent('Olá! Vi o '+m.nome+' ('+m.area+' m²) em 3D no site e quero saber como construir o meu.');
+ overview(true);}
+function overview(jump){const m=D[cur];const d=Math.max(m.W,m.D)*1.55+3.5;goal={p:new THREE.Vector3(d*.4,d*.85,-d*.7),t:new THREE.Vector3(0,0,0)};if(jump){cam.position.copy(goal.p);ctl.target.copy(goal.t);}
+ document.getElementById('panel').classList.remove('on');document.getElementById('hint').style.opacity=1;ctl.autoRotate=true;
+ floors.forEach(f=>{f.material.emissive.setHex(0);});D[cur].rooms.forEach(r=>{if(r.n!=='Circ.')r.sprite.visible=true});sel=-1;}
+function focus(i){const f=floors[i],{r,cx,cz}=f.userData;sel=i;ctl.autoRotate=false;
+ floors.forEach((o,j)=>o.material.emissive.setHex(j===i?0x6b5200:0));D[cur].rooms.forEach((rr,j)=>rr.sprite.visible=(j===i&&rr.n!=='Circ.'));
+ const d=Math.max(r.w,r.h)+3.6;goal={p:new THREE.Vector3(cx+d*.15,d*1.55,cz-d*.55),t:new THREE.Vector3(cx,.3,cz)};
+ document.getElementById('pn').textContent=r.n==='Circ.'?'Circulação':r.n;document.getElementById('pa').textContent=r.a||'';document.getElementById('pd').textContent=r.d;
+ document.getElementById('panel').classList.add('on');document.getElementById('hint').style.opacity=0;}
+const tabs=document.getElementById('tabs');Object.entries(D).forEach(([k,m])=>{const b=document.createElement('button');b.id='t_'+k;b.innerHTML=m.nome.replace('Kaufer ','')+'<b>'+m.area+' m²</b>';b.onclick=()=>{cur=k;build(k)};tabs.appendChild(b);});
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
+R.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];goal=null;});
+R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const b=R.domElement.getBoundingClientRect();ptr.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ptr,cam);
+ const hit=ray.intersectObjects(house.children,false)[0];if(!hit){if(sel>=0)overview();return;}
+ const p=hit.point;const i=floors.findIndex(f=>{const r=f.userData.r;return p.x>=r.x-.1&&p.x<=r.x+r.w+.1&&p.z>=r.y-.1&&p.z<=r.y+r.h+.1&&true});
+ const j=floors.map((f,k)=>[k,f.userData]).filter(([k,u])=>p.x>=u.r.x&&p.x<=u.r.x+u.r.w&&p.z>=u.r.y&&p.z<=u.r.y+u.r.h).map(a=>a[0])[0];
+ const k=j!==undefined?j:i;if(k>=0)focus(k);});
+document.getElementById('back').onclick=e=>{e.stopPropagation();overview()};
+ctl.addEventListener('start',()=>{ctl.autoRotate=false});
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}addEventListener('resize',size);size();
+const q=new URLSearchParams(location.search).get('modelo');cur=D[q]?q:'familia';build(cur);
+(function loop(){requestAnimationFrame(loop);if(goal){cam.position.lerp(goal.p,.06);ctl.target.lerp(goal.t,.06);if(cam.position.distanceTo(goal.p)<.02)goal=null;}ctl.update();R.render(scene,cam);})();
+window.__k={focus,overview};
 </script></body></html>
