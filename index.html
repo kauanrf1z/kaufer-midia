@@ -183,7 +183,7 @@ const MARGEM = 0.15; // margem da Kaufer sobre o CUB (BDI, fundação, muro, pro
 const SHEETS_URL = "https://script.google.com/macros/s/AKfycbxNiCbrduNVLeppnrNqRAOjsQT4n5hjH122ZwRNoh6bwdw89Udck244MJtof3x9clVH/exec"; // URL do Apps Script que grava os leads na planilha
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const num = id => parseFloat(document.getElementById(id).value)||0;
-const LOTE_KAUFER = 38000; // lote 6x25 da Kaufer em Quixadá, financiado inteiro junto com a obra
+const LOTE_KAUFER = 38000; // lote 6x25 de parceiro em Quixadá, financiado inteiro junto com a obra
 const terrenoSel = () => (document.querySelector('input[name=terreno]:checked')||{}).value;
 const loteKaufer = () => terrenoSel()==='nao' && (document.querySelector('input[name=lote]:checked')||{}).value==='kaufer';
 document.querySelectorAll('input[name=terreno]').forEach(r=>r.addEventListener('change',()=>{
@@ -208,7 +208,7 @@ function pmt(pv, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return pv*i/(1-Math.
 function pvFrom(p, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return p*(1-Math.pow(1+i,-n))/i; }
 function escolher(a){document.getElementById('area').value=a;document.getElementById('padrao').value='1793.69';atualizaObra();document.getElementById('f').scrollIntoView({behavior:'smooth'});}
 let resumo='';
-// Preços finais do lançamento (21/12/2026). lote = casa com lote da Kaufer (obra menor, a Kaufer ganha no lote); proprio = terreno do cliente.
+// Preços finais do lançamento (21/12/2026). lote = casa + lote de parceiro em Quixadá (obra menor, a Kaufer ganha no lote); proprio = terreno do cliente.
 const MODELOS={'51.8':{lote:141900,proprio:154900},'66.1':{lote:161900,proprio:174900},'78.7':{lote:171900,proprio:184900}};
 function obraValor(){ const a=num('area'),pd=document.getElementById('padrao').value,m=MODELOS[String(a)]; if(pd==='1793.69'&&m) return loteKaufer()?m.lote:m.proprio; return Math.round(a*parseFloat(pd)*(1+MARGEM)); }
 function atualizaObra(){ document.getElementById('vObraTxt').textContent=brl(obraValor()); }
@@ -237,7 +237,7 @@ document.getElementById('f').addEventListener('submit', e=>{
   const imovel=vTer+obra;
   const prazo=Math.max(60, Math.min(420, Math.floor((80.5-idade)*12)));
   const proprio=(t==='sim'?vTer:0)+fgts;
-  // Lote da Kaufer: o lote é financiado inteiro e a entrada é 20% só da obra.
+  // Casa + lote: o lote é financiado inteiro e a entrada é 20% só da obra.
   let fin=lk? Math.min(vTer+obra*0.8, Math.max(0, imovel-proprio)) : Math.min(imovel*0.8, Math.max(0, imovel-proprio));
   let parcela=pmt(fin,F.j,prazo);
   const cap=renda*0.30;
