@@ -305,7 +305,7 @@ function build(k){
   b(0.12,0.2,1.85,2.05,-0.17,-0.1,M(0x1d1d1d,0.5,0.5));{const l=new THREE.PointLight(0xffc98a,0,2.5,2);l.position.set(0.16,1.8,-0.3);grp.add(l);interiorLights.push(l)}
   {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#2b2b2b';g.font='800 96px Figtree, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Nº',128,68);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.18),new THREE.MeshStandardMaterial({map:t,transparent:true}));pl.position.set(0.15,1.45,-0.105);pl.rotation.y=Math.PI;pl.scale.x=-1;grp.add(pl)}
   // pilar de pedra, portão da garagem verde com venezianas, pilar final
-  b(2.45,2.85,0,2.25,-0.05,0.2,pd);b(5.8,6.12,0,2.25,-0.05,0.2,pd);
+  b(2.45,2.85,0,2.75,-0.05,0.2,pd);b(5.8,6.12,0,2.75,-0.05,0.2,pd);b(2.85,5.8,2.5,2.75,-0.05,0.2,pd);// muro de pedra fechando em cima do portão, na altura do pórtico
   b(2.85,5.8,1.95,2.5,0.0,0.12,vd);for(let y=2.05;y<2.42;y+=0.06)b(2.95,5.7,y,y+0.025,-0.03,0.0,vd);
   b(2.85,5.8,0.02,1.93,0.03,0.09,vd);[3.6,4.33,5.06].forEach(x=>b(x-0.02,x+0.02,0.02,1.93,0.0,0.03,vd));
   for(const y0 of [0.1,1.75])for(let y=y0;y<y0+0.15;y+=0.05)b(2.9,5.75,y,y+0.02,-0.01,0.03,vd);
