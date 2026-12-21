@@ -48,7 +48,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .nota{font-size:12px;opacity:.65;margin-top:6px}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600;opacity:.7}
 @media(max-width:700px){.top{flex-direction:column}.guia{width:auto;max-height:30vh}.lista{display:none}h1{font-size:16px}.bar button{padding:0 10px;font-size:13px;min-height:40px}.sep{display:none}.mods button{min-height:36px;font-size:13px}}
-
 @media(max-width:700px){
  .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
  .mods button{padding:5px 6px;font-size:12px;min-height:0}
@@ -62,7 +61,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
  .bar button{flex:none;white-space:nowrap}
 }
 body.emb .cta3d,body.emb .nota,body.emb .card h1,body.emb .sub{display:none!important}
-body.emb .mods{margin-top:0}</style>
+body.emb .mods{margin-top:0}
+</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 </head>
 <body>
@@ -179,6 +179,7 @@ const mat={
  tecido:M(0xb9ad98,0.95),tecido2:M(0x6f7f6a,0.95),linho:M(0xf3efe6,0.9),manta:M(0xc79a4a,0.9),azul:M(0x5b7fa6,0.9),
  branco:M(0xfafafa,0.4),louca:M(0xffffff,0.15),inox:M(0xb9bdc2,0.3,0.8),granito:M(0x3a3634,0.3),preto:M(0x1c1c1e,0.5),
  verde:M(0x4f7a45,0.9),verde2:M(0x6c9a55,0.9),tronco:M(0x6b4f3a,0.9),vaso:M(0xa8603a,0.8),
+ azulejoBox:M(0xffffff,0.25,0,{map:ceramica('#9fb8a6','#7f9886',8,3)}),cinzaLouca:M(0xe9ecec,0.25),toalha:M(0xc0653f,0.95),tapeteB:M(0x8fa58f,1),espelho:M(0xdfe9ec,0.02,0.9),
  vidro:new THREE.MeshPhysicalMaterial({color:0xcfe6ee,roughness:0.05,transmission:0.9,transparent:true,opacity:0.3,depthWrite:false}),
  led:new THREE.MeshBasicMaterial({color:0xfff1d6}),muro:M(0xe9e3d8,0.95)
 };
@@ -190,7 +191,7 @@ mat.pedra=M(0xffffff,0.95,0,{map:pedraT,bumpMap:pedraT,bumpScale:0.05});
 mat.terracotaF=M(0xc85a2c,0.92);mat.verdeEsq=M(0x3e5142,0.55,0.2);
 const telhaInst=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.75,map:telhaT});
 
-let forro=null,varRoof=null,skyLights=[],casa=null,walls=[],labels=null,markers=[],roof=null,interiorLights=[],cur='familia',info=null;
+let bathLights=[],forro=null,varRoof=null,skyLights=[],casa=null,walls=[],labels=null,markers=[],roof=null,interiorLights=[],cur='familia',info=null;
 // casa = grupo espelhado: em planta x=0 é a divisa esquerda (vista da rua)
 const B=(x0,x1,y0,y1,z0,z1,m,par)=>{const g=new THREE.Mesh(new THREE.BoxGeometry(Math.max(x1-x0,0.001),Math.max(y1-y0,0.001),Math.max(z1-z0,0.001)),m);g.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.castShadow=g.receiveShadow=true;(par||casa).add(g);return g};
 const C=(r,h,x,y,z,m,rt=r,seg=24)=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(r,rt,h,seg),m);g.position.set(x,y+h/2,z);g.castShadow=g.receiveShadow=true;casa.add(g);return g};
@@ -259,7 +260,7 @@ const arvore=(x,z)=>{C(0.12,2.0,x,0,z,mat.tronco,0.16);[[0,3.0,0,1.2],[0.7,2.7,0
 
 function build(k){
  if(casa){S.remove(casa);casa.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material!==mat&&o.material.dispose&&walls.some(w=>w.mats.includes(o.material)))o.material.dispose()})}
- varRoof=null;casa=new THREE.Group();walls=[];interiorLights=[];markers=[];skyLights=[];
+ varRoof=null;casa=new THREE.Group();walls=[];interiorLights=[];bathLights=[];markers=[];skyLights=[];
  labels=new THREE.Group();casa.add(labels);
  const L=layout(k);info=L;const {rooms,hy0,D}=L;const Z=FRONT;// casa começa no recuo de 4 m
  const zh=Z+hy0,ze=Z+D;const q=n=>rooms.filter(r=>r.k===n);
@@ -351,7 +352,7 @@ function build(k){
  const vC=[];bandas.forEach(r=>{const y=Z+r.y;if(r.k==='quarto'||r.k==='casal')vC.push({a:y+0.1,b:y+0.9,k:'porta'});if(r.k==='banho')vC.push({a:y+0.05,b:y+0.85,k:'porta'})});
  wall('z',CX1,INT,Z+corr.y+INT,Z+corr.y+corr.h,vC);
  // azulejo até o teto nos banheiros (faixa na parede direita)
- rooms.filter(r=>r.k==='banho'||r.k==='banho_s').forEach(r=>{const y=Z+r.y;B(HW-EXT-0.01,HW-EXT,0.05,1.5,y,y+r.h,mat.azulejo)});
+ 
  // ---- telhado: duas águas, cumeeira ao longo da casa; sem beiral sobre o vizinho (calha na divisa) ----
  roof=new THREE.Group();casa.add(roof);
  // telhas coloniais: uma peça curva por telha, com variação de cor
@@ -373,7 +374,7 @@ function build(k){
    const l=new THREE.SpotLight(0xfff4dc,0,6,0.7,0.6);l.position.set(0.6,H+0.3,z);l.target.position.set(0.6,0,z);casa.add(l,l.target);skyLights.push(l)}}
   // forro de madeira: aparece quando você está dentro de casa ou vê a casa pronta
   forro=new THREE.Group();casa.add(forro);B(EXT,HW-EXT,H,H+0.03,zh+EXT,ze-EXT,mat.madeiraC,forro);
-  rooms.forEach(r=>{if(r.k==='quarto'||r.k==='casal'||r.k==='sala'){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.03,20),mat.led);l.position.set(r.x+r.w/2,H-0.015,Z+r.y+r.h/2);forro.add(l)}});
+  rooms.forEach(r=>{if(['quarto','casal','sala','banho','banho_s'].includes(r.k)){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.03,20),mat.led);l.position.set(r.x+r.w/2,H-0.015,Z+r.y+r.h/2);forro.add(l)}});
  }
  // varanda (uma água, telha cerâmica, pilares de madeira) ou marquise
  if(varanda){B(0,HW,0.03,0.06,Z,zh,mat.madeira).castShadow=false;
@@ -442,12 +443,44 @@ function build(k){
    {const l=new THREE.PointLight(0xffe2b8,0,3.5,2);l.position.set(x+1.6,H-0.2,zc);casa.add(l);interiorLights.push(l)}
   }
   if(r.k==='banho'||r.k==='banho_s'){
-   const s_=r.k==='banho';const sx=s_?x+0.95:x+1.75,sz=s_?y+0.02:y+h-0.45,vx=s_?x+1.65:x+1.25;
-   B(sx,sx+0.5,0.8,0.86,sz,sz+0.43,mat.granito);C(0.17,0.12,sx+0.25,0.75,sz+0.2,mat.louca,0.12);B(sx,sx+0.5,0.3,0.8,sz,sz+0.4,mat.madeiraC);
-   B(sx+0.05,sx+0.45,1.05,1.7,s_?y+0.02:y+h-0.04,s_?y+0.04:y+h-0.02,M(0xcfe0e6,0.05,0.6));// espelho
-   C(0.19,0.4,vx+0.19,0,y+0.45,mat.louca,0.16);B(vx,vx+0.38,0.3,0.75,y+0.02,y+0.22,mat.louca);
-   if(s_){B(x+w-0.93,x+w-0.92,0.05,2.0,y,y+h,mat.vidro).castShadow=false;C(0.08,0.02,x+w-0.4,2.05,y+h/2,mat.inox)}
-   else{B(x+1.02,x+1.03,0.05,2.0,y,y+h,mat.vidro).castShadow=false;C(0.08,0.02,x+0.5,2.05,y+h/2,mat.inox)}
+   const s_=r.k==='banho';
+   // revestimento: azulejo claro até 1,50 m e azulejo verde-sálvia até o teto dentro do box
+   const T=(f,a0,a1,y0,y1,m)=>{if(a1-a0<0.02)return;const e=0.004,t=0.006;
+    if(f==='z0')B(a0,a1,y0,y1,y+e,y+e+t,m);else if(f==='z1')B(a0,a1,y0,y1,y+h-e-t,y+h-e,m);
+    else if(f==='x0')B(x+e,x+e+t,y0,y1,a0,a1,m);else B(x+w-e-t,x+w-e,y0,y1,a0,a1,m)};
+   const bx0=s_?x+w-0.95:x,bx1=s_?x+w:x+1.02,AZ=mat.azulejo,BX=mat.azulejoBox,top=H-0.04;
+   if(s_){T('z0',x,bx0,0.05,1.5,AZ);T('z0',bx0,bx1,0.05,top,BX);T('z1',x,bx0,0.05,1.5,AZ);T('z1',bx0,bx1,0.05,top,BX);
+    T('x1',y,y+0.45,0.05,top,BX);T('x1',y+1.05,y+h,0.05,top,BX);T('x1',y+0.45,y+1.05,0.05,1.5,BX);T('x1',y+0.45,y+1.05,2.1,top,BX);
+    T('x0',y+0.85,y+h,0.05,1.5,AZ)}
+   else{T('z0',bx0,bx1,0.05,top,BX);T('z0',bx1,x+2.1,0.05,1.5,AZ);T('z0',x+2.9,x+w,0.05,1.5,AZ);T('z1',bx0,bx1,0.05,top,BX);T('z1',bx1,x+w,0.05,1.5,AZ);
+    T('x0',y,y+h,0.05,top,BX);T('x1',y,y+h,0.05,1.5,AZ)}
+   // box: vidro fixo com perfil de inox, ralo linear, chuveiro e nicho
+   const gx=s_?bx0:bx1,gz0=y+0.02,gz1=y+0.9;
+   B(gx-0.004,gx+0.004,0.08,2.0,gz0,gz1,mat.vidro).castShadow=false;B(gx-0.012,gx+0.012,1.98,2.0,gz0,gz1,mat.inox);B(gx-0.012,gx+0.012,0.06,2.0,gz1-0.02,gz1,mat.inox);
+   B(gx-0.03,gx+0.03,0.05,0.07,y+0.02,y+h-0.02,mat.granito);// soleira do box
+   B(bx0+0.08,bx1-0.08,0.05,0.056,y+h-0.16,y+h-0.1,mat.inox);// ralo linear
+   {const cx=(bx0+bx1)/2,wz=y+h-0.01;B(cx-0.012,cx+0.012,1.2,2.2,wz-0.03,wz,mat.inox);B(cx-0.012,cx+0.012,2.18,2.2,wz-0.3,wz,mat.inox);C(0.11,0.015,cx,2.17,wz-0.32,mat.inox);
+    C(0.035,0.05,cx,1.1,wz-0.03,mat.inox).rotation.x=Math.PI/2;// misturador
+    B(cx-0.3,cx+0.3,1.25,1.27,wz-0.12,wz-0.006,mat.granito);// prateleira do nicho
+    [[-0.2,mat.branco],[-0.1,mat.toalha],[0.05,mat.tapeteB]].forEach(([a,m])=>C(0.03,0.17,cx+a,1.27,wz-0.06,m))}
+   // bancada: gabinete suspenso de madeira, tampo de granito, cuba de apoio, misturador, espelho redondo
+   const d=s_?1:-1,wz=s_?y:y+h,vx0=s_?x+0.9:x+1.75,vx1=s_?x+1.5:x+2.65,Zf=o=>wz+d*o,zr=(a,b)=>[Math.min(Zf(a),Zf(b)),Math.max(Zf(a),Zf(b))];
+   {const [a,b]=zr(0.01,0.45);RB(vx0,vx1,0.25,0.8,a,b,mat.madeiraC,0.015);const [c,e]=zr(0.45,0.456);B(vx0+0.02,vx1-0.02,0.66,0.68,c,e,mat.puxador)}
+   {const [a,b]=zr(0.0,0.48);RB(vx0-0.02,vx1+0.02,0.8,0.83,a,b,mat.granito,0.006)}
+   {const cxm=(vx0+vx1)/2,[a,b]=zr(0.1,0.42);RB(cxm-0.21,cxm+0.21,0.83,0.95,a,b,mat.louca,0.04);const cb=C(0.15,0.004,cxm,0.951,Zf(0.26),mat.cinzaLouca);cb.scale.z=0.75;
+    C(0.014,0.26,cxm,0.83,Zf(0.06),mat.inox);const bico=B(cxm-0.012,cxm+0.012,1.06,1.085,...zr(0.06,0.17),mat.inox);
+    const fr=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.022,10,40),mat.madeira);fr.position.set(cxm,1.58,Zf(0.025));casa.add(fr);
+    const es=new THREE.Mesh(new THREE.CircleGeometry(0.29,40),mat.espelho);es.position.set(cxm,1.58,Zf(0.02));es.rotation.y=s_?0:Math.PI;casa.add(es);
+    const ar=new THREE.Mesh(new THREE.SphereGeometry(0.05,14,10),mat.led);ar.position.set(cxm,2.0,Zf(0.07));casa.add(ar)}
+   // porta-toalha com toalha terracota ao lado da bancada
+   {const tx0=s_?vx0-0.5:vx1+0.06,[a,b]=zr(0.04,0.06);B(tx0,tx0+0.42,1.18,1.2,a,b,mat.inox);const [c,e]=zr(0.06,0.09);RB(tx0+0.03,tx0+0.39,0.72,1.21,c,e,mat.toalha,0.012)}
+   // bacia com caixa acoplada (duplo acionamento)
+   {const vx=s_?x+1.65:x+1.25,cx=vx+0.19,zc=y+0.5;const pd=C(0.12,0.38,cx,0,zc-0.03,mat.louca,0.15,28);pd.scale.z=1.35;
+    const bw=C(0.19,0.06,cx,0.37,zc,mat.louca,0.17,32);bw.scale.z=1.3;const st=C(0.185,0.025,cx,0.43,zc+0.01,mat.branco,0.185,32);st.scale.z=1.25;
+    RB(vx+0.01,vx+0.37,0.4,0.82,y+0.02,y+0.2,mat.louca,0.035);C(0.03,0.008,cx,0.82,y+0.11,mat.inox)}
+   // tapete de banho e luz própria
+   {const [a,b]=s_?[y+0.75,y+1.3]:[y+0.5,y+1.05];RB(s_?bx0-0.75:bx1+0.08,s_?bx0-0.08:bx1+0.75,0.05,0.065,a,b,mat.tapeteB,0.005)}
+   {const l=new THREE.PointLight(0xfff0dc,0,3.2,2);l.position.set(x+w/2,H-0.35,y+h/2);casa.add(l);bathLights.push(l)}
   }
  });
  // luz da sala
@@ -505,7 +538,7 @@ function guia(k,L){const {rooms,hy0,D}=L,Z=FRONT,zh=Z+hy0,ze=Z+D,m=MODELOS[k];co
   sp:['Piso de <b>madeira</b> (tacos ou vinílico amadeirado)','Cabeceiras de madeira ripada','Janela de 1,20 m com veneziana de madeira'],ob:'Também funciona como escritório ou quarto de hóspedes.'}));
  out.push({t:'Banheiro social',m:[2.75,2.0,Z+ban.y+0.75],v:{p:[1.45,1.7,Z+ban.y+1.3],t:[4.3,0.8,Z+ban.y+0.55]},tx:`${f2(ban.w)} × ${f2(ban.h)} m. A largura de 1,50 m segue o mínimo do Minha Casa Minha Vida e deixa o banheiro adaptável.`,
   sp:['Box de vidro junto à janela','Bancada de granito com gabinete de madeira','Azulejo claro até o teto na área do box','Porta de 0,80 m e giro de 1,50 m para cadeira de rodas (MCMV)'],ob:'Janela alta (peitoril de 1,50 m) para o recuo lateral.'});
- if(bs)out.push({t:'Banho da suíte',m:[2.75,2.0,Z+bs.y+bs.h/2],v:{p:[4.0,1.7,Z+bs.y+bs.h-0.15],t:[1.4,0.7,Z+bs.y+0.45]},tx:`${f2(bs.w)} × ${f2(bs.h)} m, com porta de dentro da suíte. Fica na mesma prumada de água e esgoto do banheiro social.`,sp:['Box de 1,00 m de largura junto à parede do corredor','Vaso com caixa acoplada e bancada de 0,90 m','Janela alta para o recuo lateral','Piso cerâmico antiderrapante e azulejo até o teto no box'],ob:'Quem compra o Início já deixa a parede do fundo do quarto preparada para esta porta.'});
+ if(bs)out.push({t:'Banho da suíte',m:[2.75,2.0,Z+bs.y+bs.h/2],v:{p:[3.0,1.7,Z+bs.y+0.22],t:[2.0,0.95,Z+bs.y+bs.h]},tx:`${f2(bs.w)} × ${f2(bs.h)} m, com porta de dentro da suíte. Fica na mesma prumada de água e esgoto do banheiro social.`,sp:['Box de 1,00 m de largura junto à parede do corredor','Vaso com caixa acoplada e bancada de 0,90 m','Janela alta para o recuo lateral','Piso cerâmico antiderrapante e azulejo até o teto no box'],ob:'Quem compra o Início já deixa a parede do fundo do quarto preparada para esta porta.'});
  out.push({t:bs?'Suíte':'Quarto do casal',m:[2.75,2.0,Z+f.y+f.h/2],v:{p:[3.95,1.65,Z+f.y+f.h-0.25],t:[1.0,0.7,Z+f.y+0.9]},tx:bs?`O quarto do casal do Início vira suíte: ganha atrás dele um banheiro próprio de ${f2(bs.w)} × ${f2(bs.h)} m, com porta de dentro do quarto.`:`${f2(f.w)} × ${f2(f.h)} m (${f1(f.w*f.h)} m²), com janela para o recuo. A parede do fundo já fica pronta para virar a porta do banho da suíte no modelo Família.`,
   sp:['Cama de casal com cabeceira de madeira na parede do corredor','Guarda-roupa de 1,70 m','Piso de madeira e janela de 1,20 m'].concat(bs?['Banho da suíte com box, vaso e bancada de 0,90 m']:[]),ob:'Os dois banheiros ficam do mesmo lado da casa, perto da cozinha e do tanque: menos tubo e menos mão de obra.'});
  out.push({t:'Luz natural e ventilação',m:[0.6,H+0.6,Z+corr.y+corr.h/2],v:{p:[0.6,1.6,Z+corr.y+0.2],t:[0.6,1.2,ze]},tx:'A casa é comprida, então a luz e o vento precisam atravessar de ponta a ponta. A porta da frente, o corredor e a porta do fundo formam um túnel de vento, e cada cômodo tem janela para o recuo.',
@@ -537,7 +570,7 @@ const go=(k,inst)=>{if(tour)stopTour();
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))};
 document.getElementById('bar').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
 let showLabels=true;tN.onclick=()=>{showLabels=!showLabels;tN.setAttribute('aria-pressed',showLabels)};
-const trocar=(k,inst)=>{cur=k;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));build(k);interiorLights.forEach(l=>l.intensity=ci===1?2.4:0);
+const trocar=(k,inst)=>{cur=k;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));build(k);
  gList.innerHTML=G.map((g,i)=>`<button data-i="${i}" title="${g.t}">${i+1}</button>`).join('');show(0,false);go('geral',inst);
  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)};
 document.getElementById('mods').onclick=e=>{const b=e.target.closest('[data-m]');if(b)trocar(b.dataset.m)};
@@ -596,6 +629,8 @@ R.setAnimationLoop(t=>{
  {const fv=(innerWidth<700?62:50)+(inside?22:0);if(Math.abs(cam.fov-fv)>0.5){cam.fov+=(fv-cam.fov)*0.15;cam.updateProjectionMatrix()}}
  if(labels)labels.visible=showLabels&&!inside&&!(roof&&roof.visible);
  for(const l of skyLights)l.intensity=(ci===0&&inside)?6:0;
+ for(const l of interiorLights)l.intensity=ci===1?2.4:0;
+ for(const l of bathLights)l.intensity=inside?(ci===1?2.2:1.4):0;// vale também depois de trocar de modelo
  const solid=roof&&roof.visible;
  for(const w of walls){const out=!solid&&tmp.copy(cam.position).sub(w.p).dot(w.n)>0;const o=out?0.07:1;if(w.hide){w.grp.visible=!out;continue}for(const mm of w.mats){mm.opacity=o;mm.depthWrite=!out}w.grp.traverse(m=>{if(m.isMesh)m.castShadow=!out})}
  if(comp)comp.render();else R.render(S,cam)});
