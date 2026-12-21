@@ -67,8 +67,13 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
   <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Não tem terreno? Casa + lote a partir de R$ 180.900 em Quixadá. Já tem? Ele entra na sua entrada. Quixadá, Canindé, Maracanaú e Maranguape.</p>
 
   <form class="card" id="f" novalidate>
-    <label class="q" for="renda">Renda bruta da família por mês</label>
-    <div class="money"><span>R$</span><input type="number" id="renda" inputmode="numeric" placeholder="Ex.: 2800" min="0"></div>
+    <label class="q" for="renda">Renda bruta da família por mês <span class="hint">(some a renda do casal)</span></label>
+    <div class="money"><span>R$</span><input type="number" id="renda" inputmode="numeric" placeholder="Ex.: 3200" min="0"></div>
+    <p class="hint" style="margin-top:6px">Some a renda de quem vai morar com você: é ela que diz qual casa cabe.</p>
+
+    <label class="q" for="fgts">Tem FGTS ou alguma reserva para a entrada? <span class="hint">(0 se não tiver)</span></label>
+    <div class="money"><span>R$</span><input type="number" id="fgts" inputmode="numeric" value="0"></div>
+    <p class="hint" style="margin-top:6px">Some o saldo do FGTS e o que tiver guardado. Isso pesa muito na entrada.</p>
 
     <label class="q" for="idade">Idade de quem vai financiar (o mais velho)</label>
     <input type="number" id="idade" inputmode="numeric" placeholder="Ex.: 32" min="18" max="80">
@@ -106,8 +111,6 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     </select>
     <div class="alert" style="margin-top:10px">Valor estimado da construção: <b id="vObraTxt">—</b><br><span class="hint">Área × CUB do Ceará (SindusCon-CE, nov/2026), com fundação, projetos e administração da obra. O valor final sai do orçamento do engenheiro.</span></div>
 
-    <label class="q" for="fgts">Saldo de FGTS <span class="hint">(0 se não tiver)</span></label>
-    <div class="money"><span>R$</span><input type="number" id="fgts" inputmode="numeric" value="0"></div>
 
     <label class="q" for="cidade">Cidade</label>
     <select id="cidade"><option>Quixadá</option><option>Canindé</option><option>Maracanaú</option><option>Maranguape</option><option>Quixeramobim</option><option>Outra cidade</option></select>
@@ -134,6 +137,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
       <div><span>Entrada (terreno + FGTS)</span><b id="rProprio"></b></div>
       <div><span>Entrada a completar</span><b id="rFalta"></b></div>
     </div>
+    <div class="alert" id="rModelo" style="display:none;border:2px solid #FFC400"></div>
     <div class="alert" id="rAlerta"></div>
     <div class="alert" id="rEntrada" style="display:none;background:#111;color:#fff"></div>
     <div class="alert ok" id="rSub"></div>
@@ -264,16 +268,25 @@ document.getElementById('f').addEventListener('submit', e=>{
   if(falta>0){ en.style.display='block'; en.innerHTML='<b style="color:#FFC400">Entrada: primeiro o subsídio e o FGTS, depois até 50x com a Kaufer.</b><br>Antes do subsídio, faltam '+brl(falta)+'. Na Faixa 1 e 2, o subsídio do governo e o seu FGTS podem cobrir boa parte disso. O que sobrar fica em até 50 parcelas, a partir de <b>'+brl(falta/50)+'/mês</b>. Condições finais na proposta.'; }
   else { en.style.display='none'; }
   document.getElementById('rAlerta').textContent=alerta;
+  // funil por renda (proposta aprovada pelo Kauan em 21/12; faixas internas, revisar com os preços v9)
+  const rEq=renda+(t==='sim'?400:0);
+  const modelo= rEq<2300?null : rEq<2900?{k:'compacta',n:'Kaufer Compacta',d:'2 quartos, a casa para sair do aluguel',a:42} : rEq<3200?{k:'inicio',n:'Kaufer Início',d:'2 quartos, 51,8 m²',a:51.8} : rEq<3500?{k:'familia',n:'Kaufer Família',d:'2 quartos com suíte, 59,4 m²',a:59.4} : {k:'plus',n:'Kaufer Plus',d:'3 quartos com suíte, 67,5 m²',a:67.5};
+  const nota= !modelo||(fgts<=0&&t!=='sim') ? 'C' : (falta<=4300 ? 'A' : 'B');
+  const bm=document.getElementById('rModelo'); bm.style.display='block';
+  bm.innerHTML= modelo ? '<b>Casa indicada para a sua renda: '+modelo.n+'</b><br>'+modelo.d+'. '+(nota==='A'?'Com o que você já tem, a entrada pode fechar: fale com o engenheiro.':nota==='B'?'Falta parte da entrada: o engenheiro monta com você o plano de FGTS, sinal e parcelas.':'Sem reserva para a entrada ainda: comece juntando FGTS ou um sinal. A gente te mostra quanto.')+(modelo.k!=='plus'?'<br><span class="hint">Se somar mais renda, cabe um modelo maior.</span>':'')
+    : '<b>Ainda não cabe, mas dá para chegar lá.</b><br>Com renda familiar abaixo de R$ 2.300, a Caixa libera pouco hoje. Caminhos: somar a renda de quem vai morar com você, juntar FGTS ou um sinal e entrar na lista de espera da Kaufer. Chame no WhatsApp que a gente te avisa quando couber.';
+  window.__funil={modelo:modelo?modelo.k:'lista-espera',nota:nota};
   const s=document.getElementById('rSub'); s.style.display='block'; s.textContent=F.sub;
   resumo=(document.getElementById('nome').value.trim()?'Nome: '+document.getElementById('nome').value.trim()+'\n':'')+'WhatsApp: '+fone+'\nCidade: '+document.getElementById('cidade').value
     +'\nRenda: '+brl(renda)+' ('+F.n+')'
+    +'\nCasa indicada: '+(window.__funil?window.__funil.modelo:'-')+' (nota '+(window.__funil?window.__funil.nota:'-')+')'
     +'\nIdade: '+idade
     +'\nTerreno: '+(t==='sim'?'tenho, vale ~'+brl(vTer):(lk?'quero lote com a Kaufer ('+brl(vTer)+')':'ainda não (lote ~'+brl(vTer)+')'))
     +'\nCasa: '+num('area')+' m², '+document.getElementById('padrao').selectedOptions[0].text.split(':')[0]+' (~'+brl(obra)+')'
     +'\nFGTS: '+brl(fgts)
     +'\nParcela estimada: '+brl(parcela)+' em '+prazo+' meses'
     +'\nEntrada a completar: '+brl(falta)+(falta>0?' (até 50x de ~'+brl(falta/50)+')':'');
-  salvaLead({nome:document.getElementById('nome').value.trim(), fone:fone, cidade:document.getElementById('cidade').value, renda:renda, faixa:F.n, idade:idade, terreno:(lk?'lote-kaufer':t), valorTerreno:vTer, area:num('area'), padrao:document.getElementById('padrao').selectedOptions[0].text.split(':')[0], obra:obra, fgts:fgts, parcela:Math.round(parcela), entrada:Math.round(falta), consentimento:document.getElementById('lgpd').checked});
+  salvaLead({nome:document.getElementById('nome').value.trim(), fone:fone, cidade:document.getElementById('cidade').value, renda:renda, faixa:F.n, modelo:window.__funil.modelo, nota:window.__funil.nota, idade:idade, terreno:(lk?'lote-kaufer':t), valorTerreno:vTer, area:num('area'), padrao:document.getElementById('padrao').selectedOptions[0].text.split(':')[0], obra:obra, fgts:fgts, parcela:Math.round(parcela), entrada:Math.round(falta), consentimento:document.getElementById('lgpd').checked});
   res.scrollIntoView({behavior:'smooth'});
 });
 function salvaLead(d){ if(!SHEETS_URL||!d.consentimento) return; try{ fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}); }catch(e){} }
