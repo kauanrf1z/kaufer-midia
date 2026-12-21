@@ -74,11 +74,11 @@ body.emb .mods{margin-top:0}
     <h1><i></i>Casas Kaufer em 3D · uma casa que cresce</h1>
     <p class="sub" id="sub">Aperte ▶ Passeio para entrar na casa · arraste para girar</p>
     <div class="mods" id="mods">
-      <button data-m="inicio" aria-pressed="false">Início<small><span class="d">base · 2 quartos · </span>51,8 m²<br><b>a partir de R$ 794/mês*</b></small></button>
-      <button data-m="familia" aria-pressed="true">Família<small><span class="d">+ varanda e suíte · </span>66,1 m²<br><b>a partir de R$ 889/mês*</b></small></button>
-      <button data-m="plus" aria-pressed="false">Plus<small><span class="d">+ quarto 3 · </span>78,7 m²<br><b>a partir de R$ 967/mês*</b></small></button>
+      <button data-m="inicio" aria-pressed="false">Início<small><span class="d">base · 2 quartos · </span>51,8 m²<br><b>a partir de R$ 785/mês*</b></small></button>
+      <button data-m="familia" aria-pressed="true">Família<small><span class="d">+ varanda e suíte · </span>66,1 m²<br><b>a partir de R$ 880/mês*</b></small></button>
+      <button data-m="plus" aria-pressed="false">Plus<small><span class="d">+ quarto 3 · </span>78,7 m²<br><b>a partir de R$ 959/mês*</b></small></button>
     </div>
-    <p class="nota">Estudo preliminar ilustrativo. <span class="nota-l">Medidas finais saem do projeto aprovado. </span>*Parcela a partir de, com lote em Quixadá, financiado junto (casa + lote a partir de R$ 182.900, 205.900 e 224.900), Faixa 1, 360 meses, antes do subsídio. Com terreno próprio: a partir de R$ 754, 849 e 928. No Plus, a parcela varia conforme a faixa de renda.</p>
+    <p class="nota">Estudo preliminar ilustrativo. <span class="nota-l">Medidas finais saem do projeto aprovado. </span>*Parcela a partir de, com lote em Quixadá, financiado junto (casa + lote a partir de R$ 180.900, 203.900 e 222.900), Faixa 1, 360 meses, antes do subsídio. Com terreno próprio: a partir de R$ 746, 841 e 920. No Plus, a parcela varia conforme a faixa de renda.</p>
     <p class="cta3d" style="margin-top:8px"><a href="../?origem=maquete" target="_top" style="display:inline-block;background:#FFC400;color:#0d0d0d;font-weight:800;padding:9px 14px;border-radius:10px;text-decoration:none">Simular minha parcela</a> <a href="../modelos/" target="_top" style="color:inherit;font-weight:600;margin-left:8px">Ver plantas</a></p>
   </div>
   <section class="card guia" id="guia" aria-live="polite">
@@ -294,7 +294,7 @@ function build(k){
   b(-0.7,-0.55,0,7.5,-1.25,-1.1,M(0x9a9a9a,0.6));b(-0.7,1.2,7.3,7.4,-1.22,-1.13,M(0x9a9a9a,0.6))}
  // ---- fachada da rua: muro-fachada no padrão da R01 (projeto da Mainara) ----
  {const grp=new THREE.Group();casa.add(grp);const ms=[];
-  const tc=mat.texturaCinza,lj=mat.laranjaR01,al=mat.aluminio,b=(x0,x1,y0,y1,z0,z1,m)=>B(x0,x1,y0,y1,z0,z1,m,grp);
+  const al=mat.aluminio,b=(x0,x1,y0,y1,z0,z1,m)=>B(x0,x1,y0,y1,z0,z1,m,grp);
   // cobogó de cimento estampado (4 desenhos), com furos vazados
   const cobT=(nx,ny)=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
    const cell=(ox,oy,k)=>{g.fillStyle='#f1efe9';g.fillRect(ox,oy,128,128);g.strokeStyle='#b9b5ac';g.lineWidth=4;g.strokeRect(ox+2,oy+2,124,124);g.fillStyle='rgba(0,0,0,0)';g.globalCompositeOperation='destination-out';
@@ -305,27 +305,50 @@ function build(k){
     g.globalCompositeOperation='source-over'};
    cell(0,0,0);cell(128,0,2);cell(0,128,1);cell(128,128,3);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(nx,ny);t.anisotropy=8;
    return new THREE.MeshStandardMaterial({map:t,alphaTest:0.5,side:THREE.DoubleSide,roughness:0.9})};
-  // muro em textura cinza, 3,20 m de altura
-  b(0,2.7,2.86,3.2,-0.05,0.1,tc);b(2.7,2.95,0,3.2,-0.05,0.1,tc);b(2.95,5.85,2.47,3.2,-0.05,0.1,tc);b(5.85,6.0,0,3.2,-0.05,0.1,tc);b(0,6.0,3.2,3.24,-0.07,0.12,mat.cimentado);// pingadeira
-  // pórtico laranja
-  b(0,0.22,0,2.86,-0.12,0.1,lj);b(0,2.7,2.56,2.86,-0.12,0.1,lj);b(2.15,2.7,0,2.86,-0.12,0.1,lj);
-  // cobogó em L: coluna à esquerda e faixa sobre a porta
-  b(0.22,1.22,0.45,2.56,-0.0,0.07,cobT(2,4.2));b(1.22,2.15,2.2,2.56,-0.0,0.07,cobT(1.9,0.72));
-  // floreira laranja com plantas
-  b(0.0,1.3,0,0.45,-0.42,0.07,lj);b(0.05,1.25,0.4,0.43,-0.38,0.0,M(0x4a3626,1));
-  [[0.35,-0.22,0.24],[0.75,-0.2,0.3],[1.05,-0.2,0.22]].forEach(([x,z,r],i)=>tufo(x,0.45+r*0.7,z,r,i));
-  for(let i=0;i<6;i++){const f=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.7+rnd(i)*0.5,4),folhas[i%4]);f.position.set(0.25+rnd(i+1)*0.85,0.8+rnd(i+2)*0.25,-0.2);f.rotation.z=(rnd(i+3)-0.5)*0.8;f.scale.z=0.25;f.castShadow=true;grp.add(f)}
-  // porta pivotante de alumínio branco com puxador vertical
-  b(1.22,2.15,0,0.03,0.0,0.07,al);b(1.22,1.27,0,2.2,0.0,0.07,al);b(2.1,2.15,0,2.2,0.0,0.07,al);b(1.22,2.15,2.15,2.2,0.0,0.07,al);
-  b(1.27,2.1,0.02,2.15,0.02,0.05,al);[0.5,0.85,1.2,1.55,1.9].forEach(y=>b(1.3,2.07,y,y+0.012,0.012,0.02,M(0xb9bcbc,0.4,0.4)));
-  b(1.96,1.99,0.6,1.7,-0.05,0.012,M(0x9fa3a4,0.25,0.9));
-  // portão basculante de alumínio branco com frisos horizontais
-  b(2.95,5.85,0,2.47,0.0,0.06,al);for(let y=0.33;y<2.4;y+=0.33)b(3.0,5.8,y,y+0.012,-0.005,0.0,M(0xb9bcbc,0.4,0.4));
-  // spots embutidos sobre o portão e arandela
-  [3.5,4.4,5.3].forEach(x=>{const d=C(0.04,0.02,x,2.53,-0.06,mat.led);d.rotation.x=Math.PI/2;d.removeFromParent();grp.add(d);const l=new THREE.SpotLight(0xffd7a0,0,4,0.6,0.6);l.position.set(x,2.5,-0.12);l.target.position.set(x,0,-0.4);grp.add(l,l.target);interiorLights.push(l)});
-  b(2.25,2.37,2.0,2.12,-0.16,-0.12,mat.led);{const l=new THREE.PointLight(0xffc98a,0,2.5,2);l.position.set(2.3,2.0,-0.35);grp.add(l);interiorLights.push(l)}
-  // número da casa no pilar laranja
-  {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#ffffff';g.font='800 96px Figtree, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Nº',128,68);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.18),new THREE.MeshStandardMaterial({map:t,transparent:true}));pl.position.set(2.42,1.6,-0.125);pl.rotation.y=Math.PI;pl.scale.x=-1;grp.add(pl)}
+  // ---- muro-fachada "abraço": bloco de entrada em terracota com arco, muro areia, cobogó como tema ----
+  const noiseT=(base,amp)=>tex(128,128,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<2200;i++){const v=rnd(i*3.1);g.fillStyle=v>0.5?`rgba(255,255,255,${amp})`:`rgba(0,0,0,${amp})`;g.fillRect(rnd(i)*w,rnd(i*7.3)*h,1+rnd(i*1.7)*2,1+rnd(i*2.9)*2)}},1,1);
+  const terra=M(0xffffff,0.95,0,{map:noiseT('#b4613f',0.07)}),areia=M(0xffffff,0.95,0,{map:noiseT('#dcc7a6',0.06)}),terraE=M(0x8f4a2f,0.9),salvia=M(0x7f927a,0.55,0.25),madeiraP=M(0xffffff,0.6,0,{map:mat.madeira.map});
+  terra.bumpMap=terra.map;terra.bumpScale=0.03;areia.bumpMap=areia.map;areia.bumpScale=0.03;
+  // bloco de entrada (0 a 2,75): arco de 1,20 m e rasgo vertical de cobogó, parede de 30 cm
+  {const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(2.75,0);sh.lineTo(2.75,3.2);sh.lineTo(0,3.2);sh.lineTo(0,0);
+   const ar=new THREE.Path();ar.moveTo(0.95,0);ar.lineTo(2.15,0);ar.lineTo(2.15,1.9);ar.absarc(1.55,1.9,0.6,0,Math.PI,false);ar.lineTo(0.95,0);sh.holes.push(ar);
+   const rs=new THREE.Path();rs.moveTo(0.22,0.6);rs.lineTo(0.72,0.6);rs.lineTo(0.72,2.7);rs.absarc(0.47,2.7,0.25,0,Math.PI,false);rs.lineTo(0.22,0.6);sh.holes.push(rs);
+   const g=new THREE.ExtrudeGeometry(sh,{depth:0.3,bevelEnabled:false,curveSegments:24});const m=new THREE.Mesh(g,terra);m.position.z=-0.2;m.castShadow=m.receiveShadow=true;grp.add(m);
+   b(-0.03,2.78,3.2,3.25,-0.23,0.13,mat.cimentado);// pingadeira
+   // cobogó no rasgo vertical (peças claras sobre o terracota) e no arco sobre a porta
+   const cv=cobT(1.25,5.6);cv.color=new THREE.Color(0xf4ece0);b(0.22,0.72,0.6,2.95,-0.06,0.0,cv);
+   const ta=new THREE.Shape();ta.moveTo(0.95,2.12);ta.lineTo(2.15,2.12);ta.lineTo(2.15,1.9);ta.absarc(1.55,1.9,0.6,0,Math.PI,false);ta.lineTo(0.95,2.12);
+   const cm=cobT(2.5,2.5);const tg=new THREE.ShapeGeometry(ta,24);const tm=new THREE.Mesh(tg,cm);tm.position.z=0.03;grp.add(tm);
+   // soleira e piso do nicho
+   b(0.95,2.15,0,0.02,-0.2,0.1,mat.cimentado)}
+  // porta pivotante de madeira (cumaru ou alumínio amadeirado) no fundo do arco
+  b(0.95,2.15,2.08,2.12,0.02,0.09,terraE);
+  b(0.97,2.13,0,2.08,0.03,0.08,madeiraP);[0.35,0.7,1.05,1.4,1.75].forEach(y=>b(1.0,2.1,y,y+0.012,0.024,0.03,M(0x5a3b22,0.7)));
+  b(1.95,1.98,0.55,1.65,0.0,0.024,M(0x2b2b2b,0.35,0.8));
+  // arandela dentro do arco, lavando a porta
+  b(1.5,1.6,2.13,2.2,-0.02,0.02,mat.led);{const l=new THREE.PointLight(0xffc98a,0,2.6,2);l.position.set(1.55,2.0,-0.25);grp.add(l);interiorLights.push(l)}
+  // luz por trás do cobogó: à noite o rasgo vira luminária
+  {const l=new THREE.PointLight(0xffb870,0,1.8,2);l.position.set(0.47,1.6,0.35);grp.add(l);interiorLights.push(l)}
+  // floreira baixa embutida, mais escura, com espadas e pendentes
+  b(0.0,0.9,0,0.5,-0.55,-0.2,terraE);b(0.05,0.85,0.45,0.48,-0.5,-0.22,M(0x4a3626,1));
+  for(let i=0;i<7;i++){const f=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.7+rnd(i+11)*0.5,4),folhas[i%4]);f.position.set(0.12+rnd(i+5)*0.65,0.85+rnd(i+2)*0.2,-0.38);f.rotation.z=(rnd(i+3)-0.5)*0.7;f.scale.z=0.25;f.castShadow=true;grp.add(f)}
+  [[0.2,-0.5,0.16],[0.7,-0.52,0.18]].forEach(([x,z,r],i)=>tufo(x,0.42,z,r,i+1));
+  // número da casa em metal escuro, à direita do arco
+  {const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');g.fillStyle='#2b2420';g.font='700 150px Figtree, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('12',128,140);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.34),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:0.4,metalness:0.6}));pl.position.set(2.45,1.75,-0.205);pl.rotation.y=Math.PI;pl.scale.x=-1;grp.add(pl)}
+  // muro areia da garagem (2,75 a 6,00), 2,95 m, com faixa de cobogó ventilando a garagem
+  b(2.75,2.95,0,2.95,-0.1,0.1,areia);b(5.85,6.0,0,2.95,-0.1,0.1,areia);b(2.95,5.85,2.4,2.5,-0.1,0.1,areia);b(2.95,5.85,2.85,2.95,-0.1,0.1,areia);
+  b(2.72,6.03,2.95,2.99,-0.13,0.13,mat.cimentado);
+  {const cg=cobT(7.25,0.88);cg.color=new THREE.Color(0xf4ece0);b(2.95,5.85,2.5,2.85,-0.03,0.03,cg)}
+  // rodapé terracota contínuo (amarra o muro todo)
+  b(2.75,6.0,0,0.3,-0.12,0.1,terra);
+  // portão basculante de alumínio em verde-sálvia, frisos horizontais finos
+  b(2.95,5.85,0,2.4,0.0,0.06,salvia);for(let y=0.15;y<2.35;y+=0.15)b(2.98,5.82,y,y+0.01,-0.006,0.0,M(0x6b7d66,0.6,0.2));
+  // spots sob a faixa de cobogó
+  [3.5,4.4,5.3].forEach(x=>{const d=C(0.035,0.02,x,2.38,-0.11,mat.led);d.removeFromParent();grp.add(d);const l=new THREE.SpotLight(0xffd7a0,0,4,0.6,0.6);l.position.set(x,2.36,-0.16);l.target.position.set(x,0,-0.5);grp.add(l,l.target);interiorLights.push(l)});
+  // primavera (buganvília) caindo do topo do muro, junto ao bloco de entrada
+  {const rosa=M(0xc2457a,0.8,0,{flatShading:true});[[2.85,2.9,-0.1,0.28],[3.2,2.95,-0.12,0.22],[2.95,2.55,-0.16,0.2],[3.5,3.0,-0.05,0.18]].forEach(([x,y,z,r],i)=>{tufo(x,y,z,r,i);for(let k=0;k<5;k++){const f=Sph(0.045,x+(rnd(i*7+k)-0.5)*r*1.6,y+(rnd(i*5+k+1)-0.5)*r*1.4,z-r*0.6,rosa);f.castShadow=false}})}
+  // árvore na calçada (sombra e escala humana)
+  {const t=C(0.07,2.2,5.6,0,-1.0,mat.madeira);[[5.6,2.6,-1.0,0.6],[5.3,2.4,-0.9,0.45],[5.9,2.45,-1.1,0.45]].forEach(([x,y,z,r],i)=>tufo(x,y,z,r,i));b(5.25,5.95,0,0.035,-1.35,-0.65,M(0x6a5038,1))}
   // calçada de cimento
   b(-0.12,6.12,0,0.03,-1.58,-0.12,mat.cimentado);
   walls.push({grp,mats:ms,hide:true,n:new THREE.Vector3(0,0,-1),p:new THREE.Vector3(3,1,0)})}
