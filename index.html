@@ -270,11 +270,13 @@ document.getElementById('f').addEventListener('submit', e=>{
   document.getElementById('rAlerta').textContent=alerta;
   // funil por renda (proposta aprovada pelo Kauan em 21/12; faixas internas, revisar com os preços v9)
   const rEq=renda+(t==='sim'?400:0);
-  const modelo= rEq<2300?null : rEq<2900?{k:'compacta',n:'Kaufer Compacta',d:'2 quartos, a casa para sair do aluguel',a:42} : rEq<3200?{k:'inicio',n:'Kaufer Início',d:'2 quartos, 51,8 m²',a:51.8} : rEq<3500?{k:'familia',n:'Kaufer Família',d:'2 quartos com suíte, 59,4 m²',a:59.4} : {k:'plus',n:'Kaufer Plus',d:'3 quartos com suíte, 67,5 m²',a:67.5};
+  // ESCADA provisória: as finanças mandam a escada final de rendas. Compacta = casal com 2 salários mínimos; 1 salário = lista de espera.
+  const FUNIL={lista:2300, compacta:2900, inicio:3200, familia:3500};
+  const modelo= rEq<FUNIL.lista?null : rEq<FUNIL.compacta?{k:'compacta',n:'Kaufer Compacta',d:'2 quartos, 47 m², casa geminada para sair do aluguel',a:47} : rEq<FUNIL.inicio?{k:'inicio',n:'Kaufer Início',d:'2 quartos, 51,8 m²',a:51.8} : rEq<FUNIL.familia?{k:'familia',n:'Kaufer Família',d:'2 quartos com suíte, 59,4 m²',a:59.4} : {k:'plus',n:'Kaufer Plus',d:'3 quartos com suíte, 67,5 m²',a:67.5};
   const nota= !modelo||(fgts<=0&&t!=='sim') ? 'C' : (falta<=4300 ? 'A' : 'B');
   const bm=document.getElementById('rModelo'); bm.style.display='block';
   bm.innerHTML= modelo ? '<b>Casa indicada para a sua renda: '+modelo.n+'</b><br>'+modelo.d+'. '+(nota==='A'?'Com o que você já tem, a entrada pode fechar: fale com o engenheiro.':nota==='B'?'Falta parte da entrada: o engenheiro monta com você o plano de FGTS, sinal e parcelas.':'Sem reserva para a entrada ainda: comece juntando FGTS ou um sinal. A gente te mostra quanto.')+(modelo.k!=='plus'?'<br><span class="hint">Se somar mais renda, cabe um modelo maior.</span>':'')
-    : '<b>Ainda não cabe, mas dá para chegar lá.</b><br>Com renda familiar abaixo de R$ 2.300, a Caixa libera pouco hoje. Caminhos: somar a renda de quem vai morar com você, juntar FGTS ou um sinal e entrar na lista de espera da Kaufer. Chame no WhatsApp que a gente te avisa quando couber.';
+    : '<b>Ainda não cabe, mas dá para chegar lá.</b><br>Com a renda de hoje, a Caixa libera pouco. Um casal com 2 salários mínimos já chega na Kaufer Compacta. Caminhos: somar a renda de quem vai morar com você, juntar FGTS ou um sinal e entrar na lista de espera da Kaufer. Chame no WhatsApp que a gente te avisa quando couber.';
   window.__funil={modelo:modelo?modelo.k:'lista-espera',nota:nota};
   const s=document.getElementById('rSub'); s.style.display='block'; s.textContent=F.sub;
   resumo=(document.getElementById('nome').value.trim()?'Nome: '+document.getElementById('nome').value.trim()+'\n':'')+'WhatsApp: '+fone+'\nCidade: '+document.getElementById('cidade').value
