@@ -64,7 +64,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
   <nav class="tabs" role="tablist"><a href="#simular" role="tab" data-t="simular" aria-selected="true">Simular</a><a href="#plantas" role="tab" data-t="plantas" aria-selected="false">Plantas</a><a href="#casa-3d" role="tab" data-t="casa-3d" aria-selected="false">Casa em 3D</a></nav>
   <section id="tab-simular">
   <h1>Simule agora a sua casa pelo <span>Minha Casa Minha Vida</span></h1>
-  <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Entrada parcelada em até 50x. Quixadá, Canindé, Maracanaú e Maranguape.</p>
+  <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Não tem terreno? Casa + lote no Loteamento Valda a partir de R$ 179.900 em Quixadá. Já tem? Ele entra na sua entrada. Quixadá, Canindé, Maracanaú e Maranguape.</p>
 
   <form class="card" id="f" novalidate>
     <label class="q" for="renda">Renda bruta da família por mês</label>
@@ -83,8 +83,15 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
       <div class="money"><span>R$</span><input type="number" id="vTerreno" inputmode="numeric" value="40000"></div>
     </div>
     <div id="boxSemTerreno" class="hide">
-      <label class="q" for="vLote">Valor do lote que pretende comprar <span class="hint">(aproximado)</span></label>
-      <div class="money"><span>R$</span><input type="number" id="vLote" inputmode="numeric" value="35000"></div>
+      <div class="opts" style="margin-top:10px">
+        <label><input type="radio" name="lote" value="kaufer" checked>Quero lote no Loteamento Valda (Quixadá)</label>
+        <label><input type="radio" name="lote" value="outro">Vou comprar outro lote</label>
+      </div>
+      <p class="hint" id="hintLote" style="margin-top:6px">Lote 6 x 25 no Loteamento Valda (Quixadá), parceiro da Kaufer: R$ 38 mil, financiado junto com a casa, num contrato só.</p>
+      <div id="boxOutroLote" class="hide">
+        <label class="q" for="vLote">Valor do lote que pretende comprar <span class="hint">(aproximado)</span></label>
+        <div class="money"><span>R$</span><input type="number" id="vLote" inputmode="numeric" value="35000"></div>
+      </div>
     </div>
 
     <label class="q" for="area">Tamanho da casa que você quer <span class="hint">(m² de área construída)</span></label>
@@ -136,16 +143,16 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
 
   <h2 style="margin-top:26px;font-size:22px">Ou escolha um dos 3 modelos Kaufer</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="#plantas">Ver as plantas dos 3 modelos</a> · <a style="color:#FFC400" href="#casa-3d">Ver em 3D</a></p>
   <div class="modelos">
-    <div class="mod"><h3>Kaufer Início · 51,8 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · área de serviço</p><p class="preco">Parcelas a partir de <span>R$ 739/mês*</span></p><p>Construção a partir de R$ 154 mil*</p><button type="button" onclick="escolher(51.8)">Simular este modelo</button></div>
-    <div class="mod"><h3>Kaufer Família · 66,1 m²</h3><p>2 quartos (1 suíte) · varanda · sala e cozinha integradas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 836/mês*</span></p><p>Construção a partir de R$ 178 mil*</p><button type="button" onclick="escolher(66.1)">Simular este modelo</button></div>
-    <div class="mod"><h3>Kaufer Plus · 78,7 m²</h3><p>3 quartos (1 suíte) · varanda · sala e cozinha amplas · 2 banheiros</p><p class="preco">Parcelas a partir de <span>R$ 912/mês*</span></p><p>Construção a partir de R$ 196 mil*</p><button type="button" onclick="escolher(78.7)">Simular este modelo</button></div>
-    <p class="small" style="color:#999;font-size:12px">*Estimativa com acabamento econômico, terreno próprio de R$ 25 mil como entrada, Faixa 1 do MCMV, 360 meses, antes do subsídio. Valores finais na proposta e na análise da Caixa. Projeto pode ser adaptado ao seu terreno.</p>
+    <div class="mod"><h3>Kaufer Início · 51,8 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · área de serviço</p><p class="preco">Casa + lote a partir de <span>R$ 179.900*</span></p><p>Parcelas a partir de R$ 781/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Construção a partir de R$ 154.900, parcela a partir de R$ 742/mês*</p><button type="button" onclick="escolher(51.8)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Família · 66,1 m²</h3><p>2 quartos (1 suíte) · varanda · sala e cozinha integradas · 2 banheiros</p><p class="preco">Casa + lote a partir de <span>R$ 199.900*</span></p><p>Parcelas a partir de R$ 864/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Construção a partir de R$ 174.900, parcela a partir de R$ 825/mês*</p><button type="button" onclick="escolher(66.1)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Plus · 78,7 m²</h3><p>3 quartos (1 suíte) · varanda · sala e cozinha amplas · 2 banheiros</p><p class="preco">Casa + lote a partir de <span>R$ 209.900*</span></p><p>Parcelas a partir de R$ 905/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Construção a partir de R$ 184.900, parcela a partir de R$ 866/mês*</p><button type="button" onclick="escolher(78.7)">Simular este modelo</button></div>
+    <p class="small" style="color:#999;font-size:12px">*Valores a partir de. Estudo preliminar ilustrativo, acabamento econômico, Faixa 1 do MCMV, 360 meses, antes do subsídio. Casa + lote: lote 6 x 25 no Loteamento Valda, em Quixadá (R$ 38 mil), financiado junto, entrada de 20% da obra. Terreno próprio: terreno de R$ 25 mil como parte da entrada. Valores finais na proposta e na análise da Caixa.</p>
   </div>
 
   <div class="trust">
     <div><b>Engenheiro civil</b> acompanhando do projeto à entrega da chave.</div>
     <div><b>Entrada parcelada em até 50x</b> direto com a Kaufer.</div>
-    <div><b>Seu terreno pode servir de entrada</b> no financiamento da Caixa.</div>
+    <div><b>Não tem terreno?</b> A Kaufer tem lote 6 x 25 no Loteamento Valda, em Quixadá, financiado junto com a casa. <b>Já tem?</b> Ele vira parte da sua entrada.</div>
     <div><b>Faixas 1 e 2</b> podem ter subsídio do governo. A gente confere o seu caso.</div>
     <div><b>Indique e ganhe R$ 500.</b> Conhece alguém que quer construir? <a href="https://wa.me/5585985800765?text=Oi%2C%20quero%20indicar%20uma%20pessoa%20para%20a%20Kaufer" style="color:inherit">Indique pelo WhatsApp</a> e ganhe R$ 500 quando a casa for assinada na Caixa.</div>
   </div>
@@ -154,11 +161,12 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     <h1>As plantas das casas <span>Kaufer</span></h1>
     <p class="sub">Três modelos que cabem no terreno de 6 x 25. É a mesma casa crescendo para o fundo: quem começa no Início pode ampliar depois sem quebrar nada.</p>
     <div class="pl"><h3>Fachada · vista da rua</h3><p>Muro com pórtico em terracota, cobogó, jardim e portão da garagem. Igual nos 3 modelos.</p><img src="modelos/img/fachada.jpg" alt="Fachada Kaufer vista da rua, imagem ilustrativa" loading="lazy"></div>
-    <div class="pl"><h3>Kaufer Início · 51,8 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · serviço coberto · casa 4,5 x 11,5 m</p><a href="modelos/img/inicio.jpg" target="_blank"><img src="modelos/img/inicio.jpg" alt="Planta ilustrativa Kaufer Início, 51,8 m², lote 6 x 25" loading="lazy"></a><p class="preco">Parcelas a partir de R$ 739/mês*</p><button type="button" onclick="aba('simular');escolher(51.8)">Simular este modelo</button></div>
-    <div class="pl"><h3>Kaufer Família · 66,1 m²</h3><p>Início + varanda + suíte · 2 banheiros · casa 4,5 x 14,7 m</p><a href="modelos/img/familia.jpg" target="_blank"><img src="modelos/img/familia.jpg" alt="Planta ilustrativa Kaufer Família, 66,1 m², lote 6 x 25" loading="lazy"></a><p class="preco">Parcelas a partir de R$ 836/mês*</p><button type="button" onclick="aba('simular');escolher(66.1)">Simular este modelo</button></div>
-    <div class="pl"><h3>Kaufer Plus · 78,7 m²</h3><p>Família + 3º quarto · 2 banheiros · casa 4,5 x 17,5 m</p><a href="modelos/img/plus.jpg" target="_blank"><img src="modelos/img/plus.jpg" alt="Planta ilustrativa Kaufer Plus, 78,7 m², lote 6 x 25" loading="lazy"></a><p class="preco">Parcelas a partir de R$ 912/mês*</p><button type="button" onclick="aba('simular');escolher(78.7)">Simular este modelo</button></div>
+    <div class="pl"><h3>Kaufer Início · 51,8 m²</h3><p>2 quartos · sala e cozinha integradas · 1 banheiro · serviço coberto · casa 4,5 x 11,5 m</p><a href="modelos/img/inicio.jpg" target="_blank"><img src="modelos/img/inicio.jpg" alt="Planta ilustrativa Kaufer Início, 51,8 m², lote 6 x 25" loading="lazy"></a><p class="preco">Casa + lote a partir de R$ 179.900* · parcelas a partir de R$ 781/mês*</p><button type="button" onclick="aba('simular');escolher(51.8)">Simular este modelo</button></div>
+    <div class="pl"><h3>Kaufer Família · 66,1 m²</h3><p>Início + varanda + suíte · 2 banheiros · casa 4,5 x 14,7 m</p><a href="modelos/img/familia.jpg" target="_blank"><img src="modelos/img/familia.jpg" alt="Planta ilustrativa Kaufer Família, 66,1 m², lote 6 x 25" loading="lazy"></a><p class="preco">Casa + lote a partir de R$ 199.900* · parcelas a partir de R$ 864/mês*</p><button type="button" onclick="aba('simular');escolher(66.1)">Simular este modelo</button></div>
+    <div class="pl"><h3>Kaufer Plus · 78,7 m²</h3><p>Família + 3º quarto · 2 banheiros · casa 4,5 x 17,5 m</p><a href="modelos/img/plus.jpg" target="_blank"><img src="modelos/img/plus.jpg" alt="Planta ilustrativa Kaufer Plus, 78,7 m², lote 6 x 25" loading="lazy"></a><p class="preco">Casa + lote a partir de R$ 209.900* · parcelas a partir de R$ 905/mês*</p><button type="button" onclick="aba('simular');escolher(78.7)">Simular este modelo</button></div>
+    <div class="pl" id="acabamento"><h3>O que já vem na sua casa Kaufer</h3><ul style="padding-left:18px;margin-top:6px"><li><b>Muro em volta do lote todo:</b> Muro de divisa em bloco, 1,80 m, nas laterais e no fundo. Já vem no preço.</li><li><b>Fachada pronta:</b> Pórtico, cobogó, jardim e portão da garagem, como na imagem.</li><li><b>Telha cerâmica e luz natural:</b> Telhado de telha cerâmica, com telhas de vidro no corredor.</li><li><b>Casa ventilada:</b> Janelas com veneziana nos quartos, bandeiras nas portas e ventilação da frente ao fundo.</li><li><b>Área molhada protegida:</b> Banheiro e serviço com piso cerâmico. Área de serviço coberta.</li><li><b>Tudo resolvido:</b> Projeto, aprovação na Caixa, documentação da obra e engenheiro acompanhando até a chave.</li></ul><p class="small" style="color:#999;margin-top:8px">Itens do padrão Kaufer econômico. Podem ser ajustados no projeto aprovado pela Caixa.</p></div>
     <div class="pl"><h3>Os 3 lado a lado</h3><img src="modelos/img/comparativo.jpg" alt="Os 3 modelos Kaufer lado a lado no lote 6 x 25" loading="lazy"></div>
-    <p class="small" style="color:#999">*Estudo preliminar ilustrativo. Estimativa com acabamento econômico, terreno de R$ 25 mil como entrada, Faixa 1, 360 meses, antes do subsídio. O projeto final é feito para o seu terreno.</p>
+    <p class="small" style="color:#999">*Valores a partir de. Estudo preliminar ilustrativo, acabamento econômico, com lote 6 x 25 no Loteamento Valda, em Quixadá, financiado junto, Faixa 1, 360 meses, antes do subsídio. Com terreno próprio: parcelas a partir de R$ 742, R$ 825 e R$ 866. O projeto final é feito para o seu terreno.</p>
     <button type="button" onclick="aba('casa-3d')">Ver a casa em 3D</button>
   </section>
   <section id="tab-casa-3d" hidden>
@@ -175,10 +183,19 @@ const MARGEM = 0.15; // margem da Kaufer sobre o CUB (BDI, fundação, muro, pro
 const SHEETS_URL = "https://script.google.com/macros/s/AKfycbxNiCbrduNVLeppnrNqRAOjsQT4n5hjH122ZwRNoh6bwdw89Udck244MJtof3x9clVH/exec"; // URL do Apps Script que grava os leads na planilha
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const num = id => parseFloat(document.getElementById(id).value)||0;
+const LOTE_KAUFER = 38000; // lote 6x25 da Kaufer em Quixadá, financiado inteiro junto com a obra
+const terrenoSel = () => (document.querySelector('input[name=terreno]:checked')||{}).value;
+const loteKaufer = () => terrenoSel()==='nao' && (document.querySelector('input[name=lote]:checked')||{}).value==='kaufer';
 document.querySelectorAll('input[name=terreno]').forEach(r=>r.addEventListener('change',()=>{
-  const sim = r.value==='sim' && r.checked;
+  const sim = terrenoSel()==='sim';
   document.getElementById('boxTerreno').classList.toggle('hide', !sim);
   document.getElementById('boxSemTerreno').classList.toggle('hide', sim);
+  atualizaObra();
+}));
+document.querySelectorAll('input[name=lote]').forEach(r=>r.addEventListener('change',()=>{
+  document.getElementById('boxOutroLote').classList.toggle('hide', loteKaufer());
+  document.getElementById('hintLote').classList.toggle('hide', !loteKaufer());
+  atualizaObra();
 }));
 function faixa(r){
   if(r<=3200) return {n:'Faixa 1', j: r<=2160?4.25:4.75, teto:275000, sub:'Na Faixa 1, o governo pode dar subsídio de até R$ 55 mil, conforme a renda e a cidade. Isso reduz a entrada ou a parcela.'};
@@ -191,9 +208,9 @@ function pmt(pv, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return pv*i/(1-Math.
 function pvFrom(p, iA, n){ const i=Math.pow(1+iA/100,1/12)-1; return p*(1-Math.pow(1+i,-n))/i; }
 function escolher(a){document.getElementById('area').value=a;document.getElementById('padrao').value='1793.69';atualizaObra();document.getElementById('f').scrollIntoView({behavior:'smooth'});}
 let resumo='';
-// Preço dos 3 modelos: custo SINAPI + 20% de lucro, aprovado pelo Kauan em 20/12/2026 22h58
-const MODELOS={'51.8':154197,'66.1':177684,'78.7':196122};
-function obraValor(){ const a=num('area'),pd=document.getElementById('padrao').value; if(pd==='1793.69'&&MODELOS[String(a)]) return MODELOS[String(a)]; return Math.round(a*parseFloat(pd)*(1+MARGEM)); }
+// Preços finais do lançamento (21/12/2026). lote = casa com lote da Kaufer (obra menor, a Kaufer ganha no lote); proprio = terreno do cliente.
+const MODELOS={'51.8':{lote:141900,proprio:154900},'66.1':{lote:161900,proprio:174900},'78.7':{lote:171900,proprio:184900}};
+function obraValor(){ const a=num('area'),pd=document.getElementById('padrao').value,m=MODELOS[String(a)]; if(pd==='1793.69'&&m) return loteKaufer()?m.lote:m.proprio; return Math.round(a*parseFloat(pd)*(1+MARGEM)); }
 function atualizaObra(){ document.getElementById('vObraTxt').textContent=brl(obraValor()); }
 ['area','padrao'].forEach(id=>document.getElementById(id).addEventListener('input',atualizaObra));
 document.getElementById('padrao').addEventListener('change',atualizaObra); atualizaObra();
@@ -214,12 +231,14 @@ document.getElementById('f').addEventListener('submit', e=>{
     resumo='Renda: '+brl(renda)+' (acima do MCMV)';
     res.scrollIntoView({behavior:'smooth'}); return;
   }
-  const vTer = t==='sim'? num('vTerreno') : num('vLote');
+  const lk=loteKaufer();
+  const vTer = t==='sim'? num('vTerreno') : (lk? LOTE_KAUFER : num('vLote'));
   const obra=obraValor(), fgts=num('fgts');
   const imovel=vTer+obra;
   const prazo=Math.max(60, Math.min(420, Math.floor((80.5-idade)*12)));
   const proprio=(t==='sim'?vTer:0)+fgts;
-  let fin=Math.min(imovel*0.8, Math.max(0, imovel-proprio));
+  // Lote da Kaufer: o lote é financiado inteiro e a entrada é 20% só da obra.
+  let fin=lk? Math.min(vTer+obra*0.8, Math.max(0, imovel-proprio)) : Math.min(imovel*0.8, Math.max(0, imovel-proprio));
   let parcela=pmt(fin,F.j,prazo);
   const cap=renda*0.30;
   let alerta='';
@@ -242,19 +261,19 @@ document.getElementById('f').addEventListener('submit', e=>{
   document.getElementById('rProprio').textContent=brl(proprio);
   document.getElementById('rFalta').textContent=falta>0? brl(falta) : 'R$ 0';
   const en=document.getElementById('rEntrada');
-  if(falta>0){ en.style.display='block'; en.innerHTML='<b style="color:#FFC400">A Kaufer parcela a sua entrada em até 50x.</b><br>Os '+brl(falta)+' ficam em até 50 parcelas a partir de <b>'+brl(falta/50)+'/mês</b>. Com o subsídio, esse valor pode ser ainda menor. Condições finais na proposta.'; }
+  if(falta>0){ en.style.display='block'; en.innerHTML='<b style="color:#FFC400">Entrada: primeiro o subsídio e o FGTS, depois até 50x com a Kaufer.</b><br>Antes do subsídio, faltam '+brl(falta)+'. Na Faixa 1 e 2, o subsídio do governo e o seu FGTS podem cobrir boa parte disso. O que sobrar fica em até 50 parcelas, a partir de <b>'+brl(falta/50)+'/mês</b>. Condições finais na proposta.'; }
   else { en.style.display='none'; }
   document.getElementById('rAlerta').textContent=alerta;
   const s=document.getElementById('rSub'); s.style.display='block'; s.textContent=F.sub;
   resumo=(document.getElementById('nome').value.trim()?'Nome: '+document.getElementById('nome').value.trim()+'\n':'')+'WhatsApp: '+fone+'\nCidade: '+document.getElementById('cidade').value
     +'\nRenda: '+brl(renda)+' ('+F.n+')'
     +'\nIdade: '+idade
-    +'\nTerreno: '+(t==='sim'?'tenho, vale ~'+brl(vTer):'ainda não (lote ~'+brl(vTer)+')')
+    +'\nTerreno: '+(t==='sim'?'tenho, vale ~'+brl(vTer):(lk?'quero lote no Loteamento Valda ('+brl(vTer)+')':'ainda não (lote ~'+brl(vTer)+')'))
     +'\nCasa: '+num('area')+' m², '+document.getElementById('padrao').selectedOptions[0].text.split(':')[0]+' (~'+brl(obra)+')'
     +'\nFGTS: '+brl(fgts)
     +'\nParcela estimada: '+brl(parcela)+' em '+prazo+' meses'
     +'\nEntrada a completar: '+brl(falta)+(falta>0?' (até 50x de ~'+brl(falta/50)+')':'');
-  salvaLead({nome:document.getElementById('nome').value.trim(), fone:fone, cidade:document.getElementById('cidade').value, renda:renda, faixa:F.n, idade:idade, terreno:t, valorTerreno:vTer, area:num('area'), padrao:document.getElementById('padrao').selectedOptions[0].text.split(':')[0], obra:obra, fgts:fgts, parcela:Math.round(parcela), entrada:Math.round(falta), consentimento:document.getElementById('lgpd').checked});
+  salvaLead({nome:document.getElementById('nome').value.trim(), fone:fone, cidade:document.getElementById('cidade').value, renda:renda, faixa:F.n, idade:idade, terreno:(lk?'lote-kaufer':t), valorTerreno:vTer, area:num('area'), padrao:document.getElementById('padrao').selectedOptions[0].text.split(':')[0], obra:obra, fgts:fgts, parcela:Math.round(parcela), entrada:Math.round(falta), consentimento:document.getElementById('lgpd').checked});
   res.scrollIntoView({behavior:'smooth'});
 });
 function salvaLead(d){ if(!SHEETS_URL||!d.consentimento) return; try{ fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}); }catch(e){} }
