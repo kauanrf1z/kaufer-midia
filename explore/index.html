@@ -60,10 +60,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
  .bar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;left:12px;right:12px;transform:none;max-width:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .bar::-webkit-scrollbar{display:none}
  .bar button{flex:none;white-space:nowrap}
-}</style>
+}
+body.emb .cta3d,body.emb .nota,body.emb .card h1,body.emb .sub{display:none!important}
+body.emb .mods{margin-top:0}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 </head>
 <body>
+<script>if(window.self!==window.top)document.body.classList.add("emb");</script>
 <canvas id="c"></canvas>
 <div id="load">Montando a maquete…</div>
 <div class="top">
