@@ -267,7 +267,7 @@ document.getElementById('f').addEventListener('submit', e=>{
   document.getElementById('rProprio').textContent=brl(proprio);
   document.getElementById('rFalta').textContent=falta>0? brl(falta) : 'R$ 0';
   const en=document.getElementById('rEntrada');
-  if(falta>0){ en.style.display='block'; en.innerHTML='<b style="color:#FFC400">Entrada: primeiro o subsídio e o FGTS, depois até 50x com a Kaufer.</b><br>Antes do subsídio, faltam '+brl(falta)+'. Na Faixa 1 e 2, o subsídio do governo e o seu FGTS podem cobrir boa parte disso. O que sobrar fica em até 50 parcelas, a partir de <b>'+brl(falta/50)+'/mês</b>. Condições finais na proposta.'; }
+  if(falta>0){ en.style.display='block'; en.innerHTML='<b style="color:#FFC400">Entrada: primeiro o subsídio e o FGTS. O resto até a entrega da casa ou em até 24x com a Kaufer.</b><br>Antes do subsídio, faltam '+brl(falta)+'. Até a entrega, é preciso juntar pelo menos R$ 18 mil (FGTS, subsídio, reserva e parcelas durante a obra)'+(falta>18000?'; o restante fica em até 24 parcelas, a partir de <b>'+brl((falta-18000)/24)+'/mês</b>':'')+'. Estimativa, sujeita à simulação e aprovação da Caixa.'; }
   else { en.style.display='none'; }
   document.getElementById('rAlerta').textContent=alerta;
   // funil por renda (proposta aprovada pelo Kauan em 21/12; faixas internas, revisar com os preços v9)
@@ -275,7 +275,8 @@ document.getElementById('f').addEventListener('submit', e=>{
   // ESCADA provisória: as finanças mandam a escada final de rendas. Início (ex-Compacta, 52,7 m²): renda a partir de ≈ R$ 2.700, casa + lote ≈ R$ 160 mil, PCI 120 mil (finanças 22/12; Kauan, 22/12: a Compacta passa a se chamar Início).
   const FUNIL={lista:2800, inicio:3000, familia:3200};
   const modelo= rEq<FUNIL.lista?null : rEq<FUNIL.inicio?{k:'inicio',n:'Kaufer Início',d:'2 quartos, 52,7 m², para sair do aluguel',a:52.7} : rEq<FUNIL.familia?{k:'familia',n:'Kaufer Família',d:'2 quartos com suíte, 59,9 m²',a:59.9} : {k:'plus',n:'Kaufer Plus',d:'3 quartos com suíte, 67,5 m²',a:67.5};
-  const nota= !modelo||(fgts<=0&&t!=='sim') ? 'C' : (falta<=4300 ? 'A' : 'B');
+  // Nota (finanças 22/12: entrada até a entrega ou em 24x; FGTS e reserva pesam tanto quanto a renda): A = FGTS/reserva ≥ 18 mil ou terreno próprio; B = ≥ 5 mil; C = menos que isso ou sem modelo.
+  const nota= !modelo ? 'C' : ((fgts>=18000||t==='sim') ? 'A' : (fgts>=5000 ? 'B' : 'C'));
   const bm=document.getElementById('rModelo'); bm.style.display='block';
   bm.innerHTML= modelo ? '<b>Casa indicada para a sua renda: '+modelo.n+'</b><br>'+modelo.d+'. '+(nota==='A'?'Com o que você já tem, a entrada pode fechar: fale com o engenheiro.':nota==='B'?'Falta parte da entrada: o engenheiro monta com você o plano de FGTS, sinal e parcelas.':'Sem reserva para a entrada ainda: comece juntando FGTS ou um sinal. A gente te mostra quanto.')+(modelo.k!=='plus'?'<br><span class="hint">Se somar mais renda, cabe um modelo maior.</span>':'')
     : '<b>Ainda não cabe, mas dá para chegar lá.</b><br>Com a renda de hoje, a Caixa libera pouco. A Kaufer Início começa com renda familiar de cerca de R$ 2.800, somando o casal. Caminhos: somar a renda de quem vai morar com você, juntar FGTS ou um sinal e entrar na lista de espera da Kaufer. Chame no WhatsApp que a gente te avisa quando couber.';
