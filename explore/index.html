@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casas Kaufer em 3D | Minha Casa Minha Vida no lote 6 x 25</title>
-<meta name="description" content="Entre na sua casa nova antes de construir: maquete 3D dos modelos Kaufer de 52,7, 59,9 e 67,5 m² pelo Minha Casa Minha Vida. Quixadá, Canindé, Maracanaú e Maranguape.">
+<meta name="description" content="Entre na sua casa nova antes de construir: maquete 3D dos modelos Kaufer de 55,1, 62,2 e 69,9 m² construídos pelo Minha Casa Minha Vida. Quixadá, Canindé, Maracanaú e Maranguape.">
 <link rel="canonical" href="https://kauanrf1z.github.io/kaufer-midia/explore/"><link rel="icon" href="../logo.svg">
 <meta name="claude:search" content="Maquete 3D interativa de três casas térreas compridas em lote de 6 x 25 m, Kaufer Início, Família e Plus. Dá para trocar de modelo, girar, aproximar, ver a fachada, a planta vista de cima, cada cômodo e fazer um passeio na altura dos olhos. A fachada usa os materiais da casa R01 em cores quentes: moldura terracota com porta verde, cobogó e floreira, portão verde, pilares de pedra e telha cerâmica aparente, com um guia que explica cada ambiente com medidas.">
 <style>
@@ -74,9 +74,9 @@ body.emb .mods{margin-top:0}
     <h1><i></i>Casas Kaufer em 3D · uma casa que cresce</h1>
     <p class="sub" id="sub">Aperte ▶ Passeio para entrar na casa · arraste para girar</p>
     <div class="mods" id="mods">
-      <button data-m="compacta" aria-pressed="false">Início<small><span class="d">2 quartos · </span>52,7 m²</small></button>
-      <button data-m="familia" aria-pressed="true">Família<small><span class="d">2 quartos com suíte · </span>59,9 m²</small></button>
-      <button data-m="plus" aria-pressed="false">Plus<small><span class="d">3 quartos com suíte · </span>67,5 m²</small></button>
+      <button data-m="compacta" aria-pressed="false">Início<small><span class="d">2 quartos · </span>55,1 m²</small></button>
+      <button data-m="familia" aria-pressed="true">Família<small><span class="d">2 quartos com suíte · </span>62,2 m²</small></button>
+      <button data-m="plus" aria-pressed="false">Plus<small><span class="d">3 quartos com suíte · </span>69,9 m²</small></button>
     </div>
     <p class="nota">Estudo preliminar ilustrativo. <span class="nota-l">Medidas finais saem do projeto aprovado. </span>Simule a sua parcela no link abaixo.</p>
     <p class="cta3d" style="margin-top:8px"><a href="../?origem=maquete" target="_top" style="display:inline-block;background:#FFC400;color:#0d0d0d;font-weight:800;padding:9px 14px;border-radius:10px;text-decoration:none">Simular minha parcela</a> <a href="../modelos/" target="_top" style="color:inherit;font-weight:600;margin-left:8px">Ver plantas</a></p>
@@ -124,10 +124,10 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 const EXT=0.15,INT=0.10,HW=4.5,LW=6,LD=25,FRONT=4,H=2.8,CX0=0.15,CX1=1.05,RX0=1.15,RX1=4.35;
 // série evolutiva: cada modelo é o anterior com um módulo a mais no fundo
 const MODELOS={
- inicio:{nome:'Kaufer Início',area:'52,7',bands:[['sala',3.8,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',3.0,'Quarto casal']]},
- familia:{nome:'Kaufer Família',area:'59,9',bands:[['varanda',1.2,'Alpendre'],['sala',3.7,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',3.7,'Suíte','L']]},
- compacta:{nome:'Kaufer Início',area:'52,7',bands:[['varanda',1.2,'Alpendre'],['sala',3.1,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',2.7,'Quarto casal']]},
- plus:{nome:'Kaufer Plus',area:'67,5',bands:[['varanda',1.2,'Alpendre'],['sala',2.9,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['quarto',2.4,'Quarto 3'],['casal',3.7,'Suíte','L']]}
+ inicio:{nome:'Kaufer Início',area:'55,1',bands:[['sala',3.8,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',3.0,'Quarto casal']]},
+ familia:{nome:'Kaufer Família',area:'62,2',bands:[['varanda',1.2,'Alpendre'],['sala',3.7,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',3.7,'Suíte','L']]},
+ compacta:{nome:'Kaufer Início',area:'55,1',bands:[['varanda',1.2,'Alpendre'],['sala',3.1,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',2.7,'Quarto casal']]},
+ plus:{nome:'Kaufer Plus',area:'69,9',bands:[['varanda',1.2,'Alpendre'],['sala',2.9,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['quarto',2.4,'Quarto 3'],['casal',3.7,'Suíte','L']]}
 };
 const f2=v=>v.toFixed(2).replace('.',','),f1=v=>v.toFixed(1).replace('.',',');
 const AR=r=>r.L?r.w*r.h-(1.5+INT)*(2.3+INT):r.w*r.h;// área útil (suíte em L desconta o banho)
@@ -681,7 +681,7 @@ function guia(k,L){const {rooms,hy0,D}=L,Z=FRONT,zh=Z+hy0,ze=Z+D,m=MODELOS[k];co
  out.push({t:'Cores e materiais',m:[0.4,2.2,Z+sala.y+1.0],v:{p:[3.9,1.6,zh+0.4],t:[0.2,1.2,Z+sala.y+1.8]},tx:'Paleta quente e calma: paredes em areia clara, madeira nas portas internas, forro de gesso pintado de branco e uma parede de destaque em cada ambiente.',
   sp:['<b>Terracota</b> na parede da TV, a mesma cor da telha','<b>Verde-sálvia</b> na parede das camas dos quartos','<b>Areia</b> na cabeceira do casal','Piso cerâmico areia em toda a casa','Fibras naturais: tapete, pendente de palha e plantas'],ob:'Tinta acrílica fosca nas paredes de cor e semibrilho nas áreas molhadas. Na rua, as mesmas cores: terracota, areia e verde-sálvia, com cobogó claro.'});
  out.push({t:'Série que cresce',m:[0.6,2.2,ze-0.5],v:{p:[-7,9,ze+3],t:[2.5,0,Z+D/2]},tx:'Os três modelos são o mesmo projeto. A frente, a sala, o quarto 2 e o banheiro não mudam: cada modelo só acrescenta um módulo.',
-  sp:['<b>Início</b>: 2 quartos, alpendre e frente aberta (52,7 m²)','<b>Família</b>: 2 quartos com suíte (59,4 m²)','<b>Plus</b> = Família + quarto 3 no fundo (67,5 m²), com sala e quartos mais justos: com o serviço coberto, 69,9 m²','Todos até 70 m² (casa popular). <b>Kit varanda</b> opcional de 1,50 m na frente do Família','O corredor termina numa <b>porta para o quintal</b>, que vira o acesso ao módulo novo'],ob:'Quem compra o Família pode ampliar depois para o Plus sem quebrar nada: basta abrir a porta do fundo e construir no quintal. O projeto aprovado já pode prever a ampliação.'});
+  sp:['<b>Início</b>: 2 quartos, alpendre e frente aberta (55,1 m²)','<b>Família</b>: 2 quartos com suíte (59,4 m²)','<b>Plus</b> = Família + quarto 3 no fundo (69,9 m²), com sala e quartos mais justos: com o serviço coberto, 69,9 m²','Todos até 70 m² (casa popular). <b>Kit varanda</b> opcional de 1,50 m na frente do Família','O corredor termina numa <b>porta para o quintal</b>, que vira o acesso ao módulo novo'],ob:'Quem compra o Família pode ampliar depois para o Plus sem quebrar nada: basta abrir a porta do fundo e construir no quintal. O projeto aprovado já pode prever a ampliação.'});
  out.push({t:'Quintal e lote',m:[3,1.6,ze+(LD-ze)/2],v:{p:[4.8,1.7,LD-0.8],t:[2.2,1.4,ze-1]},tx:`O quintal tem ${f2(LD-ze)} × 6,00 m, com espaço para árvore, varal e, no futuro, ampliação.`,
   sp:[`Taxa de ocupação: <b>${Math.round((ocup+3)/lote*100)}%</b> do lote`,`Área de grama: <b>${f1(perm)} m²</b> (${Math.round(perm/lote*100)}%), fora a vaga cimentada`,'Casa encostada na divisa esquerda com <b>parede cega</b>','Todas as janelas abrem para o recuo de 1,50 m (Código Civil art. 1.301)'],ob:'Recuos, ocupação e permeabilidade precisam ser conferidos na lei de uso do solo de cada cidade.'});
  return out}
