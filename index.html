@@ -174,7 +174,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     <button type="button" onclick="aba('casa-3d')">Ver a casa em 3D</button>
   </section>
   <section id="tab-casa-3d" hidden>
-    <p class="sub" style="margin-top:12px">Arraste para girar, escolha o modelo e aperte ▶ Passeio. <a style="color:#FFC400" href="explore/" target="_blank">Tela cheia</a></p>
+    <p class="sub" style="margin-top:12px">Arraste para girar, escolha o modelo e aperte ▶ Passeio. <a style="color:#FFC400" href="explore/?v=5" target="_blank">Tela cheia</a></p>
     <iframe class="f3d" id="f3d" title="Maquete 3D das casas Kaufer" loading="lazy" allow="fullscreen"></iframe>
     <p class="small" style="color:#999">Estudo preliminar ilustrativo. *Parcela estimada: terreno de R$ 25 mil como entrada, Faixa 1, 360 meses, antes do subsídio.</p>
     <button type="button" onclick="aba('simular')">Simular minha parcela</button>
@@ -306,7 +306,7 @@ document.getElementById('btnWpp').addEventListener('click', ()=>{
 function aba(t){if(!document.getElementById('tab-'+t))t='simular';
 ['simular','plantas','casa-3d'].forEach(function(x){document.getElementById('tab-'+x).hidden=(x!==t);});
 document.querySelectorAll('.tabs a').forEach(function(a){a.setAttribute('aria-selected',a.dataset.t===t?'true':'false');});
-if(t==='casa-3d'){var f=document.getElementById('f3d');if(!f.src)f.src='explore/';}
+if(t==='casa-3d'){var f=document.getElementById('f3d');if(!f.src)f.src='explore/?v=5';}
 if(location.hash!=='#'+t)history.replaceState(null,'',location.pathname+location.search+(t==='simular'?'':'#'+t));
 window.scrollTo(0,0);}
 document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();aba(a.dataset.t);});});
