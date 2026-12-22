@@ -243,8 +243,8 @@ document.getElementById('f').addEventListener('submit', e=>{
   const imovel=vTer+obra;
   const prazo=Math.max(60, Math.min(420, Math.floor((80.5-idade)*12)));
   const proprio=(t==='sim'?vTer:0)+fgts;
-  // Casa + lote: a Caixa financia até 80% do total (finanças, 22/12).
-  let fin=Math.min(imovel*0.8, Math.max(0, imovel-proprio));
+  // Casa + lote como na R01 (Kauan, 22/12): o lote é financiado inteiro e a entrada é 20% só da obra.
+  let fin=lk? Math.min(vTer+obra*0.8, Math.max(0, imovel-proprio)) : Math.min(imovel*0.8, Math.max(0, imovel-proprio));
   let parcela=pmt(fin,F.j,prazo);
   const cap=renda*0.30;
   let alerta='';
