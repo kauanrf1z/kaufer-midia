@@ -64,7 +64,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
   <nav class="tabs" role="tablist"><a href="#simular" role="tab" data-t="simular" aria-selected="true">Simular</a><a href="#plantas" role="tab" data-t="plantas" aria-selected="false">Plantas</a><a href="#casa-3d" role="tab" data-t="casa-3d" aria-selected="false">Casa em 3D</a></nav>
   <section id="tab-simular">
   <h1>Simule agora a sua casa pelo <span>Minha Casa Minha Vida</span></h1>
-  <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Não tem terreno? Casa + lote a partir de R$ 180.900 em Quixadá. Já tem? Ele entra na sua entrada. Quixadá, Canindé, Maracanaú e Maranguape.</p>
+  <p class="sub">Descubra sua faixa e a parcela estimada em 1 minuto. Paga aluguel? A Kaufer Início foi feita para você sair dele. Não tem terreno? A Kaufer encontra o lote. Já tem? Ele entra na sua entrada. Quixadá, Canindé, Maracanaú e Maranguape.</p>
 
   <form class="card" id="f" novalidate>
     <label class="q" for="renda">Renda bruta da família por mês <span class="hint">(some a renda do casal)</span></label>
@@ -130,7 +130,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     <div class="big" id="rParcela">R$ 0</div>
     <p style="color:#666;font-size:14px" id="rPrazo"></p>
     <div class="rows">
-      <div><span>Valor do imóvel (terreno + obra)</span><b id="rImovel"></b></div>
+      <div><span>Valor total estimado (casa + terreno)</span><b id="rImovel"></b></div>
       <div><span>Valor financiado</span><b id="rFin"></b></div>
       <div><span>Juros estimados</span><b id="rJuros"></b></div>
       <div><span>Parte da renda na parcela</span><b id="rComp"></b></div>
@@ -145,32 +145,32 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
     <p class="small">Simulação estimada pela Kaufer com regras gerais do programa em 2026. A aprovação, a taxa, o prazo e o subsídio são definidos pela Caixa na análise de crédito. Sem compromisso.</p>
   </div>
 
-  <h2 style="margin-top:26px;font-size:22px">Ou escolha um dos 3 modelos Kaufer</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="#plantas">Ver as plantas dos 3 modelos</a> · <a style="color:#FFC400" href="#casa-3d">Ver em 3D</a></p>
+  <h2 style="margin-top:26px;font-size:22px">Escolha a sua casa Kaufer</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="#plantas">Ver as plantas</a> · <a style="color:#FFC400" href="#casa-3d">Ver em 3D</a></p>
   <div class="modelos">
-    <div class="mod"><h3>Kaufer Início · 52,7 m²</h3><p>2 quartos · alpendre · sala e cozinha integradas · 1 banheiro · serviço coberto</p><p class="preco">Casa + lote a partir de <span>R$ 174.000*</span></p><p>Parcelas a partir de R$ 840/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(52.7)">Simular este modelo</button></div>
-    <div class="mod"><h3>Kaufer Família · 59,9 m²</h3><p>2 quartos (1 suíte) · alpendre · sala e cozinha integradas · 2 banheiros</p><p class="preco">Casa + lote a partir de <span>R$ 191.000*</span></p><p>Parcelas a partir de R$ 900/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(59.9)">Simular este modelo</button></div>
-    <div class="mod"><h3>Kaufer Plus · 67,5 m²</h3><p>3 quartos (1 suíte) · alpendre · sala e cozinha integradas · 2 banheiros</p><p class="preco">Casa + lote a partir de <span>R$ 210.000*</span></p><p>Parcelas a partir de R$ 960/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(67.5)">Simular este modelo</button></div>
-    <p class="small" style="color:#999;font-size:12px">*Valores a partir de, casa + lote 6 x 25 em Quixadá. Projetos cobrados à parte. Parcela e renda são estimativas, sujeitas à simulação e aprovação da Caixa (variam com a faixa, a idade e o FGTS). Entrada de 20%, com FGTS e subsídio abatendo primeiro.</p>
+    <div class="mod"><h3>Kaufer Início · 52,7 m²</h3><p class="preco">Parcelas a partir de <span>≈ R$ 840/mês*</span></p><p style="font-size:14px;color:#555">Tem entrada: o FGTS e o subsídio ajudam a pagar, e o resto é parcelado até a entrega da casa ou em até 24x.</p><p>2 quartos · alpendre · sala e cozinha integradas · 1 banheiro · serviço coberto</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(52.7)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Família · 59,9 m²</h3><p>2 quartos (1 suíte) · alpendre · sala e cozinha integradas · 2 banheiros</p><p>Parcelas a partir de ≈ R$ 900/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(59.9)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Plus · 67,5 m²</h3><p>3 quartos (1 suíte) · alpendre · sala e cozinha integradas · 2 banheiros</p><p>Parcelas a partir de ≈ R$ 960/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(67.5)">Simular este modelo</button></div>
+    <p class="small" style="color:#999;font-size:12px">*Parcela da Caixa estimada, sujeita à simulação e aprovação da Caixa (varia com a renda, a faixa, a idade e o FGTS). Além dela, há a entrada (≈ 20%), e os projetos são cobrados à parte. O valor total estimado aparece no resultado da simulação. Plantas ilustrativas.</p>
   </div>
 
   <div class="trust">
     <div><b>Engenheiro civil</b> acompanhando do projeto à entrega da chave.</div>
-    <div><b>Entrada parcelada em até 50x</b> direto com a Kaufer.</div>
-    <div><b>Não tem terreno?</b> A Kaufer encontra o lote 6 x 25 em Quixadá, financiado junto com a casa. <b>Já tem?</b> Ele vira parte da sua entrada.</div>
+    <div><b>Entrada facilitada:</b> FGTS e subsídio primeiro, e o resto até a entrega da casa ou em até 24x com a Kaufer.</div>
+    <div><b>Não tem terreno?</b> A Kaufer encontra o lote 6 x 25 em Quixadá. <b>Já tem?</b> Ele vira parte da sua entrada.</div>
     <div><b>Faixas 1 e 2</b> podem ter subsídio do governo. A gente confere o seu caso.</div>
     <div><b>Indique e ganhe R$ 500.</b> Conhece alguém que quer construir? <a href="https://wa.me/5585985800765?text=Oi%2C%20quero%20indicar%20uma%20pessoa%20para%20a%20Kaufer" style="color:inherit">Indique pelo WhatsApp</a> e ganhe R$ 500 quando a casa for assinada na Caixa.</div>
   </div>
   </section>
   <section id="tab-plantas" hidden>
     <h1>As plantas das casas <span>Kaufer</span></h1>
-    <p class="sub">Três modelos que cabem no terreno de 6 x 25. É a mesma casa crescendo para o fundo: quem começa no Início pode ampliar depois sem quebrar nada.</p>
-    <div class="pl"><h3>Fachada · vista da rua</h3><p>Muro em terracota e areia, arco na entrada, porta de madeira, cobogó e portão verde-sálvia. Igual nos 3 modelos.</p><img src="modelos/img/fachada.jpg" alt="Fachada Kaufer vista da rua, imagem ilustrativa" loading="lazy"></div>
-    <div class="pl"><h3>Kaufer Início · 52,7 m²</h3><p>2 quartos · alpendre · sala e cozinha integradas · 1 banheiro · serviço coberto · casa 4,5 x 11,7 m</p><a href="modelos/img/inicio.jpg" target="_blank"><img src="modelos/img/inicio.jpg" alt="Planta ilustrativa Kaufer Início, 52,7 m², lote 6 x 25" loading="lazy"></a><p class="preco">Casa + lote a partir de R$ 174.000* · parcelas a partir de R$ 840/mês*</p><button type="button" onclick="aba('simular');escolher(52.7)">Simular este modelo</button></div>
-    <div class="pl"><h3>Kaufer Família · 59,9 m²</h3><p>2 quartos com suíte · 2 banheiros · alpendre · casa 4,5 x 13,3 m</p><a href="modelos/img/familia.jpg" target="_blank"><img src="modelos/img/familia.jpg" alt="Planta ilustrativa Kaufer Família, 59,9 m², lote 6 x 25" loading="lazy"></a><p class="preco">Casa + lote a partir de R$ 191.000* · parcelas a partir de R$ 900/mês*</p><button type="button" onclick="aba('simular');escolher(59.9)">Simular este modelo</button></div>
-    <div class="pl"><h3>Kaufer Plus · 67,5 m²</h3><p>3 quartos com suíte · 2 banheiros · alpendre · casa 4,5 x 15,0 m</p><a href="modelos/img/plus.jpg" target="_blank"><img src="modelos/img/plus.jpg" alt="Planta ilustrativa Kaufer Plus, 67,5 m², lote 6 x 25" loading="lazy"></a><p class="preco">Casa + lote a partir de R$ 210.000* · parcelas a partir de R$ 960/mês*</p><button type="button" onclick="aba('simular');escolher(67.5)">Simular este modelo</button></div>
-    <div class="pl" id="acabamento"><h3>O que já vem na sua casa Kaufer</h3><ul style="padding-left:18px;margin-top:6px"><li><b>Muro em volta do lote todo:</b> Muro de divisa em bloco, 1,80 m, fechando o lote inteiro, inclusive ao lado da vaga. Já vem no preço.</li><li><b>Fachada pronta:</b> Muro em terracota e areia com arco na entrada, porta de madeira, faixa de cobogó, floreira e portão verde-sálvia.</li><li><b>Telhado e esquadrias:</b> Telhado de telha cerâmica com beiral e janelas de alumínio.</li><li><b>Casa ventilada e segura:</b> Janelas dos quartos com veneziana e grade, bandeiras nas portas e ventilação da frente ao fundo.</li><li><b>Piso e forro:</b> Piso cerâmico com rodapé em toda a casa. Forro de madeira nos ambientes secos, laje no banheiro social e forro de PVC no banho da suíte.</li><li><b>Área molhada protegida:</b> Área de serviço coberta e caixa d'água de 500 L.</li><li><b>Tudo resolvido:</b> Projeto, aprovação na Caixa, documentação da obra e engenheiro acompanhando até a chave.</li></ul><p class="small" style="color:#999;margin-top:8px">Itens do padrão Kaufer econômico. Podem ser ajustados no projeto aprovado pela Caixa.</p></div>
-    <div class="pl"><h3>Os 3 lado a lado</h3><img src="modelos/img/comparativo.jpg" alt="Os 3 modelos Kaufer lado a lado no lote 6 x 25" loading="lazy"></div>
-    <p class="small" style="color:#999">*Valores a partir de, casa + lote 6 x 25 em Quixadá. Projetos cobrados à parte. Parcela estimada, sujeita à simulação e aprovação da Caixa. Plantas ilustrativas; o projeto final é feito para o seu terreno.</p>
+    <p class="sub">Três casas que cabem no terreno de 6 x 25. A Kaufer Início é a porta de entrada para sair do aluguel; a Família e a Plus são para quem precisa de mais espaço.</p>
+    <div class="pl"><h3>Fachada · vista da rua</h3><p>Muro na frente com cobogó, floreira, porta social e portão da garagem. Imagem ilustrativa.</p><img src="modelos/img/fachada.jpg" alt="Fachada Kaufer vista da rua, imagem ilustrativa" loading="lazy"></div>
+    <div class="pl"><h3>Kaufer Início · 52,7 m²</h3><p>2 quartos · alpendre · sala e cozinha integradas · 1 banheiro · serviço coberto · casa 4,5 x 11,7 m</p><a href="modelos/img/inicio.jpg" target="_blank"><img src="modelos/img/inicio.jpg" alt="Planta ilustrativa Kaufer Início, 52,7 m², lote 6 x 25" loading="lazy"></a><button type="button" onclick="aba('simular');escolher(52.7)">Simular este modelo</button></div>
+    <div class="pl"><h3>Kaufer Família · 59,9 m²</h3><p>2 quartos com suíte · 2 banheiros · alpendre · casa 4,5 x 13,3 m</p><a href="modelos/img/familia.jpg" target="_blank"><img src="modelos/img/familia.jpg" alt="Planta ilustrativa Kaufer Família, 59,9 m², lote 6 x 25" loading="lazy"></a><button type="button" onclick="aba('simular');escolher(59.9)">Simular este modelo</button></div>
+    <div class="pl"><h3>Kaufer Plus · 67,5 m²</h3><p>3 quartos com suíte · 2 banheiros · alpendre · casa 4,5 x 15,0 m</p><a href="modelos/img/plus.jpg" target="_blank"><img src="modelos/img/plus.jpg" alt="Planta ilustrativa Kaufer Plus, 67,5 m², lote 6 x 25" loading="lazy"></a><button type="button" onclick="aba('simular');escolher(67.5)">Simular este modelo</button></div>
+    <div class="pl" id="acabamento"><h3>O que já vem na sua casa Kaufer</h3><ul style="padding-left:18px;margin-top:6px"><li><b>Muro em volta do lote todo:</b> Muro de divisa em bloco, 1,80 m, fechando o lote inteiro, inclusive ao lado da vaga. Já vem no preço.</li><li><b>Frente pronta:</b> Muro na frente com cobogó, floreira, porta social e portão da garagem.</li><li><b>Telhado e esquadrias:</b> Telhado de telha cerâmica com beiral e janelas de alumínio.</li><li><b>Casa ventilada:</b> Janelas de alumínio e ventilação da frente ao fundo.</li><li><b>Piso e forro:</b> Piso cerâmico com rodapé em toda a casa. Forro de madeira nos ambientes secos, laje no banheiro social e forro de PVC no banho da suíte.</li><li><b>Área molhada protegida:</b> Área de serviço coberta e caixa d'água de 500 L.</li><li><b>Tudo resolvido:</b> Projeto, aprovação na Caixa, documentação da obra e engenheiro acompanhando até a chave.</li></ul><p class="small" style="color:#999;margin-top:8px">Itens do padrão Kaufer econômico. Podem ser ajustados no projeto aprovado pela Caixa.</p></div>
+    
+    <p class="small" style="color:#999">Plantas ilustrativas; o projeto final é feito para o seu terreno. A parcela do simulador é uma estimativa, sujeita à aprovação da Caixa.</p>
     <button type="button" onclick="aba('casa-3d')">Ver a casa em 3D</button>
   </section>
   <section id="tab-casa-3d" hidden>
@@ -290,7 +290,7 @@ document.getElementById('f').addEventListener('submit', e=>{
     +'\nCasa: '+num('area')+' m², '+document.getElementById('padrao').selectedOptions[0].text.split(':')[0]+' (~'+brl(obra)+')'
     +'\nFGTS: '+brl(fgts)
     +'\nParcela estimada: '+brl(parcela)+' em '+prazo+' meses'
-    +'\nEntrada a completar: '+brl(falta)+(falta>0?' (até 50x de ~'+brl(falta/50)+')':'');
+    +'\nEntrada a completar: '+brl(falta)+(falta>0?' (FGTS e subsídio primeiro; o resto até a entrega ou em até 24x)':'');
   salvaLead({nome:document.getElementById('nome').value.trim(), fone:fone, cidade:document.getElementById('cidade').value, renda:renda, faixa:F.n, modelo:window.__funil.modelo, nota:window.__funil.nota, idade:idade, terreno:(lk?'lote-kaufer':t), valorTerreno:vTer, area:num('area'), padrao:document.getElementById('padrao').selectedOptions[0].text.split(':')[0], obra:obra, fgts:fgts, parcela:Math.round(parcela), entrada:Math.round(falta), consentimento:document.getElementById('lgpd').checked});
   res.scrollIntoView({behavior:'smooth'});
 });
