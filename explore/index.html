@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casas Kaufer em 3D | Minha Casa Minha Vida no lote 6 x 25</title>
-<meta name="description" content="Entre na sua casa nova antes de construir: maquete 3D dos modelos Kaufer de 51,8, 66,1 e 78,7 m² pelo Minha Casa Minha Vida. Quixadá, Canindé, Maracanaú e Maranguape.">
+<meta name="description" content="Entre na sua casa nova antes de construir: maquete 3D dos modelos Kaufer de 52,7, 59,9 e 67,5 m² pelo Minha Casa Minha Vida. Quixadá, Canindé, Maracanaú e Maranguape.">
 <link rel="canonical" href="https://kauanrf1z.github.io/kaufer-midia/explore/"><link rel="icon" href="../logo.svg">
-<meta name="claude:search" content="Maquete 3D interativa de três casas térreas compridas em lote de 6 x 25 m, Kaufer Início, Família e Plus, que formam uma série: cada modelo é o anterior ampliado para o fundo. Dá para trocar de modelo, girar, aproximar, ver a fachada, a planta vista de cima, cada cômodo e fazer um passeio na altura dos olhos. A fachada usa os materiais da casa R01 em cores quentes: bloco de entrada terracota com arco, muro areia, cobogó de cimento, portão verde-sálvia e telha cerâmica aparente, com um guia que explica cada ambiente com medidas.">
+<meta name="claude:search" content="Maquete 3D interativa de três casas térreas compridas em lote de 6 x 25 m, Kaufer Início, Família e Plus. Dá para trocar de modelo, girar, aproximar, ver a fachada, a planta vista de cima, cada cômodo e fazer um passeio na altura dos olhos. A fachada usa os materiais da casa R01 em cores quentes: moldura terracota com porta verde, cobogó e floreira, portão verde, pilares de pedra e telha cerâmica aparente, com um guia que explica cada ambiente com medidas.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#efece6,#16181b);--ink:light-dark(#1d1d1f,#eeeae3);--panel:light-dark(rgba(255,255,255,.92),rgba(28,30,34,.92));--line:light-dark(#d7d2c9,#34373c);--acc:#9b6b43;--k:#FFC400}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -74,11 +74,11 @@ body.emb .mods{margin-top:0}
     <h1><i></i>Casas Kaufer em 3D · uma casa que cresce</h1>
     <p class="sub" id="sub">Aperte ▶ Passeio para entrar na casa · arraste para girar</p>
     <div class="mods" id="mods">
-      <button data-m="inicio" aria-pressed="false">Início<small><span class="d">base · 2 quartos · </span>51,8 m²<br><b>a partir de R$ 785/mês*</b></small></button>
-      <button data-m="familia" aria-pressed="true">Família<small><span class="d">+ varanda e suíte · </span>66,1 m²<br><b>a partir de R$ 880/mês*</b></small></button>
-      <button data-m="plus" aria-pressed="false">Plus<small><span class="d">+ quarto 3 · </span>78,7 m²<br><b>a partir de R$ 959/mês*</b></small></button>
+      <button data-m="compacta" aria-pressed="false">Início<small><span class="d">2 quartos · </span>52,7 m²</small></button>
+      <button data-m="familia" aria-pressed="true">Família<small><span class="d">2 quartos com suíte · </span>59,9 m²</small></button>
+      <button data-m="plus" aria-pressed="false">Plus<small><span class="d">3 quartos com suíte · </span>67,5 m²</small></button>
     </div>
-    <p class="nota">Estudo preliminar ilustrativo. <span class="nota-l">Medidas finais saem do projeto aprovado. </span>*Parcela a partir de, com lote em Quixadá, financiado junto (casa + lote a partir de R$ 180.900, 203.900 e 222.900), Faixa 1, 360 meses, antes do subsídio. Com terreno próprio: a partir de R$ 746, 841 e 920. No Plus, a parcela varia conforme a faixa de renda.</p>
+    <p class="nota">Estudo preliminar ilustrativo. <span class="nota-l">Medidas finais saem do projeto aprovado. </span>Simule a sua parcela no link abaixo.</p>
     <p class="cta3d" style="margin-top:8px"><a href="../?origem=maquete" target="_top" style="display:inline-block;background:#FFC400;color:#0d0d0d;font-weight:800;padding:9px 14px;border-radius:10px;text-decoration:none">Simular minha parcela</a> <a href="../modelos/" target="_top" style="color:inherit;font-weight:600;margin-left:8px">Ver plantas</a></p>
   </div>
   <section class="card guia" id="guia" aria-live="polite">
@@ -125,21 +125,26 @@ const EXT=0.15,INT=0.10,HW=4.5,LW=6,LD=25,FRONT=4,H=2.8,CX0=0.15,CX1=1.05,RX0=1.
 // série evolutiva: cada modelo é o anterior com um módulo a mais no fundo
 const MODELOS={
  inicio:{nome:'Kaufer Início',area:'51,8',bands:[['sala',3.8,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',3.0,'Quarto casal']]},
- familia:{nome:'Kaufer Família',area:'66,1',bands:[['varanda',1.5,'Varanda'],['sala',3.8,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',3.0,'Suíte'],['banho_s',1.6,'Banho suíte']]},
- plus:{nome:'Kaufer Plus',area:'78,7',bands:[['varanda',1.5,'Varanda'],['sala',3.8,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',3.0,'Suíte'],['banho_s',1.6,'Banho suíte'],['quarto',2.7,'Quarto 3']]}
+ familia:{nome:'Kaufer Família',area:'59,9',bands:[['varanda',1.2,'Alpendre'],['sala',3.7,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',3.7,'Suíte','L']]},
+ compacta:{nome:'Kaufer Início',area:'52,7',bands:[['varanda',1.2,'Alpendre'],['sala',3.1,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['casal',2.7,'Quarto casal']]},
+ plus:{nome:'Kaufer Plus',area:'67,5',bands:[['varanda',1.2,'Alpendre'],['sala',2.9,'Sala + cozinha'],['quarto',2.6,'Quarto 2'],['banho',1.5,'Banheiro'],['quarto',2.4,'Quarto 3'],['casal',3.7,'Suíte','L']]}
 };
 const f2=v=>v.toFixed(2).replace('.',','),f1=v=>v.toFixed(1).replace('.',',');
+const AR=r=>r.L?r.w*r.h-(1.5+INT)*(2.3+INT):r.w*r.h;// área útil (suíte em L desconta o banho)
 function layout(k){
  const b=MODELOS[k].bands;let y=0,corr=null,i0=0;const rooms=[];
  // a casa começa sempre 1,50 m atrás do recuo: no Início esse espaço fica livre para a futura varanda
  if(b[0][0]==='varanda'){rooms.push({k:'varanda',n:'Varanda',x:0,y:0,w:HW,h:b[0][1]});y=b[0][1];i0=1}else y=1.5;
  const hy0=y;y+=EXT;
- b.slice(i0).forEach(([t,h,n],i)=>{
+ let cEnd=null;// suíte de largura toda: o corredor termina na porta dela e o resto vira closet
+ b.slice(i0).forEach(([t,h,n,full],i)=>{
   if(i>0)y+=INT;
   if(t==='sala')rooms.push({k:'sala',n,x:EXT,y,w:HW-2*EXT,h});
-  else{if(corr===null)corr=y-INT;rooms.push({k:t,n,x:RX0,y,w:RX1-RX0,h})}
+  else if(full){if(cEnd===null)cEnd=y-INT;rooms.push({k:t,n,x:EXT,y,w:HW-2*EXT,h,full:true,L:full==='L'});
+   if(full==='L')rooms.push({k:'banho_s',n:'Banho suíte',x:HW-EXT-1.5,y:y+h-2.3,w:1.5,h:2.3,inL:true})}// suíte em L: banho de 1,50 x 2,30 no canto do fundo
+  else{if(corr===null)corr=y-INT;if(cEnd!==null)rooms.push({k:'closet',n:'Nicho do guarda-roupa',x:CX0,y,w:CX1-CX0,h});rooms.push({k:t,n,x:RX0,y,w:RX1-RX0,h})}
   y+=h});
- rooms.push({k:'corr',n:'Circulação',x:CX0,y:corr,w:CX1-CX0,h:y-corr});
+ rooms.push({k:'corr',n:'Circulação',x:CX0,y:corr,w:CX1-CX0,h:(cEnd!==null?cEnd:y)-corr});
  y+=EXT;return {rooms,hy0,D:y};
 }
 
@@ -209,15 +214,14 @@ function wall(axis,pos,t,a,b,vaos,ext,n,m){
   if(v.a>s)box(s,v.a,0,H);
   const sill=v.sill||0,head=v.head||2.1;
   if(sill>0)box(v.a,v.b,0,sill);
-  if(v.k==='porta'){box(v.a,v.b,2.55,H);const bd=box(v.a,v.b,head+0.03,2.52,mat.vidro);bd.castShadow=false;box(v.a,v.b,head,head+0.03,mMad);box(v.a,v.b,2.52,2.55,mMad)}
-  else box(v.a,v.b,head,H);
+  box(v.a,v.b,head,H);// sem bandeiras (padrão R01): parede cheia acima das portas
   if(v.k==='janela'){ // caixilho de madeira, venezianas e vidro
    // caixilho dentro do vão, sem encostar no mesmo plano da parede (evita piscar)
    box(v.a,v.b,sill,sill+0.03,mAl);box(v.a,v.b,head-0.03,head,mAl);// esquadria de alumínio branco (padrão R01)
    const gl=box(v.a+0.04,v.b-0.04,sill+0.03,head-0.03,mat.vidro);gl.castShadow=false;
    box(v.a,v.a+0.04,sill+0.03,head-0.03,mAl);box(v.b-0.04,v.b,sill+0.03,head-0.03,mAl);box((v.a+v.b)/2-0.015,(v.a+v.b)/2+0.015,sill+0.03,head-0.03,mAl);
   }
-  if(v.k==='porta'){const d=axis==='x'?B(v.a+0.02,v.b-0.02,0,head-0.02,pos+t*0.4,pos+t*0.6,mRipa,grp):B(pos+t*0.4,pos+t*0.6,0,head-0.02,v.a+0.02,v.b-0.02,mRipa,grp);
+  if(v.k==='porta'){const mP=v.al?mAl:mRipa,d=axis==='x'?B(v.a+0.02,v.b-0.02,0,head-0.02,pos+t*0.4,pos+t*0.6,mP,grp):B(pos+t*0.4,pos+t*0.6,0,head-0.02,v.a+0.02,v.b-0.02,mP,grp);
    // porta aberta: gira 70° para dentro
    const piv=new THREE.Group();grp.add(piv);d.removeFromParent();piv.add(d);
    if(axis==='x'){piv.position.set(v.a+0.02,0,pos+t);d.position.set((v.b-v.a-0.04)/2,(head-0.02)/2,0);piv.rotation.y=-1.2*(v.dir||1)}
@@ -259,27 +263,34 @@ const folhas=[0x4f7a45,0x5f8a4a,0x6c9a55,0x47703c].map(c=>M(c,0.85,0,{flatShadin
 const tufo=(x,y,z,r,i=0)=>{const m=new THREE.Mesh(folhaGeo,folhas[i%4]);m.scale.setScalar(r);m.position.set(x,y,z);m.rotation.set(i,i*2,0);m.castShadow=m.receiveShadow=true;casa.add(m);return m};
 const planta=(x,z,s=1)=>{C(0.16*s,0.35*s,x,0,z,mat.vaso,0.12*s);tufo(x,0.62*s,z,0.3*s,1);tufo(x+0.1*s,0.85*s,z-0.05,0.2*s,2)};
 const arbusto=(x,z,r)=>{tufo(x,r*0.75,z,r,0);tufo(x+r*0.5,r*0.85,z+r*0.3,r*0.7,3)};
+const palmeira=(x,z)=>{const fm=M(0x4f8a3c,0.8,0,{side:THREE.DoubleSide}),fm2=M(0x5f9a48,0.8,0,{side:THREE.DoubleSide});for(let i=0;i<22;i++){const g=new THREE.Group();g.position.set(x,0.08,z);g.rotation.y=i*2.4;casa.add(g);const l=0.5+rnd(i)*0.35,t=0.15+rnd(i+3)*0.55;// folha em dois trechos: sobe e depois arqueia
+ const a=new THREE.Group();a.rotation.x=t;g.add(a);const f=new THREE.Mesh(new THREE.PlaneGeometry(0.1,l),i%2?fm:fm2);f.position.y=l/2;f.castShadow=true;a.add(f);
+ const b2=new THREE.Group();b2.position.y=l;b2.rotation.x=0.9+rnd(i+5)*0.4;a.add(b2);const f2=new THREE.Mesh(new THREE.PlaneGeometry(0.14,l*0.9),i%2?fm:fm2);f2.position.y=l*0.4;f2.castShadow=true;b2.add(f2);}tufo(x,0.1,z,0.1,1)};
 const arvore=(x,z)=>{C(0.12,2.0,x,0,z,mat.tronco,0.16);[[0,3.0,0,1.2],[0.7,2.7,0.3,0.9],[-0.6,2.6,-0.2,0.9],[0.1,3.6,-0.3,0.8],[0.4,3.3,-0.6,0.7],[-0.3,3.2,0.6,0.75]].forEach(([a,y,c,r],i)=>tufo(x+a,y,z+c,r,i))};
 
 function build(k){
  if(casa){S.remove(casa);casa.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material!==mat&&o.material.dispose&&walls.some(w=>w.mats.includes(o.material)))o.material.dispose()})}
+ mat.parede.color.setHex(k==='compacta'||k==='familia'||k==='plus'?0xffffff:0xf4e9d8);// Compacta: casa branca (referência do Kauan)
  varRoof=null;casa=new THREE.Group();walls=[];interiorLights=[];bathLights=[];markers=[];skyLights=[];
  labels=new THREE.Group();casa.add(labels);
  const L=layout(k);info=L;const {rooms,hy0,D}=L;const Z=FRONT;// casa começa no recuo de 4 m
  const zh=Z+hy0,ze=Z+D;const q=n=>rooms.filter(r=>r.k===n);
  const sala=q('sala')[0],corr=q('corr')[0],varanda=q('varanda')[0];
+ const CP=k==='compacta'||k==='familia'||k==='plus',XP=HW/2;// Início e Família: casa da referência (alpendre + bloco avançado)
+// Compacta idêntica à referência: alpendre de 2,30 no lado esquerdo e bloco do quarto/sala avançado com janela
  // ---- lote ----
  const chao=B(0,LW,-0.06,0,0,LD,mat.grama);chao.castShadow=false;
- B(3.2,5.8,0,0.02,0,FRONT,mat.cimentado).castShadow=false;// vaga em cimentado desempenado (padrão R01)
- B(0.55,1.55,0,0.025,0,zh,mat.cimentado).castShadow=false;// caminho até a porta
- B(4.55+0.5,LW,0,0.025,zh,ze,mat.cimentado).castShadow=false;// passagem lateral
+ if(CP){B(1.2,6,0,0.02,0,FRONT,mat.cimentado).castShadow=false;// Compacta: cimentado da garagem até a casa; muro da rua igual ao do Plus
+  C(0.45,0.035,0.6,0,1.3,M(0xf2f0ea,0.9),0.45,20);palmeira(0.6,1.3)}
+ else B(3.2,5.8,0,0.02,0,FRONT,mat.cimentado).castShadow=false;// vaga em cimentado desempenado (padrão R01)
+ // padrão R01: cimentado só na vaga; o resto é grama (sem pisantes nem passagem cimentada)
  B(-1,LW+1,-0.08,0.02,-1.6,0,mat.cimentado);// calçada
  B(-1,LW+1,-0.2,-0.05,-4,-1.6,M(0x5a5a5c,0.95));// rua
- // muros de divisa (1,80 m), desaparecem quando estão entre você e a casa
- const muro=(axis,pos,a,b,n,h=1.8,m)=>{const mm=(m||mat.muro).clone();mm.transparent=true;const grp=new THREE.Group();casa.add(grp);
+ // muros de divisa (2,20 m, padrão do Kauan), desaparecem quando estão entre você e a casa
+ const muro=(axis,pos,a,b,n,h=2.2,m)=>{const mm=(m||mat.muro).clone();mm.transparent=true;const grp=new THREE.Group();casa.add(grp);
   if(axis==='z')B(pos,pos+0.12,0,h,a,b,mm,grp);else B(a,b,0,h,pos,pos+0.12,mm,grp);
   walls.push({grp,mats:[mm],n:new THREE.Vector3(...n),p:new THREE.Vector3(axis==='x'?(a+b)/2:pos,1,axis==='x'?pos:(a+b)/2)})};
- muro('z',-0.12,0,zh,[-1,0,0]);muro('z',-0.12,ze,LD,[-1,0,0]);muro('z',LW,FRONT,LD,[1,0,0]);muro('x',LD,-0.12,LW+0.12,[0,0,1]);
+ {const mm=CP?mat.texturaCinza:undefined;muro('z',-0.12,0,zh,[-1,0,0],2.2,mm);muro('z',-0.12,ze,LD,[-1,0,0],2.2,mm);muro('z',LW,CP?0:FRONT,LD,[1,0,0],2.2,mm);muro('x',LD,-0.12,LW+0.12,[0,0,1],2.2,mm)}
  // padrão R01: recuo lateral aberto para a garagem (sem muro de cobogó nem portão lateral)
  
  // vizinhança (só volume, para dar escala)
@@ -297,64 +308,74 @@ function build(k){
   const al=mat.aluminio,b=(x0,x1,y0,y1,z0,z1,m)=>B(x0,x1,y0,y1,z0,z1,m,grp);
   // cobogó de cimento estampado (4 desenhos), com furos vazados
   const cobT=(nx,ny)=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
-   const cell=(ox,oy,k)=>{g.fillStyle='#f1efe9';g.fillRect(ox,oy,128,128);g.strokeStyle='#b9b5ac';g.lineWidth=4;g.strokeRect(ox+2,oy+2,124,124);g.fillStyle='rgba(0,0,0,0)';g.globalCompositeOperation='destination-out';
+   const cell=(ox,oy,k)=>{g.fillStyle='#f1efe9';g.fillRect(ox,oy,128,128);g.strokeStyle='#b9b5ac';g.lineWidth=4;g.strokeRect(ox+2,oy+2,124,124);g.globalCompositeOperation='destination-out';g.fillStyle='#000';
     if(k===0){g.beginPath();g.arc(ox+64,oy+64,40,0,7);g.fill()}
     else if(k===1){for(let i=0;i<3;i++)for(let j=0;j<3;j++)g.fillRect(ox+18+i*32,oy+18+j*32,26,26)}
     else if(k===2){for(let a=0;a<4;a++){g.beginPath();g.ellipse(ox+64+Math.cos(a*Math.PI/2)*30,oy+64+Math.sin(a*Math.PI/2)*30,14,26,a*Math.PI/2+Math.PI/2,0,7);g.fill()}}
     else{g.beginPath();g.moveTo(ox+20,oy+20);g.lineTo(ox+108,oy+20);g.lineTo(ox+64,oy+64);g.fill();g.beginPath();g.moveTo(ox+20,oy+108);g.lineTo(ox+108,oy+108);g.lineTo(ox+64,oy+64);g.fill()}
     g.globalCompositeOperation='source-over'};
    cell(0,0,0);cell(128,0,2);cell(0,128,1);cell(128,128,3);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(nx,ny);t.anisotropy=8;
+   return new THREE.MeshStandardMaterial({map:t,alphaTest:0.5,side:THREE.DoubleSide,roughness:0.9})};window.__cobT=cobT;
+  if(k==='compacta'){
+  // Início (antiga Compacta): muro da rua SIMPLES para caber no preço. Alvenaria rebocada pintada de areia, faixa terracota só como pintura,
+  // portão basculante de alumínio branco (padrão R01) sem porta social, número pintado. O muro do Plus fica como opcional pago.
+  const are=M(0xdcc6a4,0.92),ter=M(0xb65a36,0.9),alu=M(0xf3f4f2,0.4,0.3),fr=M(0xd9dad7,0.4,0.3);
+  // painel de cobogó de cimento (pintado de sálvia) recortado no muro, jardineira baixa de alvenaria terracota com espadas-de-são-jorge
+  b(0,0.2,0,2.2,-0.08,0.08,are);b(0.95,1.25,0,2.2,-0.08,0.08,are);b(0.2,0.95,0,0.5,-0.08,0.08,are);b(0.2,0.95,1.7,2.2,-0.08,0.08,are);b(1.25,2.25,2.15,2.2,-0.08,0.08,are);
+  {const cb=window.__cobT(0.75/0.4,1.2/0.4);cb.color=new THREE.Color(0x9fae92);b(0.2,0.95,0.5,1.7,-0.03,0.03,cb)}
+  // porta social de alumínio branco 0,90 x 2,15 (lambri, igual ao portão)
+  b(1.3,2.2,0,2.15,-0.03,0.03,alu);for(let y=0.1;y<2.1;y+=0.1)b(1.34,2.16,y,y+0.012,-0.04,-0.03,fr);b(2.06,2.1,0.95,1.15,-0.07,-0.035,mat.preto);
+  b(2.25,2.45,0,2.45,-0.1,0.1,are);b(5.8,6.0,0,2.45,-0.1,0.1,are);
+  b(1.25,2.25,2.15,2.45,-0.08,0.08,are);b(1.25,6.0,2.2,2.45,-0.12,-0.08,ter);// verga pintada de terracota sobre a porta e o portão
+  b(0.25,0.9,1.78,2.12,-0.09,-0.08,ter);// quadro terracota pintado com o número, acima do cobogó
+  b(0.05,1.2,0,0.42,-0.42,-0.08,ter);b(0.1,1.15,0.38,0.4,-0.38,-0.12,M(0x4a3626,1));// jardineira de alvenaria
+  {const ve=M(0x4f7a45,0.8),ve2=M(0x6b8f4e,0.8);for(let i=0;i<8;i++){const x=0.18+i*0.12,h=0.45+rnd(i*3)*0.4;const f=B(x,x+0.05,0.38,0.38+h,-0.27-rnd(i)*0.08,-0.255-rnd(i)*0.08,i%2?ve:ve2,grp);f.rotation.z=(rnd(i+7)-0.5)*0.3}}// faixa terracota pintada no alto e verga
+  // sem porta social: a entrada de pedestre é pelo próprio portão (corte de custo pedido pelo Kauan)
+  // portão basculante de alumínio branco 3,35 x 2,20 (lambri horizontal)
+  b(2.45,5.8,0,2.2,-0.03,0.03,alu);for(let y=0.1;y<2.15;y+=0.1)b(2.5,5.75,y,y+0.012,-0.04,-0.03,fr);b(3.95,4.3,1.0,1.06,-0.07,-0.04,mat.preto);
+  {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#b65a36';g.fillRect(0,0,256,128);g.fillStyle='#f3e6d0';g.font='700 88px Figtree, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('210',128,68);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.17),new THREE.MeshStandardMaterial({map:t,roughness:0.6}));pl.position.set(0.575,1.95,-0.095);pl.rotation.y=Math.PI;pl.scale.x=-1;grp.add(pl)}
+  }else{
+  // ---- muro da rua pela referência do Kauan (@oarquitetoalessandro, frente de 6 m): muro claro, moldura branca saliente com
+  //      cobogó verde e painel terracota, floreira terracota suspensa com cactos; portão ripado de madeira com quadro preto
+  //      e porta social embutida, sob verga revestida em terracota ----
+  const off=M(0xdcc6a4,0.92),bco=M(0xefe2cb,0.88),terr=M(0xb65a36,0.9),pto=M(0x3a2a1f,0.5,0.3);// paleta aconchegante: areia, creme, terracota, sálvia e madeira (quadro marrom-café)
+  const cobV=(nx,ny)=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#86977a';g.fillRect(0,0,128,128);
+   g.globalCompositeOperation='destination-out';g.fillStyle='#000';for(let a=0;a<4;a++)for(let k=0;k<4;k++)g.fillRect(a*32+7,k*32+7,18,18);g.globalCompositeOperation='source-over';
+   g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=2;for(let a=0;a<4;a++)for(let k=0;k<4;k++)g.strokeRect(a*32+7,k*32+7,18,18);
+   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(nx,ny);t.anisotropy=8;
    return new THREE.MeshStandardMaterial({map:t,alphaTest:0.5,side:THREE.DoubleSide,roughness:0.9})};
-  // ---- muro-fachada "abraço": bloco de entrada em terracota com arco, muro areia, cobogó como tema ----
-  const noiseT=(base,amp)=>tex(128,128,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<2200;i++){const v=rnd(i*3.1);g.fillStyle=v>0.5?`rgba(255,255,255,${amp})`:`rgba(0,0,0,${amp})`;g.fillRect(rnd(i)*w,rnd(i*7.3)*h,1+rnd(i*1.7)*2,1+rnd(i*2.9)*2)}},1,1);
-  const terra=M(0xffffff,0.95,0,{map:noiseT('#b4613f',0.07)}),areia=M(0xffffff,0.95,0,{map:noiseT('#dcc7a6',0.06)}),terraE=M(0x8f4a2f,0.9),salvia=M(0x94a68c,0.5,0.2),madeiraP=M(0xffffff,0.6,0,{map:mat.madeira.map});
-  terra.bumpMap=terra.map;terra.bumpScale=0.03;areia.bumpMap=areia.map;areia.bumpScale=0.03;
-  // bloco de entrada (0 a 2,75): arco de 1,20 m e rasgo vertical de cobogó, parede de 30 cm
-  {const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(2.75,0);sh.lineTo(2.75,3.2);sh.lineTo(0,3.2);sh.lineTo(0,0);
-   const ar=new THREE.Path();ar.moveTo(0.95,0);ar.lineTo(2.15,0);ar.lineTo(2.15,1.9);ar.absarc(1.55,1.9,0.6,0,Math.PI,false);ar.lineTo(0.95,0);sh.holes.push(ar);
-   const rs=new THREE.Path();rs.moveTo(0.2,0.6);rs.lineTo(0.8,0.6);rs.lineTo(0.8,2.6);rs.absarc(0.5,2.6,0.3,0,Math.PI,false);rs.lineTo(0.2,0.6);sh.holes.push(rs);
-   const g=new THREE.ExtrudeGeometry(sh,{depth:0.15,bevelEnabled:false,curveSegments:24});const m=new THREE.Mesh(g,terra);m.position.z=-0.05;m.castShadow=m.receiveShadow=true;grp.add(m);
-   b(-0.03,2.78,3.2,3.25,-0.08,0.13,mat.cimentado);// pingadeira
-   // cobogó no rasgo vertical (peças claras sobre o terracota) e no arco sobre a porta
-   const cv=cobT(1.5,5.75);cv.color=new THREE.Color(0xf4ece0);b(0.2,0.8,0.6,2.9,0.0,0.06,cv);
-   const ta=new THREE.Shape();ta.moveTo(0.95,2.12);ta.lineTo(2.15,2.12);ta.lineTo(2.15,1.9);ta.absarc(1.55,1.9,0.6,0,Math.PI,false);ta.lineTo(0.95,2.12);
-   const cm=cobT(2.5,2.5);const tg=new THREE.ShapeGeometry(ta,24);const tm=new THREE.Mesh(tg,cm);tm.position.z=0.03;grp.add(tm);
-   // soleira e piso do nicho
-   b(0.95,2.15,0,0.04,-0.05,0.1,mat.cimentado)}
-  // porta de abrir de madeira 0,90 m (padrão de obra) + faixa fixa de cobogó, no fundo do arco
-  b(0.95,2.15,2.08,2.12,0.02,0.09,terraE);
-  b(0.97,1.87,0,2.08,0.03,0.08,madeiraP);[0.35,0.7,1.05,1.4,1.75].forEach(y=>b(1.0,1.84,y,y+0.012,0.024,0.03,M(0x5a3b22,0.7)));
-  b(1.87,1.92,0,2.08,0.02,0.09,terraE);{const cs=cobT(0.55,5.2);cs.color=new THREE.Color(0xf4ece0);b(1.92,2.15,0,2.08,0.03,0.08,cs)}
-  b(1.72,1.75,0.95,1.25,0.0,0.024,M(0x2b2b2b,0.35,0.8));
-  // arandela dentro do arco, lavando a porta
-  b(1.5,1.6,2.13,2.2,-0.02,0.02,mat.led);{const l=new THREE.PointLight(0xffc98a,0,2.6,2);l.position.set(1.55,2.0,-0.25);grp.add(l);interiorLights.push(l)}
-  // luz por trás do cobogó: à noite o rasgo vira luminária
-  {const l=new THREE.PointLight(0xffb870,0,1.8,2);l.position.set(0.47,1.6,0.35);grp.add(l);interiorLights.push(l)}
-  // floreira baixa embutida, mais escura, com espadas e pendentes
-  b(0.0,0.9,0,0.5,-0.4,-0.05,terraE);b(0.05,0.85,0.45,0.48,-0.35,-0.07,M(0x4a3626,1));
-  for(let i=0;i<7;i++){const f=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.7+rnd(i+11)*0.5,4),folhas[i%4]);f.position.set(0.12+rnd(i+5)*0.65,0.85+rnd(i+2)*0.2,-0.23);f.rotation.z=(rnd(i+3)-0.5)*0.7;f.scale.z=0.25;f.castShadow=true;grp.add(f)}
-  [[0.2,-0.35,0.16],[0.7,-0.37,0.18]].forEach(([x,z,r],i)=>tufo(x,0.42,z,r,i+1));
-  // número da casa em metal escuro, à direita do arco
-  {const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');g.fillStyle='#2b2420';g.font='700 150px Figtree, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('12',128,140);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.34),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:0.4,metalness:0.6}));pl.position.set(2.45,1.75,-0.055);pl.rotation.y=Math.PI;pl.scale.x=-1;grp.add(pl)}
-  // muro areia da garagem (2,75 a 6,00), 2,95 m, com faixa de cobogó ventilando a garagem
-  b(2.75,2.95,0,2.95,-0.1,0.1,areia);b(5.85,6.0,0,2.95,-0.1,0.1,areia);b(2.95,5.85,2.4,2.5,-0.1,0.1,areia);b(2.95,5.85,2.85,2.95,-0.1,0.1,areia);
-  b(2.72,6.03,2.95,2.99,-0.13,0.13,mat.cimentado);
-  {const cg=cobT(7.25,0.88);cg.color=new THREE.Color(0xf4ece0);b(2.95,5.85,2.5,2.85,-0.03,0.03,cg)}
-  // rodapé terracota contínuo (amarra o muro todo)
-  b(2.76,5.99,0,0.3,-0.12,0.08,terra);
-  // portão basculante de chapa de aço galvanizado pintado de verde-sálvia, frisos horizontais
-  b(2.95,5.85,0,2.4,0.0,0.06,salvia);for(let y=0.15;y<2.35;y+=0.15)b(2.98,5.82,y,y+0.01,-0.006,0.0,M(0x6b7d66,0.6,0.2));
-  // spots sob a faixa de cobogó
-  [3.5,4.4,5.3].forEach(x=>{const d=C(0.035,0.02,x,2.38,-0.11,mat.led);d.removeFromParent();grp.add(d);const l=new THREE.SpotLight(0xffd7a0,0,4,0.6,0.6);l.position.set(x,2.36,-0.16);l.target.position.set(x,0,-0.5);grp.add(l,l.target);interiorLights.push(l)});
-  // primavera (buganvília) caindo do topo do muro, junto ao bloco de entrada
-  {const rosa=M(0xc2457a,0.8,0,{flatShading:true});[[2.85,2.9,-0.1,0.28],[3.2,2.95,-0.12,0.22],[2.95,2.55,-0.16,0.2],[3.5,3.0,-0.05,0.18]].forEach(([x,y,z,r],i)=>{tufo(x,y,z,r,i);for(let k=0;k<5;k++){const f=Sph(0.045,x+(rnd(i*7+k)-0.5)*r*1.6,y+(rnd(i*5+k+1)-0.5)*r*1.4,z-r*0.6,rosa);f.castShadow=false}})}
-  // árvore na calçada (sombra e escala humana)
-  {const t=C(0.07,2.2,-0.25,0,-1.15,mat.madeira);[[-0.25,2.6,-1.15,0.6],[-0.55,2.4,-1.05,0.45],[0.05,2.45,-1.25,0.45]].forEach(([x,y,z,r],i)=>tufo(x,y,z,r,i));b(-0.6,0.1,0,0.035,-1.5,-0.8,M(0x6a5038,1))}
+  // muro claro de fundo (2,20 m) atrás da moldura
+  b(0,2.65,0,2.2,-0.02,0.12,off);
+  // moldura branca saliente 2,55 x 2,75, com 0,15 de espessura e 0,30 de saliência
+  b(0.0,0.2,0,2.8,-0.32,0.12,bco);b(2.35,2.55,0,2.8,-0.32,0.12,bco);b(0.0,2.55,2.6,2.8,-0.32,0.12,bco);
+  // dentro da moldura: faixa clara no alto, cobogó verde à esquerda e painel terracota à direita
+  b(0.2,1.55,2.15,2.6,-0.1,-0.02,off);
+  b(0.2,1.55,0.62,2.15,-0.07,-0.03,cobV(1.4/0.6,1.53/0.6));
+  b(1.55,2.35,0.62,2.6,-0.12,-0.02,terr);b(0.2,1.55,0.0,0.62,-0.05,0.05,off);
+  // floreira terracota suspensa, de ponta a ponta da moldura, com cactos
+  b(0.05,2.5,0.4,0.62,-0.42,-0.02,terr);b(0.1,2.45,0.6,0.62,-0.38,-0.08,M(0x4a3626,1));
+  {const cac=M(0x5f7d4a,0.8);[[0.45,1.2],[0.62,0.85],[0.9,1.45],[1.12,0.9],[1.35,1.15],[1.9,0.7]].forEach(([x,h],i)=>{C(0.045,h,x,0.6,-0.24,cac,0.05,10);if(i%2===0){const y0=0.6+h*0.4,ax=x+0.11;b(x,ax+0.03,y0-0.03,y0+0.03,-0.27,-0.21,cac);C(0.03,h*0.3,ax,y0-0.03,-0.24,cac,0.03,8)}})}
+  // arandela preta, número e caixa de correio no painel terracota
+  b(1.9,2.04,2.0,2.24,-0.18,-0.12,pto);b(1.92,2.02,2.02,2.2,-0.185,-0.18,mat.led);
+  {const l=new THREE.PointLight(0xffc98a,0,2.2,2);l.position.set(1.97,2.0,-0.45);grp.add(l);interiorLights.push(l)}
+  {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#efe2cb';g.fillRect(0,0,256,128);g.fillStyle='#3a2a1f';g.font='700 88px Figtree, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('210',128,68);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.17),new THREE.MeshStandardMaterial({map:t,roughness:0.5}));pl.position.set(1.97,1.72,-0.125);pl.rotation.y=Math.PI;pl.scale.x=-1;grp.add(pl)}
+  b(1.82,2.12,1.38,1.5,-0.16,-0.12,M(0x8c8c8c,0.4,0.6));// caixa de correio
+  // lado do portão: pilares claros, verga revestida em terracota (faixa da referência) e portão ripado com quadro preto
+  b(2.55,2.65,0,2.65,-0.12,0.12,off);b(5.95,6.0,0,2.65,-0.12,0.12,off);
+  b(2.55,6.0,2.4,2.65,-0.14,0.12,terr);// verga de concreto revestida e pintada de terracota
+  {const mad=M(0xffffff,0.6,0,{map:veio('#a8703f',1,2)});
+   b(2.65,5.95,0,2.4,0.0,0.05,pto);// quadro de metalon preto
+   const rip=(x0,x1)=>{const n=Math.round((x1-x0)/0.1);for(let k=0;k<n;k++){const xa=x0+k*(x1-x0)/n;b(xa+0.006,xa+(x1-x0)/n-0.006,0.05,2.35,-0.03,0.0,mad)}};
+   {const n=0.38;for(let k=0;k<7;k++){const y=2.04+k*0.05;b(2.7,5.9,y,y+0.025,-0.025,0.0,pto)}}// faixa vazada preta no alto do portão
+   const rip2=(x0,x1)=>{const n=Math.round((x1-x0)/0.1);for(let k=0;k<n;k++){const xa=x0+k*(x1-x0)/n;b(xa+0.006,xa+(x1-x0)/n-0.006,0.05,2.0,-0.03,0.0,mad)}};rip2(2.7,3.55);rip2(3.6,5.9);b(2.65,5.95,2.0,2.04,-0.035,0.0,pto);// porta social de 0,85 embutida no portão + portão de correr de 2,30
+   b(3.55,3.6,0,2.4,-0.035,0.0,pto);b(3.48,3.51,1.0,1.4,-0.07,-0.03,pto)}
+  // muro claro acima do topo da moldura não existe: o resto do muro da rua fica em 2,20
+  }
   // calçada de cimento
   b(-0.12,6.12,0,0.03,-1.58,-0.12,mat.cimentado);
   walls.push({grp,mats:ms,hide:true,n:new THREE.Vector3(0,0,-1),p:new THREE.Vector3(3,1,0)})}
  // carro
- {const g=new THREE.Group();casa.add(g);const cm=M(0x9fb2bf,0.3,0.5);
+ if(!CP){const g=new THREE.Group();casa.add(g);const cm=M(0x9fb2bf,0.3,0.5);
   const sh=new THREE.Shape();[[-2.05,0.25],[-2.1,0.55],[-1.95,0.75],[-1.0,0.82],[-0.65,1.3],[0.75,1.32],[1.3,0.85],[2.0,0.78],[2.1,0.5],[2.05,0.25]].forEach(([z,y],k)=>k?sh.lineTo(z,y):sh.moveTo(z,y));
   const body=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:1.66,bevelEnabled:true,bevelSize:0.06,bevelThickness:0.06,bevelSegments:3}),cm);body.rotation.y=Math.PI/2;body.position.set(-0.83,0,0);body.castShadow=true;g.add(body);
   const win=new THREE.Shape();[[-0.95,0.86],[-0.62,1.26],[0.72,1.28],[1.2,0.88]].forEach(([z,y],k)=>k?win.lineTo(z,y):win.moveTo(z,y));
@@ -362,35 +383,55 @@ function build(k){
   [[-0.8,-1.3],[0.8,-1.3],[-0.8,1.35],[0.8,1.35]].forEach(([a,c])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(0.31,0.31,0.2,24),M(0x2a2a2c,0.8));w.rotation.z=Math.PI/2;w.position.set(a,0.31,c);w.castShadow=true;g.add(w);const r=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.21,16),mat.inox);r.rotation.z=Math.PI/2;r.position.set(a,0.31,c);g.add(r)});
   g.scale.set(0.95,0.95,0.88);g.position.set(4.4,0,2.12);}
  // jardim, quintal
- arbusto(0.25,0.6,0.35);arbusto(2.3,0.5,0.4);arbusto(2.0,FRONT-0.6,0.3);planta(1.9,zh-0.4,0.8);
+ if(!CP){arbusto(0.25,0.6,0.35);arbusto(2.3,0.5,0.4);arbusto(2.0,FRONT-0.6,0.3);planta(1.9,zh-0.4,0.8);}
  arvore(2.6,ze+(LD-ze)/2+0.3);
  if(LD-ze>5){B(0.6,2.2,0,0.45,LD-1.2,LD-0.4,mat.madeira);}// banco no quintal grande
  // varal no quintal
  [0.6,3.6].forEach(x=>C(0.03,1.8,x,0,LD-0.4,mat.preto));
  // ---- piso dos cômodos ----
- const pisoDe={sala:mat.piso,corr:mat.piso,quarto:mat.piso,casal:mat.piso,banho:mat.pisoB,banho_s:mat.pisoB,varanda:mat.madeira};
+ const pisoDe={closet:mat.piso,sala:mat.piso,corr:mat.piso,quarto:mat.piso,casal:mat.piso,banho:mat.pisoB,banho_s:mat.pisoB,varanda:mat.madeira};
  B(0.02,HW-0.02,0,0.03,zh+0.02,ze-0.02,mat.cal).castShadow=false;// contrapiso
- rooms.forEach(r=>{if(r.k==='varanda')return;B(r.x,r.x+r.w,0.03,0.05,Z+r.y,Z+r.y+r.h,pisoDe[r.k]).castShadow=false});
+ rooms.forEach(r=>{if(r.k==='varanda')return;if(r.L){const zb=Z+r.y+r.h-2.3-INT;B(r.x,r.x+r.w,0.03,0.05,Z+r.y,zb,pisoDe[r.k]).castShadow=false;B(r.x,HW-EXT-1.5-INT,0.03,0.05,zb,Z+r.y+r.h,pisoDe[r.k]).castShadow=false;return}B(r.x,r.x+r.w,0.03,0.05,Z+r.y,Z+r.y+r.h,pisoDe[r.k]).castShadow=false});
  B(CX0,CX1,0.03,0.05,Z+corr.y,Z+corr.y+INT+0.001,mat.piso);
  // ---- paredes externas ----
  const jR=[];// vãos da parede direita
  rooms.forEach(r=>{const y=Z+r.y,h=r.h;
   if(r.k==='sala'){jR.push({a:y+h-1.0,b:y+h-0.1,sill:1.1,k:'janela'});jR.push({a:y+h-1.95,b:y+h-1.15,k:'porta',dir:-1})}
-  if(r.k==='quarto'||r.k==='casal'){jR.push({a:y+h/2-0.6,b:y+h/2+0.6,sill:1.0,k:'janela'})}
+  if(r.L)jR.push({a:y+0.15,b:y+1.15,sill:1.0,k:'janela'});
+  else if(r.k==='quarto'||r.k==='casal'){jR.push({a:y+h/2-0.6,b:y+h/2+0.6,sill:1.0,k:'janela'})}
   if(r.k==='banho'||r.k==='banho_s'){jR.push({a:y+0.45,b:y+1.05,sill:1.5,k:'janela'})}
  });
  wall('z',0,EXT,zh+EXT,ze-EXT,[],true,[-1,0,0]);
- wall('z',HW-EXT,EXT,zh+EXT,ze-EXT,jR,true,[1,0,0]);
+ wall('z',HW-EXT,EXT,CP?Z+EXT:zh+EXT,ze-EXT,jR,true,[1,0,0]);
+ if(CP){// fachada da referência: porta de madeira e janela estreita sob o alpendre; bloco avançado com janela quadrada; requadros cinza
+  B(XP,HW,0,0.03,Z,zh+0.02,mat.cal).castShadow=false;B(XP,HW-EXT,0.03,0.05,Z+EXT,zh+EXT+0.01,mat.piso).castShadow=false;
+  B(0,XP,0.03,0.07,Z-0.4,zh,M(0xffffff,0.3,0,{map:ceramica('#dfdedb','#c9c7c2',2,2)})).castShadow=false;// porcelanato claro do alpendre
+  wall('x',zh,EXT,0,XP,[{a:0.3,b:0.95,sill:0.6,k:'janela'},{a:1.2,b:2.1,k:'porta',dir:-1,al:true}],true,[0,0,-1]);// porta de alumínio branco (Portaria 725: porta de acesso em aço, PVC ou alumínio)
+  wall('x',Z,EXT,XP,HW,[{a:2.88,b:3.88,sill:1.1,k:'janela'}],true,[0,0,-1]);
+  wall('z',XP,EXT,Z+EXT,zh+EXT,[],true,[-1,0,0]);
+  const cz=M(0xa3a29e,0.85),fr=(x0,x1,y0,y1,z,w,m,d)=>{B(x0-w,x0,y0-w,y1+w,z-d,z+0.001,m);B(x1,x1+w,y0-w,y1+w,z-d,z+0.001,m);B(x0,x1,y1,y1+w,z-d,z+0.001,m);B(x0,x1,y0-w,y0,z-d,z+0.001,m)};
+  fr(0.3,0.95,0.6,2.1,zh,0.09,cz,0.025);fr(2.88,3.88,1.1,2.1,Z,0.1,cz,0.025);B(2.8,3.96,1.02,1.06,Z-0.06,Z+0.001,cz);// requadros cinza das janelas
+  const mdr=mat.madeira;fr(0.34,0.91,0.64,2.06,zh+0.012,0.04,mdr,0.02);B(0.34,0.91,1.3,1.33,zh-0.008,zh+0.012,mdr);// caixilho de madeira
+  fr(2.92,3.84,1.14,2.06,Z+0.012,0.04,mat.preto,0.02);B(3.365,3.395,1.14,2.06,Z-0.008,Z+0.012,mat.preto);// janela preta do bloco
+  {const vf=new THREE.MeshPhysicalMaterial({color:0x2c4a4a,roughness:0.08,metalness:0.2,transparent:true,opacity:0.75});B(2.92,3.84,1.14,2.06,Z+0.06,Z+0.07,vf)}// vidro fumê verde
+  fr(1.2,2.1,0.0,2.1,zh,0.06,mat.aluminio,0.03);// marco de alumínio da porta
+ }else
  wall('x',zh,EXT,0,HW,[{a:0.55,b:1.45,k:'porta',dir:-1},{a:2.1,b:3.7,sill:1.0,k:'janela'}],true,[0,0,-1]);
- wall('x',ze-EXT,EXT,0,HW,[{a:CX0+0.05,b:CX0+0.85,k:'porta',dir:1}],true,[0,0,1]);
+ // porta de entrada reta, padrão R01 (sem arco)
+ wall('x',ze-EXT,EXT,0,HW,rooms.some(r=>r.L)?[{a:1.15,b:2.35,sill:1.0,k:'janela'}]:rooms.some(r=>r.full)?[]:[{a:CX0+0.05,b:CX0+0.85,k:'porta',dir:1}],true,[0,0,1]);// suíte em L: janela para o quintal ao lado da cama
  
  
  // ---- paredes internas ----
  const bandas=rooms.filter(r=>['quarto','banho','casal','banho_s'].includes(r.k));
+ const FULL=rooms.some(r=>r.full);
  bandas.forEach(r=>{const z=Z+r.y-INT;
-  if(r.k==='banho_s')wall('x',z,INT,CX1,HW-EXT,[{a:RX1-1.1,b:RX1-0.3,k:'porta',dir:1}]);
+  if(r.inL){const zb=z;wall('x',zb,INT,HW-EXT-1.5-INT,HW-EXT,[{a:2.95,b:3.75,k:'porta',dir:1}]);wall('z',HW-EXT-1.5-INT,INT,zb+INT,Z+r.y+r.h,[]);}
+  else if(r.full&&r.k==='banho_s')wall('x',z,INT,EXT,HW-EXT,[{a:2.95,b:3.75,k:'porta',dir:1}]);// banho da suíte com a largura toda
+  else if(r.full)wall('x',z,INT,EXT,HW-EXT,[{a:CX0+0.05,b:CX0+0.85,k:'porta',dir:1}]);// porta da suíte no fim do corredor
+  else if(r.k==='banho_s')wall('x',z,INT,CX1,HW-EXT,FULL?[{a:1.25,b:2.05,k:'porta',dir:1}]:[{a:RX1-1.1,b:RX1-0.3,k:'porta',dir:1}]);
   else wall('x',z,INT,CX1,HW-EXT,[])});
- const vC=[];bandas.forEach(r=>{const y=Z+r.y;if(r.k==='quarto'||r.k==='casal')vC.push({a:y+0.1,b:y+0.9,k:'porta'});if(r.k==='banho')vC.push({a:y+0.05,b:y+0.85,k:'porta'})});
+ if(FULL&&!rooms.find(r=>r.k==='banho_s').full&&!rooms.find(r=>r.k==='banho_s').inL){const bs=rooms.find(r=>r.k==='banho_s');wall('z',CX1,INT,Z+bs.y,Z+bs.y+bs.h,[]);}// parede entre closet e banho da suíte
+ const vC=[];bandas.forEach(r=>{const y=Z+r.y;if(r.full)return;if(r.k==='quarto'||r.k==='casal')vC.push({a:y+0.1,b:y+0.9,k:'porta'});if(r.k==='banho')vC.push({a:y+0.05,b:y+0.85,k:'porta'})});
  wall('z',CX1,INT,Z+corr.y+INT,Z+corr.y+corr.h,vC);
  // azulejo até o teto nos banheiros (faixa na parede direita)
  
@@ -401,23 +442,45 @@ function build(k){
   const im=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xb9603a,roughness:0.78,side:THREE.DoubleSide}),nu*nv);const xa=n.clone().negate(),za=new THREE.Vector3().crossVectors(xa,u);const m4=new THREE.Matrix4(),c=new THREE.Color();let k=0;
   for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=o.clone().addScaledVector(u,(i+0.5)*pu).addScaledVector(v,(j+0.5)*pv).addScaledVector(n,0.045);m4.makeBasis(xa,u,za);m4.setPosition(p);im.setMatrixAt(k,m4);c.setHSL(0.045+rnd(k)*0.015,0.55+rnd(k+9)*0.1,0.36+rnd(k+3)*0.1);im.setColorAt(k,c);k++}
   im.castShadow=im.receiveShadow=true;(grp||roof).add(im);return im};
- {const rise=0.3*HW/2+0.1,eD=0.6,eF=0.6,z0=varanda?Z-0.3:zh-eF,z1=ze+eF;
+ {const rise=0.3*HW/2+0.1,eD=0.6,eF=0.6,z0=(varanda&&!CP)?Z-0.3:zh-eF,z1=ze+eF;
   const agua=(xa,xb,ya,yb)=>{const len=Math.hypot(xb-xa,yb-ya),ang=Math.atan2(yb-ya,xb-xa);const m=new THREE.Mesh(new THREE.BoxGeometry(len,0.05,z1-z0),M(0x7a3a1f,0.9));m.position.set((xa+xb)/2,(ya+yb)/2+H,(z0+z1)/2);m.rotation.z=ang;m.castShadow=m.receiveShadow=true;roof.add(m);
    const u=new THREE.Vector3(xb-xa,yb-ya,0).normalize(),nrm=new THREE.Vector3(-u.y,u.x,0);if(nrm.y<0)nrm.negate();
    const o=new THREE.Vector3(xa,ya+H,z0).addScaledVector(nrm,0.025);telhas(o,u,new THREE.Vector3(0,0,1),nrm,len,z1-z0)};
-  agua(0,HW/2,0.0,rise);agua(HW/2,HW+eD,rise,rise-0.3*(HW/2+eD));
-  const cum=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,z1-z0,10),mat.telha);cum.rotation.x=Math.PI/2;cum.position.set(HW/2,H+rise+0.04,(z0+z1)/2);roof.add(cum);
+  if(!CP){agua(0,HW/2,0.0,rise);agua(HW/2,HW+eD,rise,rise-0.3*(HW/2+eD));
+  const cum=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,z1-z0,10),mat.telha);cum.rotation.x=Math.PI/2;cum.position.set(HW/2,H+rise+0.04,(z0+z1)/2);roof.add(cum);}
   // oitões rebocados e pintados (padrão R01)
   const tri=new THREE.Shape();tri.moveTo(0,0);tri.lineTo(HW/2,rise);tri.lineTo(HW,0);tri.lineTo(0,0);
-  (varanda?[[z0,mat.parede],[zh,mat.parede],[ze-0.06,mat.parede]]:[[zh,mat.parede],[ze-0.06,mat.parede]]).forEach(([z,m])=>{const g=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:0.06,bevelEnabled:false}),m);g.position.set(0,H,z);g.castShadow=true;roof.add(g)});
+  (varanda&&!CP?[[z0,mat.parede],[zh,mat.parede],[ze-0.06,mat.parede]]:[[zh,mat.parede],[ze-0.06,mat.parede]]).forEach(([z,m])=>{const g=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:0.06,bevelEnabled:false}),m);g.position.set(0,H,z);g.castShadow=true;roof.add(g)});
   B(-0.02,0.08,H-0.05,H+0.12,z0,z1,mat.preto,roof);// calha na divisa
   // padrão R01: sem telhas de vidro
-  // forro de madeira: aparece quando você está dentro de casa ou vê a casa pronta
-  forro=new THREE.Group();casa.add(forro);B(EXT,HW-EXT,H,H+0.03,zh+EXT,ze-EXT,mat.madeiraC,forro);
+  // forro de gesso: aparece quando você está dentro de casa ou vê a casa pronta
+  forro=new THREE.Group();casa.add(forro);B(EXT,HW-EXT,H,H+0.03,zh+EXT,ze-EXT,M(0xf4f3ef,0.85),forro);// forro de gesso acartonado (drywall) pintado em toda a casa, inclusive nos banheiros (decisão do Kauan)
   rooms.forEach(r=>{if(['quarto','casal','sala','banho','banho_s'].includes(r.k)){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.03,20),mat.led);l.position.set(r.x+r.w/2,H-0.015,Z+r.y+r.h/2);forro.add(l)}});
  }
  // varanda (uma água, telha cerâmica, pilares de madeira) ou marquise
- if(varanda){B(0,HW,0.03,0.06,Z,zh,mat.piso).castShadow=false;
+ if(CP){// telhado do bloco avançado (oitão para a rua, beiral com testeira de madeira) e alpendre de uma água sob o beiral da casa
+  const brd=M(0x7a3a1f,0.9),pl=(a,b2,len,w,h)=>{};
+  const agua2=(xa,xb,ya,yb,z0,z1)=>{const len=Math.hypot(xb-xa,yb-ya),ang=Math.atan2(yb-ya,xb-xa);const m=new THREE.Mesh(new THREE.BoxGeometry(len,0.05,z1-z0),brd);m.position.set((xa+xb)/2,(ya+yb)/2,(z0+z1)/2);m.rotation.z=ang;m.castShadow=m.receiveShadow=true;roof.add(m);
+   const u=new THREE.Vector3(xb-xa,yb-ya,0).normalize(),nrm=new THREE.Vector3(-u.y,u.x,0);if(nrm.y<0)nrm.negate();telhas(new THREE.Vector3(xa,ya,z0).addScaledVector(nrm,0.025),u,new THREE.Vector3(0,0,1),nrm,len,z1-z0);
+   const t=new THREE.Mesh(new THREE.BoxGeometry(len,0.14,0.04),mat.madeira);t.position.set((xa+xb)/2,(ya+yb)/2-0.05,z0+0.02);t.rotation.z=ang;t.castShadow=true;roof.add(t)};// testeira de madeira
+  // telhado principal da referência: cumeeira no meio; a água direita avança sobre o bloco até a frente, a esquerda para no alpendre
+  const rise=0.3*HW/2+0.1,zR=Z-0.5,zL=zh-0.5,zE=ze+0.6,xr=HW+0.6;
+  agua2(0,HW/2,H,H+rise,zL,zE);agua2(HW/2,xr,H+rise,H+rise-0.3*(xr-HW/2),zR,zE);
+  {const c=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,zE-zR,10),mat.telha);c.rotation.x=Math.PI/2;c.position.set(HW/2,H+rise+0.04,(zR+zE)/2);roof.add(c)}
+  {const tri=new THREE.Shape();tri.moveTo(0,0);tri.lineTo(0,rise);tri.lineTo(HW/2,0);tri.lineTo(0,0);const g=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:0.06,bevelEnabled:false}),mat.parede);g.position.set(XP,H,Z);g.castShadow=true;roof.add(g)}// meio oitão do bloco
+  B(XP,XP+EXT,H,H+rise,Z,zh,mat.parede,roof);// parede lateral do bloco sobe até a cumeeira
+  // pontas das terças de madeira aparentes sob os beirais da frente
+  for(let x=HW/2+0.35;x<xr;x+=0.55){const y=H+rise-0.3*(x-HW/2)-0.06;B(x-0.04,x+0.04,y-0.12,y,zR+0.02,Z+0.02,mat.madeira,roof)}
+  for(let x=0.3;x<HW/2-0.1;x+=0.55){const y=H+rise-0.3*(HW/2-x)-0.06;B(x-0.04,x+0.04,y-0.12,y,zL+0.02,zh,mat.madeira,roof)}
+  // alpendre: uma água caindo para a rua, telha cerâmica, caibros de madeira aparentes, pilar e viga de alvenaria branca
+  const yT=H-0.04,sl=0.25,za=Z-0.5,ya=yT-sl*(zh-za),len=Math.hypot(zh-za,yT-ya),an=Math.atan2(yT-ya,zh-za);
+  {const m=new THREE.Mesh(new THREE.BoxGeometry(XP+0.02,0.05,len),brd);m.position.set(XP/2,(yT+ya)/2,(zh+za)/2);m.rotation.x=-an;m.castShadow=m.receiveShadow=true;roof.add(m);
+   const u=new THREE.Vector3(0,ya-yT,za-zh).normalize(),nrm=new THREE.Vector3(0,1,0).addScaledVector(u,-u.y).normalize();telhas(new THREE.Vector3(0,yT,zh).addScaledVector(nrm,0.025),u,new THREE.Vector3(1,0,0),nrm,len,XP);
+   for(let x=0.05;x<XP-0.02;x+=0.45){const c=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.08,len),mat.madeira);c.position.set(x+0.025,(yT+ya)/2-0.07,(zh+za)/2);c.rotation.x=-an;c.castShadow=true;roof.add(c)}
+   const t=new THREE.Mesh(new THREE.BoxGeometry(XP+0.02,0.14,0.04),mat.madeira);t.position.set(XP/2,ya-0.04,za+0.02);roof.add(t)}
+  const yv=yT-sl*(zh-Z)-0.1;B(0,0.2,0,yv-0.18,Z,Z+0.2,mat.parede);B(0,XP,yv-0.18,yv,Z,Z+0.12,mat.madeira);// pilar branco e viga de madeira
+  B(XP,HW-EXT,H,H+0.03,Z+EXT,zh+EXT+0.01,M(0xf4f3ef,0.85),forro);// forro do bloco avançado
+ }else if(varanda){B(0,HW,0.03,0.06,Z,zh,mat.piso).castShadow=false;
   [0.02,HW-0.27].forEach(x=>B(x,x+0.25,0,H-0.12,Z+0.02,Z+0.27,mat.parede));// pilares vão até o telhado: a varanda é o próprio telhado da casa, prolongado
   B(-0.02,HW+0.02,H-0.3,H,Z+0.02,Z+0.27,mat.parede);
   cadeira(2.25,Z+0.75,-0.35);cadeira(3.45,Z+0.75,0.35);C(0.2,0.45,2.85,0,Z+0.8,mat.madeiraC);planta(0.45,Z+0.45,0.8);
@@ -425,15 +488,23 @@ function build(k){
  // ---- área de serviço coberta no recuo ----
  {const y=Z+sala.y+sala.h-2.3;
   // cobertura de verdade (Portaria MCID 725: telhado cobre toda a área de serviço externa): a água direita do telhado continua até a divisa, com calha
-  {const rise=0.3*HW/2+0.1,xa=HW/2,ya=H+rise,xb=LW-0.02,yb=ya-0.3*(xb-xa),len=Math.hypot(xb-xa,yb-ya),ang=Math.atan2(yb-ya,xb-xa),za=y-0.15,zb=y+2.15;
+  {const rise=0.3*HW/2+0.1,xa=HW/2,ya=H+rise,xb=HW+1.0,yb=ya-0.3*(xb-xa),len=Math.hypot(xb-xa,yb-ya),ang=Math.atan2(yb-ya,xb-xa),za=y-0.15,zb=y+2.55;
    const xe=HW+0.6,ye=ya-0.3*(xe-xa),le=Math.hypot(xb-xe,yb-ye);const m=new THREE.Mesh(new THREE.BoxGeometry(le,0.05,zb-za),M(0x7a3a1f,0.9));m.position.set((xe+xb)/2,(ye+yb)/2,(za+zb)/2);m.rotation.z=ang;m.castShadow=m.receiveShadow=true;roof.add(m);
    const u=new THREE.Vector3(xb-xa,yb-ya,0).normalize(),nrm=new THREE.Vector3(-u.y,u.x,0);if(nrm.y<0)nrm.negate();const s0=HW/2+0.6-xa+0.0;
    const o=new THREE.Vector3(xa,ya,za).addScaledVector(u,(HW+0.6-xa)/Math.cos(ang)).addScaledVector(nrm,0.02);telhas(o,u,new THREE.Vector3(0,0,1),nrm,len-(HW+0.6-xa)/Math.cos(ang),zb-za,roof);
-   B(LW-0.1,LW,yb-0.12,yb+0.04,za,zb,mat.preto,roof);// calha na divisa direita: água não cai no vizinho
-   B(HW,LW-0.02,yb-0.06,yb-0.04,y,y+2.0,mat.madeiraC,roof)}// forro de madeira sob a cobertura
-  B(LW-0.08,LW-0.02,0,H-0.36,y,y+0.06,mat.madeira);B(LW-0.08,LW-0.02,0,H-0.36,y+1.94,y+2.0,mat.madeira);
-  B(LW-0.6,LW-0.08,0,0.85,y+0.15,y+0.75,mat.branco);B(LW-0.55,LW-0.13,0.75,0.86,y+0.2,y+0.7,mat.inox);// tanque
-  B(LW-0.68,LW-0.1,0,0.9,y+0.95,y+1.55,mat.branco);C(0.18,0.01,LW-0.39,0.9,y+1.25,mat.preto);// máquina
+   B(xb-0.1,xb,yb-0.12,yb+0.04,za,zb,mat.preto,roof);// calha: cobertura de 1,00 m, 50 cm antes da divisa
+   B(HW,xb-0.02,yb-0.06,yb-0.04,y,y+2.4,M(0xf4f3ef,0.85),roof)}// forro de drywall RU (placa verde) sob a cobertura
+  B(HW,HW+1.0,0,0.06,y-0.15,y+2.55,M(0xb9b4aa,0.85)).castShadow=false;// radier ampliado sob a lavanderia (1,00 x 2,70), piso cerâmico
+  {const SE=HW+1.0,X0=HW+0.02;// sem pilaretes: a cobertura de 1,00 m é um balanço dos caibros do telhado (como um beiral largo)
+  
+  // tanque e máquina encostados na parede da casa, depois da porta da cozinha: sobra 0,88 m de passagem livre no recuo
+  B(X0,X0+0.6,0,0.88,y+1.2,y+1.8,mat.branco);C(0.18,0.01,X0+0.3,0.88,y+1.5,mat.preto);// máquina sob a bancada
+  B(X0,X0+0.62,0.9,0.93,y+1.18,y+1.82,mat.granito||mat.preto);// bancada de granito sobre a máquina
+  B(X0,X0+0.55,0,0.85,y+1.85,y+2.38,mat.branco);B(X0+0.05,X0+0.5,0.75,0.86,y+1.9,y+2.33,mat.inox);// tanque
+  // painel de cobogó na frente do serviço: esconde o tanque de quem chega pela garagem e protege da chuva
+  if(!CP){const cs=window.__cobT(1.7,5.0);cs.color=new THREE.Color(0xeee6da);B(HW+0.02,HW+0.72,0,2.0,y-0.06,y,cs)}
+  // varal retrátil no muro do quintal
+  {const zv=ze+1.0;B(LW-0.06,LW,1.6,1.7,zv,zv+0.08,mat.preto);B(LW-0.06,LW,1.6,1.7,zv+2.4,zv+2.48,mat.preto);for(let k=0;k<4;k++)B(LW-0.05-k*0.0,LW-0.04,1.62+k*0.02,1.625+k*0.02,zv+0.04,zv+2.44,M(0xdddddd,0.5))}}
   info.servico=y}
  // ---- móveis ----
  rooms.forEach(r=>{const x=r.x,y=Z+r.y,w=r.w,h=r.h;
@@ -473,16 +544,39 @@ function build(k){
   if(r.k==='quarto'){
    // rotação de 180°: a cama ocupa de x-0,88 até x, por isso soma a largura
    // layout da Portaria MCID 725: 2 camas 0,90 x 1,90 com 0,80 entre elas, guarda-roupa 1,50 x 0,50 e 0,50+ de circulação
-   cama(x+w-0.08,y+0.02,0.88,1.9,-Math.PI/2,false);cama(x+w-0.08,y+h-0.9,0.88,1.9,-Math.PI/2,false);criado(x+w-0.27,y+h/2);
+   if(h>=2.5){cama(x+w-0.08,y+0.02,0.88,1.9,-Math.PI/2,false);cama(x+w-0.08,y+h-0.9,0.88,1.9,-Math.PI/2,false);criado(x+w-0.27,y+h/2)}
+   else{cama(x+w-0.08,y+h-0.9,0.88,1.9,-Math.PI/2,false);criado(x+w-0.27,y+0.45)}// quarto de 1 pessoa
    armarioX(x+0.03,x+0.55,y+1.0,y+Math.min(h,2.6)-0.05);
    {const l=new THREE.PointLight(0xffe2b8,0,3,2);l.position.set(x+w/2,H-0.2,y+h/2);casa.add(l);interiorLights.push(l)}
   }
-  if(r.k==='casal'){
+  if(r.k==='casal'&&r.full){// suíte larga: cama com a cabeceira na parede do recuo, closet no fundo
+   if(r.L){const xb=HW-EXT-1.5-INT,zc=y+h-1.2;cama(x+0.08,zc+0.7,1.4,1.95,Math.PI/2,true);criado(x+0.25,zc-0.95);criado(x+0.25,zc+0.95);armario(x+1.05,x+2.65,y+0.03,y+0.6);
+    B(x+0.004,x+0.012,0.05,H-0.04,y+h-2.4,y+h,mat.terracota);// parede da cabeceira em terracota
+    B(x+0.45,x+2.45,0.05,0.062,zc-1.0,zc+1.0,M(0xc9b79a,1));// tapete de fibra natural
+    RB(HW-EXT-0.75,HW-EXT-0.08,0.05,0.45,y+0.2,y+0.9,mat.madeira,0.03);RB(HW-EXT-0.72,HW-EXT-0.11,0.45,0.55,y+0.23,y+0.87,M(0xe8dcc6,1),0.04);RB(HW-EXT-0.2,HW-EXT-0.08,0.45,0.85,y+0.23,y+0.87,M(0xe8dcc6,1),0.04);// poltrona de leitura junto à janela
+    planta(xb-0.35,y+h-0.35,0.9);
+    {const l=new THREE.PointLight(0xffe2b8,0,3.5,2);l.position.set(x+1.3,H-0.2,zc);casa.add(l);interiorLights.push(l)}}else{const zc=y+0.77;cama(HW-EXT-1.97,zc+0.7,1.4,1.95,Math.PI/2,true);criado(HW-EXT-0.3,y+1.8);// cama de um lado na parede, 0,63 de circulação e mesa de cabeceira do outro (Portaria 725)
+
+   armario(x+0.25,x+1.85,y+h-0.55,y+h-0.02);{const ni=rooms.find(q=>q.k==='closet');if(ni)armario(ni.x+0.02,ni.x+ni.w-0.02,Z+ni.y+ni.h-0.6,Z+ni.y+ni.h-0.02)}// guarda-roupa no nicho ao lado do banho
+   {const l=new THREE.PointLight(0xffe2b8,0,3.5,2);l.position.set(x+2.1,H-0.2,zc);casa.add(l);interiorLights.push(l)}
+  }}else if(r.k==='casal'){
    const zc=y+h/2;cama(x+0.08,zc+0.7,1.4,1.95,Math.PI/2,true);criado(x+0.25,zc+0.95);
    armario(x+0.95,x+2.65,y+0.03,y+0.6);planta(x+w-0.35,y+h-0.35,0.8);
    {const l=new THREE.PointLight(0xffe2b8,0,3.5,2);l.position.set(x+1.6,H-0.2,zc);casa.add(l);interiorLights.push(l)}
   }
-  if(r.k==='banho'||r.k==='banho_s'){
+  if(r.k==='banho_s'&&r.inL){// banho da suíte de 1,50 x 2,30: bancada na parede do recuo, vaso na parede da suíte, box no fundo
+   const x1=x+w,yb=y+h;
+   B(x+0.005,x+0.011,0.05,1.5,y,yb,mat.azulejo);B(x1-0.011,x1-0.005,0.05,1.5,y,yb-0.95,mat.azulejo);B(x,x1,0.05,H-0.04,yb-0.011,yb-0.005,mat.azulejoBox);
+   B(x,x+0.006,1.5,H-0.04,yb-0.95,yb,mat.azulejoBox);B(x1-0.006,x1,1.5,H-0.04,yb-0.95,yb,mat.azulejoBox);
+   B(x+0.02,x1-0.02,0.08,2.0,yb-0.954,yb-0.946,mat.vidro).castShadow=false;B(x+0.02,x1-0.02,1.98,2.0,yb-0.962,yb-0.938,mat.inox);
+   B(x+0.1,x1-0.1,0.05,0.056,yb-0.16,yb-0.1,mat.inox);B(x+0.74,x+0.76,1.2,2.2,yb-0.03,yb,mat.inox);C(0.11,0.015,x+0.75,2.17,yb-0.32,mat.inox);
+   RB(x1-0.46,x1-0.01,0.25,0.8,y+0.12,y+0.72,mat.madeiraC,0.015);RB(x1-0.48,x1,0.8,0.83,y+0.1,y+0.74,mat.granito,0.006);RB(x1-0.4,x1-0.08,0.83,0.95,y+0.22,y+0.62,mat.louca,0.04);
+   {const fr=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.022,10,40),mat.madeira);fr.position.set(x1-0.02,1.62,y+0.42);fr.rotation.y=Math.PI/2;casa.add(fr)}
+   {const cx=x+0.4,zc=y+1.05;const pd=C(0.12,0.38,cx,0,zc,mat.louca,0.15,28);pd.scale.x=1.35;const bw=C(0.19,0.06,cx,0.37,zc,mat.louca,0.17,32);bw.scale.x=1.3;
+    RB(x+0.02,x+0.2,0.4,0.82,zc-0.18,zc+0.18,mat.louca,0.035)}
+   RB(x+0.3,x+0.9,0.05,0.065,yb-1.5,yb-1.0,mat.tapeteB,0.005);
+   {const l=new THREE.PointLight(0xfff0dc,0,3.2,2);l.position.set(x+w/2,H-0.35,y+h/2);casa.add(l);bathLights.push(l)}
+  }else if(r.k==='banho'||r.k==='banho_s'){
    const s_=r.k==='banho';
    // revestimento: azulejo claro até 1,50 m e azulejo verde-sálvia até o teto dentro do box
    const T=(f,a0,a1,y0,y1,m)=>{if(a1-a0<0.02)return;const e=0.004,t=0.006;
@@ -529,7 +623,7 @@ function build(k){
  {const mm=mat.terracota.clone();mm.transparent=true;const grp=new THREE.Group();casa.add(grp);B(EXT,EXT+0.012,0.05,H,Z+sala.y,Z+sala.y+sala.h-0.65,mm,grp);walls.push({grp,mats:[mm],n:new THREE.Vector3(-1,0,0),p:new THREE.Vector3(0,1,Z+sala.y+1)})}// parede da TV
  rooms.forEach(r=>{const y=Z+r.y;if(r.k==='quarto')B(r.x+0.01,r.x+r.w-0.01,0.05,H,y+r.h-0.012,y+r.h,mat.salvia);if(r.k==='casal')B(r.x,r.x+0.012,0.05,H,y+1.0,y+r.h,mat.areia)});
  // ---- nomes, números e cotas ----
- rooms.forEach(r=>{if(r.k==='corr')return;lab(`${r.n} · ${f1(r.w*r.h)} m²`,r.x+r.w/2,1.95,Z+r.y+r.h/2)});
+ rooms.forEach(r=>{if(r.k==='corr')return;lab(`${r.n} · ${f1(AR(r))} m²`,r.x+r.w/2,1.95,Z+r.y+r.h/2)});
  lab('Serviço',HW+0.75,1.7,info.servico+1.0);lab('Vaga',4.5,1.9,1.2);lab('Quintal',3,1.3,ze+(LD-ze)/2);lab('Jardim',1.4,1.2,1.0);
  cota([0,0.05,-0.8],[HW,0.05,-0.8],'casa 4,50 m',[HW/2,0.35,-0.8]);cota([HW,0.05,-0.8],[LW,0.05,-0.8],'recuo 1,50',[5.25,0.75,-0.8]);
  cota([-0.6,0.05,0],[-0.6,0.05,zh],`recuo de frente ${f2(zh)}`,[-0.6,0.35,zh/2]);
@@ -563,30 +657,31 @@ function vistas(L){const {rooms,hy0,D}=L,Z=FRONT,zh=Z+hy0,ze=Z+D;const sala=room
 function guia(k,L){const {rooms,hy0,D}=L,Z=FRONT,zh=Z+hy0,ze=Z+D,m=MODELOS[k];const out=[];const q=n=>rooms.filter(r=>r.k===n);
  const sala=q('sala')[0],f=q('casal')[0],bs=q('banho_s')[0],ban=q('banho')[0],var_=q('varanda')[0],corr=q('corr')[0];
  const ocup=HW*(ze-(var_?Z:zh)),lote=LW*LD,perm=lote-ocup-1.0*zh-0.95*(ze-zh)-3.0-2.6*FRONT;
- out.push({t:'Fachada com cara de casa',m:[2.25,H+1.1,zh-0.3],v:{p:[3.0,1.6,-8.0],t:[3.0,1.9,2]},tx:'Na rua, um muro que abraça quem chega: bloco de entrada em terracota com arco, rasgo de cobogó que vira luminária à noite e muro areia com faixa de cobogó sobre o portão. Atrás dele, o telhado de duas águas aparente dá cara de casa.',
-  sp:['<b>Bloco de entrada</b> em alvenaria comum rebocada e pintada de terracota, 2,75 x 3,20 m, com <b>arco de 1,20 m</b> que protege a porta da chuva','<b>Cobogó de cimento</b> claro: rasgo vertical ao lado do arco, meia-lua e faixa ao lado da porta, e faixa sobre o portão, que ventila a garagem','<b>Porta de abrir de madeira</b> de 0,90 m, padrão de obra','<b>Portão basculante</b> de chapa de aço galvanizado pintado de verde-sálvia, 2,90 x 2,40 m','Muro da garagem rebocado e pintado de <b>areia</b>, com rodapé terracota; floreira de alvenaria','Arandela no arco, luz atrás do cobogó e 3 spots sobre o portão','<b>Telha cerâmica</b> colonial aparente, beiral de 60 cm; do lado da divisa, sem beiral, com calha (Código Civil art. 1.300)'],
-  ob:'Versão econômica: só pintura acrílica (sem textura), porta e portão comuns de obra. O desenho e as cores é que dão o charme, não o material caro.'});
- if(var_)out.push({t:'Varanda',m:[2.25,2.0,Z+0.75],v:{p:[4.2,1.6,Z-1.2],t:[1.2,1.0,Z+1.0]},tx:`Varanda de ${f2(HW)} × ${f2(var_.h)} m na frente, coberta pelo próprio telhado da casa, que avança 1,50 m sobre pilares de madeira (sem emenda de telhado, sem goteira). Cabe rede, duas poltronas com mesinha e plantas.`,
+ out.push({t:'Fachada com cara de casa',m:[2.25,H+1.1,zh-0.3],v:{p:[3.0,1.6,-8.0],t:[3.0,1.9,2]},tx:'Na rua, um muro claro com uma moldura branca saliente: dentro dela, cobogó verde e um painel terracota com arandela e número, e uma floreira terracota suspensa com cactos. Ao lado, o portão ripado de madeira com quadro preto e porta social embutida, sob a verga revestida em terracota.',
+  sp:['<b>Moldura branca</b> saliente, 2,55 x 2,75 m','<b>Cobogó verde</b> de cimento (≈ 2,1 m²) e <b>painel terracota</b> com arandela, número e caixa de correio','<b>Floreira terracota</b> suspensa com cactos (pouca água)','<b>Portão ripado</b> de madeira com quadro de metalon preto: portão de 2,30 m + porta social de 0,85 m','Verga revestida e pintada de terracota sobre o portão','Muro claro; muros de divisa de <b>2,20 m</b>','<b>Telha cerâmica</b> colonial aparente, beiral de 60 cm; do lado da divisa, sem beiral, com calha (Código Civil art. 1.300)'],
+  ob:'Porta e portão de serralheria comum pintados, em vez de alumínio: o charme vem das cores e do desenho.'});
+ if(var_&&(k==='compacta'||k==='familia'||k==='plus'))out.push({t:'Alpendre',m:[1.15,2.0,Z+0.6],v:{p:[3.6,1.6,Z-2.6],t:[1.2,1.2,Z+1.0]},tx:'Igual à referência: alpendre de 2,30 × 1,20 m ao lado do bloco da sala, que avança até a frente com uma janela quadrada. Telhado de uma água em telha cerâmica com caibros de madeira aparentes, pilar e viga de alvenaria branca. Porta de alumínio branco (regra do MCMV) e janela estreita de madeira, com requadro cinza.',sp:['Piso de <b>porcelanato claro</b>','<b>Caibros de madeira</b> aparentes','Requadros <b>cinza</b> nas janelas','Frente aberta em <b>cimentado</b>, grama e palmeira no canto'],ob:'Alpendre + avanço da sala = 5,4 m², mesma área da versão anterior.'});
+ else if(var_)out.push({t:'Varanda',m:[2.25,2.0,Z+0.75],v:{p:[4.2,1.6,Z-1.2],t:[1.2,1.0,Z+1.0]},tx:`Varanda de ${f2(HW)} × ${f2(var_.h)} m na frente, coberta pelo próprio telhado da casa, que avança 1,50 m sobre pilares de madeira (sem emenda de telhado, sem goteira). Cabe rede, duas poltronas com mesinha e plantas.`,
   sp:['Piso <b>cerâmico</b>, igual ao da casa','<b>Pilares de alvenaria</b> rebocados','Coberta pelo próprio telhado da casa, prolongado','Ganchos de rede chumbados na viga'],ob:'A varanda conta como área construída: 6,8 m² do total.'});
  out.push({t:'Sala de estar e jantar',m:[2.2,2.1,Z+sala.y+1.3],v:{p:[3.95,1.65,zh+0.25],t:[1.2,0.9,Z+sala.y+sala.h]},tx:`Sala e cozinha integradas num vão de ${f2(sala.w)} × ${f2(sala.h)} m (${f1(sala.w*sala.h)} m²). A TV fica na parede cega da divisa e o sofá na parede das janelas.`,
-  sp:['Piso <b>cerâmico</b> em tom areia, fácil de limpar','Tapete de <b>fibra natural</b> e pendente de palha sobre a mesa','Mesa de madeira para 4 pessoas','Janela frontal de 1,60 m e porta de madeira maciça'],ob:'A passagem para os quartos fica livre, junto à parede da TV.'});
+  sp:['Piso <b>cerâmico</b> em tom areia, fácil de limpar','Tapete de <b>fibra natural</b> e pendente de palha sobre a mesa','Mesa de madeira para 4 pessoas','Janela frontal e porta de entrada de alumínio branco'],ob:'A passagem para os quartos fica livre, junto à parede da TV.'});
  out.push({t:'Cozinha',m:[3.3,2.1,Z+sala.y+sala.h-0.4],v:{p:[0.6,1.6,zh+0.6],t:[3.6,1.0,Z+sala.y+sala.h]},tx:'Cozinha linear encostada na parede do fundo da sala, com a pia junto à janela lateral e a porta para a área de serviço ao lado.',
   sp:['Bancada de <b>granito</b> com cooktop de 4 bocas e cuba inox','Armários de <b>madeira clara</b> (MDF amadeirado)','Faixa de azulejo entre a bancada e o armário','Espaço para geladeira duplex'],ob:'Pia, banheiros e tanque ficam do mesmo lado da casa, o que encurta a tubulação.'});
- out.push({t:'Área de serviço',m:[HW+0.75,2.2,info.servico+1.0],v:{p:[LW-0.3,1.7,info.servico-2.2],t:[HW+0.5,0.9,info.servico+1.2]},tx:'Fica no recuo lateral, logo na saída da cozinha, coberta pelo próprio telhado da casa, que se prolonga até a divisa com calha (a Portaria 725 do MCMV exige área de serviço externa coberta). Tanque, máquina e piso cerâmico com revestimento até 1,50 m. A passagem de 0,95 m continua livre até o quintal.',
-  sp:['Tanque e máquina de lavar','Cobertura de madeira','Piso cimentado na passagem lateral'],ob:'Não ocupa área dentro da casa e ventila bem.'});
- rooms.filter(r=>r.k==='quarto').forEach(r=>out.push({t:r.n,m:[2.75,2.0,Z+r.y+r.h/2],v:{p:[3.95,1.65,Z+r.y+0.25],t:[1.8,0.6,Z+r.y+r.h-0.5]},tx:`${f2(r.w)} × ${f2(r.h)} m (${f1(r.w*r.h)} m²). Cabem 2 camas de solteiro e guarda-roupa, com janela para o recuo lateral.`,
-  sp:['Piso <b>cerâmico</b> com rodapé, igual ao resto da casa','Cabeceiras de madeira ripada','Janela de 1,20 m de alumínio com veneziana'],ob:'Também funciona como escritório ou quarto de hóspedes.'}));
+ out.push({t:'Área de serviço',m:[HW+0.75,2.2,info.servico+1.0],v:{p:[LW-0.3,1.7,info.servico-2.2],t:[HW+0.5,0.9,info.servico+1.2]},tx:'Fica no recuo lateral, na saída da cozinha, coberta pelo telhado da casa prolongado 1,00 m, com calha (a Portaria 725 do MCMV exige área de serviço externa coberta). Tanque e máquina ficam encostados na parede da casa, depois da porta, e sobram 0,88 m de passagem livre até o quintal.',
+  sp:['Máquina sob <b>bancada de granito</b>, tanque ao lado','<b>Painel de cobogó</b> na frente: esconde o tanque de quem chega e segura a chuva de lado','Cobertura de 1,00 x 2,40 m em balanço, sem pilares, com forro de drywall resistente à umidade','<b>Varal retrátil</b> no muro do quintal','Piso cimentado na passagem lateral'],ob:'Não ocupa área dentro da casa e ventila bem. A cobertura (2,4 m²) entra na conta dos 70 m².'});
+ rooms.filter(r=>r.k==='quarto').forEach(r=>out.push({t:r.n,m:[2.75,2.0,Z+r.y+r.h/2],v:{p:[3.95,1.65,Z+r.y+0.25],t:[1.8,0.6,Z+r.y+r.h-0.5]},tx:`${f2(r.w)} × ${f2(r.h)} m (${f1(r.w*r.h)} m²). ${r.h>=2.5?'Cabem 2 camas de solteiro':'Quarto de 1 pessoa: cama de solteiro'} e guarda-roupa, com janela para o recuo lateral.`,
+  sp:['Piso <b>cerâmico</b> com rodapé, igual ao resto da casa','Cabeceiras de madeira ripada','Janela de 1,20 m de alumínio com grade'],ob:'Também funciona como escritório ou quarto de hóspedes.'}));
  out.push({t:'Banheiro social',m:[2.75,2.0,Z+ban.y+0.75],v:{p:[1.45,1.7,Z+ban.y+1.3],t:[4.3,0.8,Z+ban.y+0.55]},tx:`${f2(ban.w)} × ${f2(ban.h)} m. A largura de 1,50 m segue o mínimo do Minha Casa Minha Vida e deixa o banheiro adaptável.`,
   sp:['Box de vidro junto à janela','Bancada de granito com gabinete de madeira','Azulejo claro até o teto na área do box','Porta de 0,80 m e giro de 1,50 m para cadeira de rodas (MCMV)'],ob:'Janela alta (peitoril de 1,50 m) para o recuo lateral.'});
  if(bs)out.push({t:'Banho da suíte',m:[2.75,2.0,Z+bs.y+bs.h/2],v:{p:[3.0,1.7,Z+bs.y+0.22],t:[2.0,0.95,Z+bs.y+bs.h]},tx:`${f2(bs.w)} × ${f2(bs.h)} m, com porta de dentro da suíte. Fica na mesma prumada de água e esgoto do banheiro social.`,sp:['Box de 1,00 m de largura junto à parede do corredor','Vaso com caixa acoplada e bancada de 0,90 m','Janela alta para o recuo lateral','Piso cerâmico antiderrapante e azulejo até o teto no box'],ob:'Quem compra o Início já deixa a parede do fundo do quarto preparada para esta porta.'});
- out.push({t:bs?'Suíte':'Quarto do casal',m:[2.75,2.0,Z+f.y+f.h/2],v:{p:[3.95,1.65,Z+f.y+f.h-0.25],t:[1.0,0.7,Z+f.y+0.9]},tx:bs?`O quarto do casal do Início vira suíte: ganha atrás dele um banheiro próprio de ${f2(bs.w)} × ${f2(bs.h)} m, com porta de dentro do quarto.`:`${f2(f.w)} × ${f2(f.h)} m (${f1(f.w*f.h)} m²), com janela para o recuo. A parede do fundo já fica pronta para virar a porta do banho da suíte no modelo Família.`,
-  sp:['Cama de casal com cabeceira de madeira na parede do corredor','Guarda-roupa de 1,70 m','Piso cerâmico e janela de 1,20 m'].concat(bs?['Banho da suíte com box, vaso e bancada de 0,90 m']:[]),ob:'Os dois banheiros ficam do mesmo lado da casa, perto da cozinha e do tanque: menos tubo e menos mão de obra.'});
- out.push({t:'Luz natural e ventilação',m:[0.6,H+0.6,Z+corr.y+corr.h/2],v:{p:[0.6,1.6,Z+corr.y+0.2],t:[0.6,1.2,ze]},tx:'A casa é comprida, então a luz e o vento precisam atravessar de ponta a ponta. A porta da frente, o corredor e a porta do fundo formam um túnel de vento, e cada cômodo tem janela para o recuo.',
-  sp:['<b>Ventilação cruzada</b>: porta da frente com bandeira e porta do fundo com veneziana de madeira','<b>Bandeiras de vidro basculante</b> sobre as portas internas: o ar quente sai dos quartos para o corredor mesmo com a porta fechada','Janelas grandes para o recuo: 1,20 m nos quartos e 1,60 m na frente da sala','<b>Beiral de 60 cm</b> sombreia as janelas do recuo; pé-direito de 2,80 m e forro de madeira acompanhando o telhado','Telha cerâmica e forro de madeira: o colchão de ar no sótão deixa a casa mais fresca'],ob:'Se o lote permitir escolher, deixe o recuo lateral do lado nascente (leste): sol da manhã nas janelas e brisa do Ceará, que vem de leste e sudeste.'});
- out.push({t:'Cores e materiais',m:[0.4,2.2,Z+sala.y+1.0],v:{p:[3.9,1.6,zh+0.4],t:[0.2,1.2,Z+sala.y+1.8]},tx:'Paleta quente e calma: paredes em areia clara, madeira nas portas internas e no forro, e uma parede de destaque em cada ambiente.',
+ out.push({t:bs?'Suíte':'Quarto do casal',m:[2.75,2.0,Z+f.y+f.h/2],v:{p:[3.95,1.65,Z+f.y+f.h-0.25],t:[1.0,0.7,Z+f.y+0.9]},tx:f.full?`Suíte no fundo da casa, em L, com ${f1(AR(f))} m². O corredor termina na porta dela. O banheiro da suíte (${f2(bs.w)} × ${f2(bs.h)} m) fica no canto do fundo, junto ao recuo, e a cama tem passagem dos dois lados.`:bs?`O quarto do casal vira suíte: ganha atrás dele um banheiro próprio de ${f2(bs.w)} × ${f2(bs.h)} m, com porta de dentro do quarto.`:`${f2(f.w)} × ${f2(f.h)} m (${f1(f.w*f.h)} m²), com janela para o recuo. A parede do fundo já fica pronta para virar a porta do banho da suíte no modelo Família.`,
+  sp:f.full?['Cama de casal com 0,50 m livre dos dois lados','Guarda-roupa de 1,60 m junto à porta','Piso cerâmico e janela para o recuo']:['Cama de casal com cabeceira de madeira na parede do corredor','Guarda-roupa de 1,70 m','Piso cerâmico e janela de 1,20 m'].concat(bs?['Banho da suíte com box, vaso e bancada de 0,90 m']:[]),ob:'Os dois banheiros ficam do mesmo lado da casa, perto da cozinha e do tanque: menos tubo e menos mão de obra.'});
+ out.push({t:'Luz natural e ventilação',m:[0.6,H+0.6,Z+corr.y+corr.h/2],v:{p:[0.6,1.6,Z+corr.y+0.2],t:[0.6,1.2,ze]},tx:'A casa é comprida, então a luz e o vento precisam atravessar de ponta a ponta. '+(f.full?'A porta da frente e o corredor levam o vento até a suíte, e cada cômodo tem janela para o recuo.':'A porta da frente, o corredor e a porta do fundo formam um túnel de vento, e cada cômodo tem janela para o recuo.'),
+  sp:['<b>Ventilação cruzada</b>: janelas no recuo e porta do fundo alinhada com a da frente','Janelas grandes para o recuo: 1,20 m nos quartos e 1,60 m na frente da sala','<b>Beiral de 60 cm</b> sombreia as janelas do recuo; pé-direito de 2,80 m e forro de gesso acartonado (drywall) pintado em toda a casa','Telha cerâmica e forro de gesso: o colchão de ar no sótão deixa a casa mais fresca'],ob:'Se o lote permitir escolher, deixe o recuo lateral do lado nascente (leste): sol da manhã nas janelas e brisa do Ceará, que vem de leste e sudeste.'});
+ out.push({t:'Cores e materiais',m:[0.4,2.2,Z+sala.y+1.0],v:{p:[3.9,1.6,zh+0.4],t:[0.2,1.2,Z+sala.y+1.8]},tx:'Paleta quente e calma: paredes em areia clara, madeira nas portas internas, forro de gesso pintado de branco e uma parede de destaque em cada ambiente.',
   sp:['<b>Terracota</b> na parede da TV, a mesma cor da telha','<b>Verde-sálvia</b> na parede das camas dos quartos','<b>Areia</b> na cabeceira do casal','Piso cerâmico areia em toda a casa','Fibras naturais: tapete, pendente de palha e plantas'],ob:'Tinta acrílica fosca nas paredes de cor e semibrilho nas áreas molhadas. Na rua, as mesmas cores: terracota, areia e verde-sálvia, com cobogó claro.'});
  out.push({t:'Série que cresce',m:[0.6,2.2,ze-0.5],v:{p:[-7,9,ze+3],t:[2.5,0,Z+D/2]},tx:'Os três modelos são o mesmo projeto. A frente, a sala, o quarto 2 e o banheiro não mudam: cada modelo só acrescenta um módulo.',
-  sp:['<b>Início</b>: sala e cozinha, quarto 2, banheiro e quarto casal (51,8 m²)','<b>Família</b> = Início + varanda na frente + banho da suíte atrás do quarto casal (66,1 m²)','<b>Plus</b> = Família + quarto 3 no fundo (78,7 m²)','O corredor termina numa <b>porta para o quintal</b>, que vira o acesso ao módulo novo'],ob:'Quem compra o Início pode ampliar depois para o Família ou o Plus sem quebrar nada: basta abrir a porta do fundo e construir no quintal. O projeto aprovado já pode prever a ampliação.'});
+  sp:['<b>Início</b>: 2 quartos, alpendre e frente aberta (52,7 m²)','<b>Família</b>: 2 quartos com suíte (59,4 m²)','<b>Plus</b> = Família + quarto 3 no fundo (67,5 m²), com sala e quartos mais justos: com o serviço coberto, 69,9 m²','Todos até 70 m² (casa popular). <b>Kit varanda</b> opcional de 1,50 m na frente do Família','O corredor termina numa <b>porta para o quintal</b>, que vira o acesso ao módulo novo'],ob:'Quem compra o Família pode ampliar depois para o Plus sem quebrar nada: basta abrir a porta do fundo e construir no quintal. O projeto aprovado já pode prever a ampliação.'});
  out.push({t:'Quintal e lote',m:[3,1.6,ze+(LD-ze)/2],v:{p:[4.8,1.7,LD-0.8],t:[2.2,1.4,ze-1]},tx:`O quintal tem ${f2(LD-ze)} × 6,00 m, com espaço para árvore, varal e, no futuro, ampliação.`,
   sp:[`Taxa de ocupação: <b>${Math.round((ocup+3)/lote*100)}%</b> do lote`,`Área de grama: <b>${f1(perm)} m²</b> (${Math.round(perm/lote*100)}%), fora a vaga cimentada`,'Casa encostada na divisa esquerda com <b>parede cega</b>','Todas as janelas abrem para o recuo de 1,50 m (Código Civil art. 1.301)'],ob:'Recuos, ocupação e permeabilidade precisam ser conferidos na lei de uso do solo de cada cidade.'});
  return out}
