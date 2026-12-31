@@ -141,7 +141,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
       <div><span>Juros estimados</span><b id="rJuros"></b></div>
       <div><span>Parte da renda na parcela</span><b id="rComp"></b></div>
       <div><span>Entrada (terreno + FGTS)</span><b id="rProprio"></b></div>
-      <div><span>Entrada a completar</span><b id="rFalta"></b></div>
+      <div><span>Resto da entrada</span><b id="rFalta"></b></div>
     </div>
     <div class="alert" id="rModelo" style="display:none;border:2px solid #FFC400"></div>
     <div class="alert" id="rAlerta"></div>
@@ -153,10 +153,10 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
 
   <h2 style="margin-top:26px;font-size:22px">Escolha a sua casa Kaufer</h2><p style="margin:6px 0 0"><a style="color:#FFC400" href="#plantas">Ver as plantas</a> · <a style="color:#FFC400" href="#casa-3d">Ver em 3D</a></p>
   <div class="modelos">
-    <div class="mod"><h3>Kaufer Início · 55,1 m²</h3><p class="preco">Parcelas a partir de <span>≈ R$ 840/mês*</span></p><p style="font-size:14px;color:#555">Tem entrada: o FGTS e o subsídio ajudam a pagar, e o resto é parcelado até a entrega da casa ou em até 24x.</p><p>2 quartos · alpendre · sala e cozinha integradas · 1 banheiro · serviço coberto</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(55.1)">Simular este modelo</button></div>
+    <div class="mod"><h3>Kaufer Início · 55,1 m²</h3><p class="preco">Parcelas a partir de <span>≈ R$ 840/mês*</span></p><p style="font-size:14px;color:#555">Entrada facilitada, valor na simulação: o FGTS e o subsídio ajudam a pagar, e o resto é parcelado até a entrega da casa ou em até 24x.</p><p>2 quartos · alpendre · sala e cozinha integradas · 1 banheiro · serviço coberto</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(55.1)">Simular este modelo</button></div>
     <div class="mod"><h3>Kaufer Família · 62,3 m²</h3><p>2 quartos (1 suíte) · alpendre · sala e cozinha integradas · 2 banheiros</p><p>Parcelas a partir de ≈ R$ 900/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(62.3)">Simular este modelo</button></div>
     <div class="mod"><h3>Kaufer Plus · 69,9 m²</h3><p>3 quartos (1 suíte) · alpendre · sala e cozinha integradas · 2 banheiros</p><p>Parcelas a partir de ≈ R$ 960/mês*</p><p style="font-size:13px;color:#666">Já tem terreno? Ele vira parte da entrada.</p><button type="button" onclick="escolher(69.9)">Simular este modelo</button></div>
-    <p class="small" style="color:#999;font-size:12px">*Parcela da Caixa estimada, sujeita à simulação e aprovação da Caixa (varia com a renda, a faixa, a idade e o FGTS). Além dela, há a entrada (≈ 20%), e os projetos são cobrados à parte. O valor total estimado aparece no resultado da simulação. Áreas = área construída (toda a área coberta, com alpendre e serviço). Plantas ilustrativas.</p>
+    <p class="small" style="color:#999;font-size:12px">*Parcela da Caixa estimada, sujeita à simulação e aprovação da Caixa (varia com a renda, a faixa, a idade e o FGTS). Além dela, há a entrada, facilitada, com o valor na simulação, e os projetos são cobrados à parte. O valor total estimado aparece no resultado da simulação. Áreas = área construída (toda a área coberta, com alpendre e serviço). Plantas ilustrativas.</p>
   </div>
 
   <div class="trust">
@@ -182,7 +182,7 @@ footer{margin-top:30px;font-size:12px;color:#888;text-align:center}
   <section id="tab-casa-3d" hidden>
     <p class="sub" style="margin-top:12px">Arraste para girar, escolha o modelo e aperte ▶ Passeio. <a style="color:#FFC400" href="explore/?v=6" target="_blank">Tela cheia</a></p>
     <iframe class="f3d" id="f3d" title="Maquete 3D das casas Kaufer" loading="lazy" allow="fullscreen"></iframe>
-    <p class="small" style="color:#999">Estudo preliminar ilustrativo. *Parcela estimada: terreno de R$ 25 mil como entrada, Faixa 1, 360 meses, antes do subsídio.</p>
+    <p class="small" style="color:#999">Estudo preliminar ilustrativo. *Parcela estimada: terreno próprio como entrada, Faixa 1, 360 meses, antes do subsídio.</p>
     <button type="button" onclick="aba('simular')">Simular minha parcela</button>
   </section>
   <footer>Kaufer Construtora · Quixadá · Canindé · Maracanaú · Maranguape · @kauferconstrutora</footer>
@@ -271,9 +271,9 @@ document.getElementById('f').addEventListener('submit', e=>{
   document.getElementById('rJuros').textContent='~'+F.j.toString().replace('.',',')+'% ao ano';
   document.getElementById('rComp').textContent=Math.round(parcela/renda*100)+'%';
   document.getElementById('rProprio').textContent=brl(proprio);
-  document.getElementById('rFalta').textContent=falta>0? brl(falta) : 'R$ 0';
+  document.getElementById('rFalta').textContent=falta>0? 'Facilitado' : 'R$ 0';
   const en=document.getElementById('rEntrada');
-  if(falta>0){ en.style.display='block'; en.innerHTML='<b style="color:#FFC400">Entrada: primeiro o subsídio e o FGTS. O resto até a entrega da casa ou em até 24x com a Kaufer.</b><br>Antes do subsídio, faltam '+brl(falta)+'. Até a entrega, é preciso juntar cerca de '+brl(Math.min(falta,26000))+', somando FGTS, subsídio e entrada'+(falta>26000?'; o restante fica em até 24 parcelas de cerca de <b>'+brl((falta-26000)/24)+'/mês</b>':'')+'. Estimativa, sujeita à simulação e aprovação da Caixa.'; }
+  if(falta>0){ en.style.display='block'; en.innerHTML='<b style="color:#FFC400">Entrada facilitada, valor na simulação.</b><br>Primeiro entram o subsídio e o FGTS. O resto vai até a entrega da casa ou em até 24x com a Kaufer. Chame no WhatsApp que a gente faz a conta do seu caso. Estimativa, sujeita à simulação e aprovação da Caixa.'; }
   else { en.style.display='none'; }
   document.getElementById('rAlerta').textContent=alerta;
   // funil por renda (proposta aprovada pelo Kauan em 21/12; faixas internas, revisar com os preços v9)
@@ -281,8 +281,8 @@ document.getElementById('f').addEventListener('submit', e=>{
   // ESCADA provisória: as finanças mandam a escada final de rendas. Início (ex-Compacta, 55,1 m²): renda a partir de ≈ R$ 2.700, casa + lote ≈ R$ 160 mil, PCI 120 mil (finanças 22/12; Kauan, 22/12: a Compacta passa a se chamar Início).
   const FUNIL={lista:2800, inicio:3000, familia:3200};
   const modelo= rEq<FUNIL.lista?null : rEq<FUNIL.inicio?{k:'inicio',n:'Kaufer Início',d:'2 quartos, 55,1 m², para sair do aluguel',a:55.1} : rEq<FUNIL.familia?{k:'familia',n:'Kaufer Família',d:'2 quartos com suíte, 62,3 m²',a:62.3} : {k:'plus',n:'Kaufer Plus',d:'3 quartos com suíte, 69,9 m²',a:69.9};
-  // Nota (finanças 22/12: entrada até a entrega ou em 24x; FGTS e reserva pesam tanto quanto a renda): A = FGTS/reserva ≥ 26 mil ou terreno próprio; B = ≥ 5 mil; C = menos que isso ou sem modelo.
-  const nota= !modelo ? 'C' : ((fgts>=26000||t==='sim') ? 'A' : (fgts>=5000 ? 'B' : 'C'));
+  // Nota (finanças 22/12: entrada até a entrega ou em 24x; FGTS e reserva pesam tanto quanto a renda): A = FGTS/reserva ≥ 18 mil ou terreno próprio; B = ≥ 5 mil; C = menos que isso ou sem modelo.
+  const nota= !modelo ? 'C' : ((fgts>=18000||t==='sim') ? 'A' : (fgts>=5000 ? 'B' : 'C'));
   const bm=document.getElementById('rModelo'); bm.style.display='block';
   bm.innerHTML= modelo ? '<b>Casa indicada para a sua renda: '+modelo.n+'</b><br>'+modelo.d+'. '+(nota==='A'?'Com o que você já tem, a entrada pode fechar: fale com o engenheiro.':nota==='B'?'Falta parte da entrada: o engenheiro monta com você o plano de FGTS, sinal e parcelas.':'Sem reserva para a entrada ainda: comece juntando FGTS ou um sinal. A gente te mostra quanto.')+(modelo.k!=='plus'?'<br><span class="hint">Se somar mais renda, cabe um modelo maior.</span>':'')
     : '<b>Ainda não cabe, mas dá para chegar lá.</b><br>Com a renda de hoje, a Caixa libera pouco. A Kaufer Início começa com renda familiar de cerca de R$ 2.800, somando o casal. Caminhos: somar a renda de quem vai morar com você, juntar FGTS ou um sinal e entrar na lista de espera da Kaufer. Chame no WhatsApp que a gente te avisa quando couber.';
@@ -296,7 +296,7 @@ document.getElementById('f').addEventListener('submit', e=>{
     +'\nCasa: '+num('area')+' m², '+document.getElementById('padrao').selectedOptions[0].text.split(':')[0]+' (~'+brl(obra)+')'
     +'\nFGTS: '+brl(fgts)
     +'\nParcela estimada: '+brl(parcela)+' em '+prazo+' meses'
-    +'\nEntrada a completar: '+brl(falta)+(falta>0?' (FGTS e subsídio primeiro; o resto até a entrega ou em até 24x)':'');
+    +'\nEntrada: '+(falta>0?'facilitada, valor na simulação (FGTS e subsídio primeiro; o resto até a entrega ou em até 24x)':'completa');
   salvaLead({nome:document.getElementById('nome').value.trim(), fone:fone, cidade:document.getElementById('cidade').value, renda:renda, faixa:F.n, modelo:window.__funil.modelo, nota:window.__funil.nota, idade:idade, terreno:(lk?'lote-kaufer':t), valorTerreno:vTer, area:num('area'), padrao:document.getElementById('padrao').selectedOptions[0].text.split(':')[0], obra:obra, fgts:fgts, parcela:Math.round(parcela), entrada:Math.round(falta), consentimento:document.getElementById('lgpd').checked});
   res.scrollIntoView({behavior:'smooth'});
 });
